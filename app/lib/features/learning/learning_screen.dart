@@ -166,15 +166,17 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
     try {
       final done = await call();
       _refresh();
-      if (done != null && mounted)
+      if (done != null && mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(done)));
+      }
     } catch (e) {
       // Reload stale state before the next user decision.
       if (mounted) _refresh();
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(errorText(e))));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1017,11 +1019,13 @@ class _ConfigDialogState extends ConsumerState<_ConfigDialog> {
             .map((c) => c.symbol)
             .toSet() ??
         <String>{};
-    if (_symbols.isEmpty || !allowed.containsAll(_symbols))
+    if (_symbols.isEmpty || !allowed.containsAll(_symbols)) {
       return setState(() => _error = l.errPickPair);
+    }
     final rules = _rules(l);
-    if (rules.entries.any((e) => e.value(f[e.key]!) != null))
+    if (rules.entries.any((e) => e.value(f[e.key]!) != null)) {
       return setState(() => _tried = true);
+    }
     final c = widget.cfg.deepCopy()
       ..algorithmId = _alg
       ..enabled = _enabled
