@@ -95,4 +95,7 @@ message ExplainOpportunityResponse {
   int32 input_tokens = 9;
   int32 output_tokens = 10;
   bool cached = 11;
+  // Candidate Paper levels come from the verified signal candle.
+  Money paper_stop = 12;
+  Money paper_take_profit = 13;
 }

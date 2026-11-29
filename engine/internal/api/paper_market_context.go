@@ -64,6 +64,17 @@ func decodeOpportunitySnapshot(record db.MarketOpportunity) ([]data.Bar, error) 
 	return bars, nil
 }
 
+func paperSignalRange(record db.MarketOpportunity, candle data.Bar) (stop, target int64, available bool) {
+	spec, ok := paperSpotSpec(record.Symbol)
+	low, high := candle.L.V, candle.H.V
+	if !ok || spotKey(spec).GetSpecRevision() != record.SpecRevision ||
+		low <= 0 || low >= record.ReferenceClose || high <= record.ReferenceClose ||
+		low%spec.Tick.V != 0 || high%spec.Tick.V != 0 {
+		return 0, 0, false
+	}
+	return low, high, true
+}
+
 func paperMarketContextP(record db.MarketOpportunity, bars []data.Bar) *labv1.PaperMarketContext {
 	view := &labv1.PaperMarketContext{
 		CandleClosedAtUnixMs: ms(record.CandleClosedAt), ObservedAtUnixMs: ms(record.ObservedAt),

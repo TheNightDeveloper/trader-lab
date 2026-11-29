@@ -591,8 +591,11 @@ type ExplainOpportunityResponse struct {
 	InputTokens          int32            `protobuf:"varint,9,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
 	OutputTokens         int32            `protobuf:"varint,10,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
 	Cached               bool             `protobuf:"varint,11,opt,name=cached,proto3" json:"cached,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// Candidate Paper levels come from the verified signal candle.
+	PaperStop       *Money `protobuf:"bytes,12,opt,name=paper_stop,json=paperStop,proto3" json:"paper_stop,omitempty"`
+	PaperTakeProfit *Money `protobuf:"bytes,13,opt,name=paper_take_profit,json=paperTakeProfit,proto3" json:"paper_take_profit,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ExplainOpportunityResponse) Reset() {
@@ -702,6 +705,20 @@ func (x *ExplainOpportunityResponse) GetCached() bool {
 	return false
 }
 
+func (x *ExplainOpportunityResponse) GetPaperStop() *Money {
+	if x != nil {
+		return x.PaperStop
+	}
+	return nil
+}
+
+func (x *ExplainOpportunityResponse) GetPaperTakeProfit() *Money {
+	if x != nil {
+		return x.PaperTakeProfit
+	}
+	return nil
+}
+
 var File_lab_v1_assistant_proto protoreflect.FileDescriptor
 
 const file_lab_v1_assistant_proto_rawDesc = "" +
@@ -738,7 +755,7 @@ const file_lab_v1_assistant_proto_rawDesc = "" +
 	"\x06cached\x18\b \x01(\bR\x06cachedB\x18\n" +
 	"\x16_minimum_closed_trades\"B\n" +
 	"\x19ExplainOpportunityRequest\x12%\n" +
-	"\x0eopportunity_id\x18\x01 \x01(\x03R\ropportunityId\"\xbc\x03\n" +
+	"\x0eopportunity_id\x18\x01 \x01(\x03R\ropportunityId\"\xa5\x04\n" +
 	"\x1aExplainOpportunityResponse\x12.\n" +
 	"\x05focus\x18\x01 \x01(\x0e2\x18.lab.v1.ExplanationFocusR\x05focus\x12&\n" +
 	"\x0frule_version_id\x18\x02 \x01(\x03R\rruleVersionId\x12\x1b\n" +
@@ -751,7 +768,10 @@ const file_lab_v1_assistant_proto_rawDesc = "" +
 	"\finput_tokens\x18\t \x01(\x05R\vinputTokens\x12#\n" +
 	"\routput_tokens\x18\n" +
 	" \x01(\x05R\foutputTokens\x12\x16\n" +
-	"\x06cached\x18\v \x01(\bR\x06cached*\xdc\x01\n" +
+	"\x06cached\x18\v \x01(\bR\x06cached\x12,\n" +
+	"\n" +
+	"paper_stop\x18\f \x01(\v2\r.lab.v1.MoneyR\tpaperStop\x129\n" +
+	"\x11paper_take_profit\x18\r \x01(\v2\r.lab.v1.MoneyR\x0fpaperTakeProfit*\xdc\x01\n" +
 	"\rDraftQuestion\x12\x1e\n" +
 	"\x1aDRAFT_QUESTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14DRAFT_QUESTION_ENTRY\x10\x01\x12\x17\n" +
@@ -817,17 +837,19 @@ var file_lab_v1_assistant_proto_depIdxs = []int32{
 	12, // 5: lab.v1.ReviewReportsResponse.blocking_assumptions:type_name -> lab.v1.Assumption
 	2,  // 6: lab.v1.ExplainOpportunityResponse.focus:type_name -> lab.v1.ExplanationFocus
 	13, // 7: lab.v1.ExplainOpportunityResponse.reference_close:type_name -> lab.v1.Money
-	8,  // 8: lab.v1.AssistantService.ExplainOpportunity:input_type -> lab.v1.ExplainOpportunityRequest
-	5,  // 9: lab.v1.AssistantService.ReviewReports:input_type -> lab.v1.ReviewReportsRequest
-	3,  // 10: lab.v1.AssistantService.DraftStrategy:input_type -> lab.v1.DraftStrategyRequest
-	9,  // 11: lab.v1.AssistantService.ExplainOpportunity:output_type -> lab.v1.ExplainOpportunityResponse
-	7,  // 12: lab.v1.AssistantService.ReviewReports:output_type -> lab.v1.ReviewReportsResponse
-	4,  // 13: lab.v1.AssistantService.DraftStrategy:output_type -> lab.v1.DraftStrategyResponse
-	11, // [11:14] is the sub-list for method output_type
-	8,  // [8:11] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	13, // 8: lab.v1.ExplainOpportunityResponse.paper_stop:type_name -> lab.v1.Money
+	13, // 9: lab.v1.ExplainOpportunityResponse.paper_take_profit:type_name -> lab.v1.Money
+	8,  // 10: lab.v1.AssistantService.ExplainOpportunity:input_type -> lab.v1.ExplainOpportunityRequest
+	5,  // 11: lab.v1.AssistantService.ReviewReports:input_type -> lab.v1.ReviewReportsRequest
+	3,  // 12: lab.v1.AssistantService.DraftStrategy:input_type -> lab.v1.DraftStrategyRequest
+	9,  // 13: lab.v1.AssistantService.ExplainOpportunity:output_type -> lab.v1.ExplainOpportunityResponse
+	7,  // 14: lab.v1.AssistantService.ReviewReports:output_type -> lab.v1.ReviewReportsResponse
+	4,  // 15: lab.v1.AssistantService.DraftStrategy:output_type -> lab.v1.DraftStrategyResponse
+	13, // [13:16] is the sub-list for method output_type
+	10, // [10:13] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_lab_v1_assistant_proto_init() }

@@ -69,7 +69,12 @@ func (a *Assistant) ExplainOpportunity(ctx context.Context, req *connect.Request
 	if err != nil {
 		return nil, err
 	}
-	return explainOpportunityP(record, selection), nil
+	response := explainOpportunityP(record, selection)
+	stop, target, ok := paperSignalRange(record, last)
+	if ok {
+		response.Msg.PaperStop, response.Msg.PaperTakeProfit = usdtP(stop), usdtP(target)
+	}
+	return response, nil
 }
 
 func (a *Assistant) explain(ctx context.Context, reservation db.ReserveAssistantRunParams, request assistant.Request) (assistantSelection, error) {

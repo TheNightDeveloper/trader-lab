@@ -31,10 +31,18 @@ func (p *Paper) PreviewPaperPlan(ctx context.Context, req *connect.Request[labv1
 	if !paperAccountMatches(in.GetAccount()) || in.GetOpportunityId() <= 0 {
 		return nil, invalid("حساب مجازی و فرصت را مشخص کنید")
 	}
-	stop, hasStop, stopErr := usdtIn(in.GetStop(), "stop")
-	target, hasTarget, targetErr := usdtIn(in.GetTakeProfit(), "take profit")
-	if !hasStop || !hasTarget || stopErr != nil || targetErr != nil || stop.V <= 0 || target.V <= 0 {
-		return nil, invalid("حد ضرر و هدف باید قیمت مثبت USDT باشند")
+	var stop, target int64
+	if in.GetUseSignalRange() {
+		if in.Stop != nil || in.TakeProfit != nil {
+			return nil, invalid("برای پیش‌نمایش فقط یک منبع قیمت انتخاب کنید")
+		}
+	} else {
+		manualStop, hasStop, stopErr := usdtIn(in.GetStop(), "stop")
+		manualTarget, hasTarget, targetErr := usdtIn(in.GetTakeProfit(), "take profit")
+		if !hasStop || !hasTarget || stopErr != nil || targetErr != nil || manualStop.V <= 0 || manualTarget.V <= 0 {
+			return nil, invalid("حد ضرر و هدف باید قیمت مثبت USDT باشند")
+		}
+		stop, target = manualStop.V, manualTarget.V
 	}
 	account, err := p.Market.Store.ReadPaperAccount(ctx, paperAccountID)
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -75,6 +83,25 @@ func (p *Paper) PreviewPaperPlan(ctx context.Context, req *connect.Request[labv1
 	if now.Before(opp.ObservedAt) || !now.Before(opp.ExpiresAt) {
 		return rejectPaperPlan("opportunity_expired", "اعتبار فرصت پایان یافته است"), nil
 	}
+	if in.GetUseSignalRange() {
+		record, err := p.Market.Store.RecordedMarketOpportunity(ctx, in.GetOpportunityId())
+		if err != nil {
+			return nil, err
+		}
+		if record.SnapshotSha256 != opp.SnapshotSha256 {
+			return nil, fmt.Errorf("opportunity %d snapshot changed before preview", record.ID)
+		}
+		bars, err := decodeOpportunitySnapshot(record)
+		if err != nil {
+			return nil, err
+		}
+		var available bool
+		stop, target, available = paperSignalRange(record, bars[len(bars)-1])
+		if !available {
+			return rejectPaperPlan("signal_range", "کف و سقف ثبت‌شدهٔ کندل برای این پیش‌نمایش قابل استفاده نیستند"), nil
+		}
+	}
+
 	candle, err := p.paperCandle(ctx, p.Market.Store.Queries, opp.Symbol, now, opp.CandleClosedAt)
 	if errors.Is(err, errMarketFeed) {
 		return rejectPaperPlan("feed_stale", errMarketFeed.Error()), nil
@@ -111,7 +138,7 @@ func (p *Paper) PreviewPaperPlan(ctx context.Context, req *connect.Request[labv1
 		return rejectPaperPlan("entry_drift", "قیمت ورود برآوردی از محدودهٔ مجاز فرصت بالاتر است"), nil
 	}
 	size, err := paper.SizePlan(spec, costs, paper.PlanInput{
-		Reference: candle.C, EntryLimit: entryLimit.V, Stop: stop.V, TakeProfit: target.V,
+		Reference: candle.C, EntryLimit: entryLimit.V, Stop: stop, TakeProfit: target,
 		Cash: account.CashAvailable, NotionalBudget: min(exposure, account.MaxExposure-usage.Exposure),
 		LossBudget: min(account.MaxLoss, account.MaxOpenLoss-usage.OpenLoss), MaxCost: money.Ratio(account.MaxCostPpm),
 	})
@@ -141,11 +168,11 @@ func (p *Paper) PreviewPaperPlan(ctx context.Context, req *connect.Request[labv1
 		OpportunityId: in.GetOpportunityId(), Instrument: spotKey(spec), RuleVersionId: opp.RuleVersionID,
 		ReportId: opp.ReportID, SnapshotSha256: opp.SnapshotSha256, QuotedAtUnixMs: ms(quoted), ExpiresAtUnixMs: ms(expires),
 		ReferencePrice: usdtP(candle.C), EstimatedEntry: usdtP(size.EntryPrice), MaxEntryPrice: usdtP(entryLimit.V),
-		Stop: usdtP(stop.V), TakeProfit: usdtP(target.V), Quantity: moneyP(money.Amount{V: size.Quantity, Asset: spec.Base}),
+		Stop: usdtP(stop), TakeProfit: usdtP(target), Quantity: moneyP(money.Amount{V: size.Quantity, Asset: spec.Base}),
 		Notional: usdtP(size.Notional), RequiredCash: usdtP(size.ReservedCash), PlannedLoss: usdtP(size.PlannedLoss),
 		EstimatedCost: usdtP(size.EstimatedCost), FeeRate: ratioP(costs.Fee), SlippageRate: ratioP(costs.Slippage), FillModel: paperFillModelV2,
 		ReferenceCandleClosedAtUnixMs: ms(candle.CloseTime), ReferenceCandleRevision: candle.Revision,
-		EngineBuildSha256: p.Market.Build,
+		EngineBuildSha256: p.Market.Build, UsesSignalRange: in.GetUseSignalRange(),
 	}
 	// The digest binds the full immutable review, apart from the digest field itself.
 	body, err := proto.MarshalOptions{Deterministic: true}.Marshal(plan)

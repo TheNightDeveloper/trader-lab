@@ -564,6 +564,8 @@ class ExplainOpportunityResponse extends $pb.GeneratedMessage {
     $core.int? inputTokens,
     $core.int? outputTokens,
     $core.bool? cached,
+    $1.Money? paperStop,
+    $1.Money? paperTakeProfit,
   }) {
     final result = ExplainOpportunityResponse._();
     if (focus != null) result.focus = focus;
@@ -578,6 +580,8 @@ class ExplainOpportunityResponse extends $pb.GeneratedMessage {
     if (inputTokens != null) result.inputTokens = inputTokens;
     if (outputTokens != null) result.outputTokens = outputTokens;
     if (cached != null) result.cached = cached;
+    if (paperStop != null) result.paperStop = paperStop;
+    if (paperTakeProfit != null) result.paperTakeProfit = paperTakeProfit;
     return result;
   }
 
@@ -607,6 +611,10 @@ class ExplainOpportunityResponse extends $pb.GeneratedMessage {
     ..aI(9, _omitFieldNames ? '' : 'inputTokens')
     ..aI(10, _omitFieldNames ? '' : 'outputTokens')
     ..aOB(11, _omitFieldNames ? '' : 'cached')
+    ..aOM<$1.Money>(12, _omitFieldNames ? '' : 'paperStop',
+        subBuilder: $1.Money.$_createMessage)
+    ..aOM<$1.Money>(13, _omitFieldNames ? '' : 'paperTakeProfit',
+        subBuilder: $1.Money.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -737,6 +745,29 @@ class ExplainOpportunityResponse extends $pb.GeneratedMessage {
   $core.bool hasCached() => $_has(10);
   @$pb.TagNumber(11)
   void clearCached() => $_clearField(11);
+
+  /// Candidate Paper levels come from the verified signal candle.
+  @$pb.TagNumber(12)
+  $1.Money get paperStop => $_getN(11);
+  @$pb.TagNumber(12)
+  set paperStop($1.Money value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasPaperStop() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearPaperStop() => $_clearField(12);
+  @$pb.TagNumber(12)
+  $1.Money ensurePaperStop() => $_ensure(11);
+
+  @$pb.TagNumber(13)
+  $1.Money get paperTakeProfit => $_getN(12);
+  @$pb.TagNumber(13)
+  set paperTakeProfit($1.Money value) => $_setField(13, value);
+  @$pb.TagNumber(13)
+  $core.bool hasPaperTakeProfit() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearPaperTakeProfit() => $_clearField(13);
+  @$pb.TagNumber(13)
+  $1.Money ensurePaperTakeProfit() => $_ensure(12);
 }
 
 class AssistantServiceApi {

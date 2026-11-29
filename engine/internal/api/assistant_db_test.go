@@ -108,3 +108,58 @@ func TestAssistantDeduplicatesConcurrentRequestsAndPersistsCancellation(t *testi
 	require.Equal(t, "canceled", status)
 	require.True(t, usageMissing)
 }
+
+func TestAssistantPaperPreviewUsesOnlyRecordedSignalRange(t *testing.T) {
+	ctx := context.Background()
+	market, wall, paperAPI, id := paperFixture(t)
+	_, err := paperAPI.InitializePaperAccount(ctx, connect.NewRequest(&labv1.InitializePaperAccountRequest{
+		Capital: usdtP(1000 * paperTestUnit), MaxLossPerTrade: usdtP(15 * paperTestUnit),
+		MaxOpenLoss: usdtP(30 * paperTestUnit), MaxSpotExposure: usdtP(250 * paperTestUnit),
+	}))
+	require.NoError(t, err)
+	input := &labv1.PreviewPaperPlanRequest{Account: paperAccountRef(), OpportunityId: id, UseSignalRange: true}
+	preview := func() *labv1.PreviewPaperPlanResponse {
+		t.Helper()
+		res, err := paperAPI.PreviewPaperPlan(ctx, connect.NewRequest(input))
+		require.NoError(t, err)
+		return res.Msg
+	}
+	require.Equal(t, "signal_range", preview().GetRestriction().GetCode())
+	input.Stop = usdtP(90 * paperTestUnit)
+	_, err = paperAPI.PreviewPaperPlan(ctx, connect.NewRequest(input))
+	require.Equal(t, connect.CodeInvalidArgument, code(err))
+	input.Stop = nil
+
+	record, err := market.Store.RecordedMarketOpportunity(ctx, id)
+	require.NoError(t, err)
+	bars, err := decodeOpportunitySnapshot(record)
+	require.NoError(t, err)
+	last := &bars[len(bars)-1]
+	last.L.V, last.H.V = 90*paperTestUnit, 120*paperTestUnit
+	snapshot, err := json.Marshal(bars)
+	require.NoError(t, err)
+	digest := paperPlanHash(snapshot)
+	_, err = market.Store.Pool.Exec(ctx, `UPDATE market_opportunities SET snapshot = $2, snapshot_sha256 = $3 WHERE id = $1`, id, snapshot, digest)
+	require.NoError(t, err)
+
+	a := &Assistant{Store: market.Store, Clock: wall, DailyRequests: 1, Provider: assistantFunc(func(context.Context, assistant.Request) (string, *assistant.Usage, error) {
+		return `{"focus":"rule"}`, &assistant.Usage{InputTokens: 100, OutputTokens: 8}, nil
+	})}
+	explained, err := a.ExplainOpportunity(ctx, connect.NewRequest(&labv1.ExplainOpportunityRequest{OpportunityId: id}))
+	require.NoError(t, err)
+	plan := preview().GetPlan()
+	require.NotNil(t, plan)
+	require.True(t, plan.GetUsesSignalRange())
+	require.Equal(t, digest, plan.GetSnapshotSha256())
+	require.Equal(t, explained.Msg.GetPaperStop().GetUnits(), plan.GetStop().GetUnits())
+	require.Equal(t, explained.Msg.GetPaperTakeProfit().GetUnits(), plan.GetTakeProfit().GetUnits())
+	require.NotEmpty(t, plan.GetEstimatedCost().GetUnits())
+	book, err := paperAPI.GetPaperAccount(ctx, connect.NewRequest(&labv1.GetPaperAccountRequest{}))
+	require.NoError(t, err)
+	require.Empty(t, book.Msg.GetRecentReceipts())
+
+	_, err = market.Store.Pool.Exec(ctx, `UPDATE market_opportunities SET snapshot_sha256 = 'corrupt' WHERE id = $1`, id)
+	require.NoError(t, err)
+	_, err = paperAPI.PreviewPaperPlan(ctx, connect.NewRequest(input))
+	require.Equal(t, connect.CodeUnknown, code(err))
+}

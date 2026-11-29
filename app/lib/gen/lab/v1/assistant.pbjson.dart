@@ -271,6 +271,22 @@ const ExplainOpportunityResponse$json = {
     {'1': 'input_tokens', '3': 9, '4': 1, '5': 5, '10': 'inputTokens'},
     {'1': 'output_tokens', '3': 10, '4': 1, '5': 5, '10': 'outputTokens'},
     {'1': 'cached', '3': 11, '4': 1, '5': 8, '10': 'cached'},
+    {
+      '1': 'paper_stop',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'paperStop'
+    },
+    {
+      '1': 'paper_take_profit',
+      '3': 13,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'paperTakeProfit'
+    },
   ],
 };
 
@@ -283,7 +299,9 @@ final $typed_data.Uint8List explainOpportunityResponseDescriptor = $convert.base
     'b3NlEjYKGGNhbmRsZV9jbG9zZWRfYXRfdW5peF9tcxgGIAEoA1IUY2FuZGxlQ2xvc2VkQXRVbm'
     'l4TXMSKwoSZXhwaXJlc19hdF91bml4X21zGAcgASgDUg9leHBpcmVzQXRVbml4TXMSFAoFbW9k'
     'ZWwYCCABKAlSBW1vZGVsEiEKDGlucHV0X3Rva2VucxgJIAEoBVILaW5wdXRUb2tlbnMSIwoNb3'
-    'V0cHV0X3Rva2VucxgKIAEoBVIMb3V0cHV0VG9rZW5zEhYKBmNhY2hlZBgLIAEoCFIGY2FjaGVk');
+    'V0cHV0X3Rva2VucxgKIAEoBVIMb3V0cHV0VG9rZW5zEhYKBmNhY2hlZBgLIAEoCFIGY2FjaGVk'
+    'EiwKCnBhcGVyX3N0b3AYDCABKAsyDS5sYWIudjEuTW9uZXlSCXBhcGVyU3RvcBI5ChFwYXBlcl'
+    '90YWtlX3Byb2ZpdBgNIAEoCzINLmxhYi52MS5Nb25leVIPcGFwZXJUYWtlUHJvZml0');
 
 const $core.Map<$core.String, $core.dynamic> AssistantServiceBase$json = {
   '1': 'AssistantService',

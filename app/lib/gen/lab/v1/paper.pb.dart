@@ -521,12 +521,14 @@ class PreviewPaperPlanRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? opportunityId,
     $0.Money? stop,
     $0.Money? takeProfit,
+    $core.bool? useSignalRange,
   }) {
     final result = PreviewPaperPlanRequest._();
     if (account != null) result.account = account;
     if (opportunityId != null) result.opportunityId = opportunityId;
     if (stop != null) result.stop = stop;
     if (takeProfit != null) result.takeProfit = takeProfit;
+    if (useSignalRange != null) result.useSignalRange = useSignalRange;
     return result;
   }
 
@@ -550,6 +552,7 @@ class PreviewPaperPlanRequest extends $pb.GeneratedMessage {
         subBuilder: $0.Money.$_createMessage)
     ..aOM<$0.Money>(4, _omitFieldNames ? '' : 'takeProfit',
         subBuilder: $0.Money.$_createMessage)
+    ..aOB(5, _omitFieldNames ? '' : 'useSignalRange')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -617,6 +620,16 @@ class PreviewPaperPlanRequest extends $pb.GeneratedMessage {
   void clearTakeProfit() => $_clearField(4);
   @$pb.TagNumber(4)
   $0.Money ensureTakeProfit() => $_ensure(3);
+
+  /// Use the recorded signal range. Mutually exclusive with manual prices.
+  @$pb.TagNumber(5)
+  $core.bool get useSignalRange => $_getBF(4);
+  @$pb.TagNumber(5)
+  set useSignalRange($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasUseSignalRange() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearUseSignalRange() => $_clearField(5);
 }
 
 class PreviewPaperPlanResponse extends $pb.GeneratedMessage {
@@ -3660,6 +3673,7 @@ class PaperPlan extends $pb.GeneratedMessage {
     $fixnum.Int64? referenceCandleClosedAtUnixMs,
     $core.int? referenceCandleRevision,
     $core.String? engineBuildSha256,
+    $core.bool? usesSignalRange,
   }) {
     final result = PaperPlan._();
     if (planHash != null) result.planHash = planHash;
@@ -3691,6 +3705,7 @@ class PaperPlan extends $pb.GeneratedMessage {
     if (referenceCandleRevision != null)
       result.referenceCandleRevision = referenceCandleRevision;
     if (engineBuildSha256 != null) result.engineBuildSha256 = engineBuildSha256;
+    if (usesSignalRange != null) result.usesSignalRange = usesSignalRange;
     return result;
   }
 
@@ -3749,6 +3764,7 @@ class PaperPlan extends $pb.GeneratedMessage {
     ..aInt64(25, _omitFieldNames ? '' : 'referenceCandleClosedAtUnixMs')
     ..aI(26, _omitFieldNames ? '' : 'referenceCandleRevision')
     ..aOS(27, _omitFieldNames ? '' : 'engineBuildSha256')
+    ..aOB(28, _omitFieldNames ? '' : 'usesSignalRange')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4044,6 +4060,15 @@ class PaperPlan extends $pb.GeneratedMessage {
   $core.bool hasEngineBuildSha256() => $_has(26);
   @$pb.TagNumber(27)
   void clearEngineBuildSha256() => $_clearField(27);
+
+  @$pb.TagNumber(28)
+  $core.bool get usesSignalRange => $_getBF(27);
+  @$pb.TagNumber(28)
+  set usesSignalRange($core.bool value) => $_setBool(27, value);
+  @$pb.TagNumber(28)
+  $core.bool hasUsesSignalRange() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearUsesSignalRange() => $_clearField(28);
 }
 
 /// PaperService only operates on local, simulated spot accounts.
