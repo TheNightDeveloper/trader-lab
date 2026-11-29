@@ -28,7 +28,7 @@ func TestShadowRegistersBeforeLiveEvidenceAndAttributesTracks(t *testing.T) {
 	opp, err := st.RecordedMarketOpportunity(ctx, opportunityID)
 	require.NoError(t, err)
 	const unit = paperTestUnit
-	addHour := func(open time.Time, units int64) {
+	addHour := func(t *testing.T, open time.Time, units int64) {
 		t.Helper()
 		p := money.Price{V: units * unit, Scale: instrument.Scale}
 		minutes := make([]data.Bar, 60)
@@ -41,7 +41,7 @@ func TestShadowRegistersBeforeLiveEvidenceAndAttributesTracks(t *testing.T) {
 		require.NoError(t, err)
 	}
 	previous := now.Add(-time.Hour)
-	addHour(previous, 100)
+	addHour(t, previous, 100)
 	dataset, _, err := data.CreateDataset(ctx, st, data.DatasetSpec{Symbol: opp.Symbol, Timeframe: data.TF1h, From: previous, To: now, GapPolicy: data.GapStop})
 	require.NoError(t, err)
 	spec, err := json.Marshal(eval.Spec{DatasetIDs: []string{dataset.ID}, RuleVersionID: opp.RuleVersionID, Timeframe: data.TF1h,
@@ -99,7 +99,7 @@ func TestShadowRegistersBeforeLiveEvidenceAndAttributesTracks(t *testing.T) {
 		t.Helper()
 		open := tradeStart.Add(time.Duration(index) * time.Hour)
 		close := open.Add(time.Hour)
-		addHour(open, price)
+		addHour(t, open, price)
 		market.Live = fakeLive{data.LiveStatus{Symbols: []data.LiveSymbolStatus{{Symbol: opp.Symbol, State: data.LiveFresh, LastClose: close}}}}
 		require.NoError(t, wall.Set(close.Add(time.Second)))
 		require.NoError(t, s.advanceShadow(ctx))
@@ -151,7 +151,7 @@ func TestShadowRegistersBeforeLiveEvidenceAndAttributesTracks(t *testing.T) {
 	require.Equal(t, acceptedAt, result.GetObservations()[2].GetUserDecidedAtUnixMs())
 	require.Equal(t, ms(tradeStart.Add(2*time.Hour)), result.GetObservations()[2].GetUserEntry().GetFilledAtUnixMs())
 	require.Equal(t, labv1.ShadowGate_SHADOW_GATE_UNAVAILABLE, result.GetObservations()[0].GetGate())
-	addHour(tradeStart, 999)
+	addHour(t, tradeStart, 999)
 	require.Equal(t, "11000000000", read().GetObservations()[2].GetReferenceClose().GetUnits(), "later revisions do not alter captured evidence")
 
 	// An unavailable gate cannot veto the exit on either track.
@@ -185,7 +185,7 @@ func TestShadowRegistersBeforeLiveEvidenceAndAttributesTracks(t *testing.T) {
 	require.NoError(t, wall.Set(missing.Add(shadowDecisionDelay)))
 	require.NoError(t, s.advanceShadow(ctx))
 	require.Equal(t, labv1.ShadowState_SHADOW_STATE_GAP, read().GetSelected().GetState())
-	addHour(missing.Add(-time.Hour), 120)
+	addHour(t, missing.Add(-time.Hour), 120)
 	require.NoError(t, s.advanceShadow(ctx))
 	require.EqualValues(t, 6, read().GetSampledHours())
 	var paperEntries int
@@ -202,4 +202,36 @@ func TestShadowRegistersBeforeLiveEvidenceAndAttributesTracks(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, labv1.ShadowState_SHADOW_STATE_STOPPED, stopped.Msg.GetSelected().GetState())
 	require.False(t, stopped.Msg.GetSelected().GetUserTrack())
+
+	t.Run("full registered window", func(t *testing.T) {
+		full, err := s.StartShadowDeployment(ctx, withoutUser)
+		require.NoError(t, err)
+		request := connect.NewRequest(&labv1.GetShadowSnapshotRequest{DeploymentId: full.Msg.GetDeploymentId()})
+		registered, err := s.GetShadowSnapshot(ctx, request)
+		require.NoError(t, err)
+		startAt := time.UnixMilli(registered.Msg.GetSelected().GetStartAtUnixMs())
+		endAt := time.UnixMilli(registered.Msg.GetSelected().GetEndAtUnixMs())
+		require.Equal(t, 7*24*time.Hour, endAt.Sub(startAt))
+
+		// Send one timely closed hour at a time. An exit-only price keeps this
+		// completion check independent of the earlier provider and entry cases.
+		for open := startAt; open.Before(endAt); open = open.Add(time.Hour) {
+			close := open.Add(time.Hour)
+			addHour(t, open, 80)
+			market.Live = fakeLive{data.LiveStatus{Symbols: []data.LiveSymbolStatus{{Symbol: opp.Symbol, State: data.LiveFresh, LastClose: close}}}}
+			require.NoError(t, wall.Set(close.Add(time.Second)))
+			require.NoError(t, s.advanceShadow(ctx))
+		}
+		require.NoError(t, wall.Set(endAt.Add(shadowDecisionDelay)))
+		require.NoError(t, s.advanceShadow(ctx))
+		require.NoError(t, s.advanceShadow(ctx))
+
+		complete, err := s.GetShadowSnapshot(ctx, request)
+		require.NoError(t, err)
+		require.Equal(t, labv1.ShadowState_SHADOW_STATE_COMPLETE, complete.Msg.GetSelected().GetState())
+		require.EqualValues(t, 168, complete.Msg.GetSampledHours())
+		require.Len(t, complete.Msg.GetBaseline().GetPeriods(), 7)
+		require.Len(t, complete.Msg.GetAi().GetPeriods(), 7)
+	})
+
 }
