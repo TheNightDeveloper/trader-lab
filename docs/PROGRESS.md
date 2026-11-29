@@ -2,6 +2,22 @@
 
 Update at the end of every session.
 
+## P4 Paper proposal and acceptance (2026-11-30)
+
+The opportunity assistant can open a Paper preview using price levels derived
+from its verified signal candle. Paper calculates the size, risk and estimated
+cost through the existing gates and records the level source in the review.
+The user confirms a preview explicitly through the existing Paper review.
+
+The controlled PostgreSQL test exercises all 168 hourly closes to the
+registered Shadow completion boundary. Live acceptance stays open until
+the configured provider and feed have recorded a full seven-day deployment.
+See [seven-day live acceptance](START.md#seven-day-live-acceptance).
+
+The focused PostgreSQL tests, all 58 Flutter tests, Dart analysis and the web
+release build passed. The full Go suite still reports the pre-existing `TestRoundTripFitReference`
+fixture mismatch on the local runner. The same mismatch reproduced on main.
+
 ## P4 Daily Review (2026-11-28)
 
 Daily Review shows open Paper positions, concentration by marked value, open

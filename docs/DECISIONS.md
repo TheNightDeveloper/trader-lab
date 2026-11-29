@@ -626,3 +626,13 @@ The in-app reminder is opt-in. PostgreSQL stores the setting and the last
 acknowledged UTC day. Opening the review leaves it unread until explicitly
 marked. Duplicate acknowledgements of the same day are idempotent. An open page
 from the previous day cannot mark the new day as reviewed.
+
+
+## ADR-069 Use immutable signal levels for assistant Paper preview
+
+The model continues to select an explanation from recorded evidence. The Go
+engine verifies the snapshot and offers its low and high as Paper levels when
+they bracket the recorded close and match the symbol's price increments.
+Preview derives those prices on the server, records the source in the hashed
+plan, and applies the usual live-price, account and cost gates. The normal
+Paper review still requires separate explicit confirmation.

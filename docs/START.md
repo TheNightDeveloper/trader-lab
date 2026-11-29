@@ -98,6 +98,12 @@ it. The first adapter uses the pinned `gpt-4.1-mini-2025-04-14` model. An explic
 explanation request sends the instrument symbol, recorded rule-match category,
 last candle OHLC, and opportunity validity duration to OpenAI. Successful results
 are reused for the same observation, snapshot, model and prompt version.
+When the saved candle has a usable low and high on either side of the signal
+close, the opportunity assistant shows them as candidate Paper levels. Click
+**ساخت پیش‌نمایش Paper** to review the account-adjusted size, risk and estimated
+execution cost. The preview records its price source beside those values.
+Confirmation happens on the normal Paper review page.
+
 Report review uses the same quota and sends only available out-of-sample return,
 drawdown and closed-trade counts. The engine checks the comparison assumptions
 before inference. When assumptions differ, it returns the differences locally.
@@ -124,6 +130,20 @@ The optional `shadow_model_rates` engine setting accepts decimal USDT strings
 `input_usdt_per_million` and `output_usdt_per_million`. A new deployment freezes
 these rates for its operational cost estimate. The estimate uses the provider's
 recorded token counts at the configured rates. Unknown usage is shown separately.
+
+### Seven-day live acceptance
+
+Register the chosen hourly rule and symbol with the intended AI request cap
+and model rates already configured. Enable the user track at registration if
+user decisions should be included. Keep the same engine build and a live
+feed running through the last hour's displayed decision cutoff.
+
+Record the deployment ID at registration. At the end, record its final state,
+captured hours (168 for a complete run), entries and closed trades by track,
+net P&L and deltas against the baseline, model attempts, unknown token usage
+and estimated model cost. Keep the baseline visible regardless of the result.
+If the run stops at a gap, build change or explicit stop, keep its observed
+prefix and register a fresh run for the complete observation window.
 
 Open **Daily Review (مرور روزانه)** from the sidebar to review the engine's
 current UTC day. It links to Paper receipts, the reports that support observed
