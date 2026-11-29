@@ -1875,6 +1875,54 @@ abstract class L10n {
   /// **'مشاهدهٔ دادهٔ ثبت‌شده'**
   String get assistantOpportunityOpenSnapshot;
 
+  /// No description provided for @assistantPaperProposal.
+  ///
+  /// In fa, this message translates to:
+  /// **'پیشنهاد پیش‌نمایش Paper'**
+  String get assistantPaperProposal;
+
+  /// No description provided for @assistantPaperSignalRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'حد ضرر از کف و هدف از سقف کندل ثبت‌شدهٔ سیگنال گرفته شده است.'**
+  String get assistantPaperSignalRange;
+
+  /// No description provided for @assistantPaperCostInPreview.
+  ///
+  /// In fa, this message translates to:
+  /// **'هزینه، حجم و ریسک پس از بررسی حساب و قیمت تازه در پیش‌نمایش دیده می‌شوند.'**
+  String get assistantPaperCostInPreview;
+
+  /// No description provided for @assistantPaperPreview.
+  ///
+  /// In fa, this message translates to:
+  /// **'ساخت پیش‌نمایش Paper'**
+  String get assistantPaperPreview;
+
+  /// No description provided for @assistantPaperPreviewLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال بررسی قیمت و ریسک…'**
+  String get assistantPaperPreviewLoading;
+
+  /// No description provided for @assistantPaperPreviewInactive.
+  ///
+  /// In fa, this message translates to:
+  /// **'ساخت پیش‌نمایش به فرصت معتبر و اتصال موتور نیاز دارد.'**
+  String get assistantPaperPreviewInactive;
+
+  /// No description provided for @assistantPaperAccountNeeded.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای این پیش‌نمایش ابتدا حساب Paper را ایجاد کنید.'**
+  String get assistantPaperAccountNeeded;
+
+  /// No description provided for @assistantPaperPreviewFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نمایش Paper آماده نشد.'**
+  String get assistantPaperPreviewFailed;
+
   /// No description provided for @assistantOpportunityCached.
   ///
   /// In fa, this message translates to:

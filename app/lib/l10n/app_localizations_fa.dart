@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -961,6 +960,34 @@ class L10nFa extends L10n {
 
   @override
   String get assistantOpportunityOpenSnapshot => 'مشاهدهٔ دادهٔ ثبت‌شده';
+
+  @override
+  String get assistantPaperProposal => 'پیشنهاد پیش‌نمایش Paper';
+
+  @override
+  String get assistantPaperSignalRange =>
+      'حد ضرر از کف و هدف از سقف کندل ثبت‌شدهٔ سیگنال گرفته شده است.';
+
+  @override
+  String get assistantPaperCostInPreview =>
+      'هزینه، حجم و ریسک پس از بررسی حساب و قیمت تازه در پیش‌نمایش دیده می‌شوند.';
+
+  @override
+  String get assistantPaperPreview => 'ساخت پیش‌نمایش Paper';
+
+  @override
+  String get assistantPaperPreviewLoading => 'در حال بررسی قیمت و ریسک…';
+
+  @override
+  String get assistantPaperPreviewInactive =>
+      'ساخت پیش‌نمایش به فرصت معتبر و اتصال موتور نیاز دارد.';
+
+  @override
+  String get assistantPaperAccountNeeded =>
+      'برای این پیش‌نمایش ابتدا حساب Paper را ایجاد کنید.';
+
+  @override
+  String get assistantPaperPreviewFailed => 'پیش‌نمایش Paper آماده نشد.';
 
   @override
   String get assistantOpportunityCached => 'توضیح ذخیره‌شده';

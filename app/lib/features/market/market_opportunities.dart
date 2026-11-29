@@ -404,7 +404,7 @@ class _OpportunityDetails extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpace.md),
-        OpportunityAssistant(opportunityId: item.id, connected: connected),
+        OpportunityAssistant(opportunityId: item.id, connected: connected, current: current),
       ],
     );
   }

@@ -213,6 +213,11 @@ class PaperPlanSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (plan.usesSignalRange)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpace.sm),
+              child: Text(l.assistantPaperSignalRange),
+            ),
           _PaperReadings(
             values: [
               (l.paperPlannedLoss, plan.plannedLoss),
