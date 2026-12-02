@@ -243,6 +243,576 @@ abstract class L10n {
   /// **'حساب مجازی'**
   String get navPaper;
 
+  /// No description provided for @navDailyReview.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرور روزانه'**
+  String get navDailyReview;
+
+  /// No description provided for @screenDailyReviewSub.
+  ///
+  /// In fa, this message translates to:
+  /// **'موقعیت‌های مجازی، فرصت‌ها، اجرای سایه و رویدادهای ثبت‌شدهٔ امروز'**
+  String get screenDailyReviewSub;
+
+  /// No description provided for @dailyReviewLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال دریافت مرور روزانه…'**
+  String get dailyReviewLoading;
+
+  /// No description provided for @dailyReviewRefresh.
+  ///
+  /// In fa, this message translates to:
+  /// **'به‌روزرسانی مرور'**
+  String get dailyReviewRefresh;
+
+  /// No description provided for @dailyReviewDay.
+  ///
+  /// In fa, this message translates to:
+  /// **'روز مرور'**
+  String get dailyReviewDay;
+
+  /// No description provided for @dailyReviewAsOf.
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان دریافت داده'**
+  String get dailyReviewAsOf;
+
+  /// No description provided for @dailyReviewReminder.
+  ///
+  /// In fa, this message translates to:
+  /// **'یادآوری مرور روزانه در برنامه'**
+  String get dailyReviewReminder;
+
+  /// No description provided for @dailyReviewPending.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرور امروز در انتظار بررسی است'**
+  String get dailyReviewPending;
+
+  /// No description provided for @dailyReviewMarkRead.
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت پایان مرور امروز'**
+  String get dailyReviewMarkRead;
+
+  /// No description provided for @dailyReviewRead.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرور امروز ثبت شد'**
+  String get dailyReviewRead;
+
+  /// No description provided for @dailyReviewNoPaper.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای این محیط هنوز حساب مجازی ساخته نشده است.'**
+  String get dailyReviewNoPaper;
+
+  /// No description provided for @dailyReviewNoPositions.
+  ///
+  /// In fa, this message translates to:
+  /// **'موقعیت بازی ثبت نشده است.'**
+  String get dailyReviewNoPositions;
+
+  /// No description provided for @dailyReviewConcentration.
+  ///
+  /// In fa, this message translates to:
+  /// **'تمرکز موقعیت‌های باز'**
+  String get dailyReviewConcentration;
+
+  /// No description provided for @dailyReviewExposureHelp.
+  ///
+  /// In fa, this message translates to:
+  /// **'سهم هر نماد از ارزش بازار همهٔ موقعیت‌های باز حساب مجازی'**
+  String get dailyReviewExposureHelp;
+
+  /// No description provided for @dailyReviewExposureUnavailable.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای محاسبهٔ سهم نمادها، قیمت تازهٔ همهٔ موقعیت‌ها و ارزش کل مثبت لازم است.'**
+  String get dailyReviewExposureUnavailable;
+
+  /// No description provided for @dailyReviewOpenWindow.
+  ///
+  /// In fa, this message translates to:
+  /// **'فرصت‌های در مهلت امروز'**
+  String get dailyReviewOpenWindow;
+
+  /// No description provided for @dailyReviewExpired.
+  ///
+  /// In fa, this message translates to:
+  /// **'فرصت‌های منقضی‌شدهٔ امروز'**
+  String get dailyReviewExpired;
+
+  /// No description provided for @dailyReviewNoOpportunities.
+  ///
+  /// In fa, this message translates to:
+  /// **'فرصتی برای این وضعیت ثبت نشده است.'**
+  String get dailyReviewNoOpportunities;
+
+  /// No description provided for @dailyReviewPreviewCount.
+  ///
+  /// In fa, this message translates to:
+  /// **'نمایش {shown} مورد از {total} فرصت'**
+  String dailyReviewPreviewCount(int shown, String total);
+
+  /// No description provided for @dailyReviewUnverified.
+  ///
+  /// In fa, this message translates to:
+  /// **'اعتبار فرصت نیاز به دادهٔ تازه دارد'**
+  String get dailyReviewUnverified;
+
+  /// No description provided for @dailyReviewExpiredStatus.
+  ///
+  /// In fa, this message translates to:
+  /// **'منقضی‌شده'**
+  String get dailyReviewExpiredStatus;
+
+  /// No description provided for @dailyReviewShadow.
+  ///
+  /// In fa, this message translates to:
+  /// **'استراتژی تحت بررسی'**
+  String get dailyReviewShadow;
+
+  /// No description provided for @dailyReviewOpenShadow.
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهدهٔ اجرای سایه'**
+  String get dailyReviewOpenShadow;
+
+  /// No description provided for @dailyReviewEvents.
+  ///
+  /// In fa, this message translates to:
+  /// **'رویدادهای کیفیت داده'**
+  String get dailyReviewEvents;
+
+  /// No description provided for @dailyReviewNoEvents.
+  ///
+  /// In fa, this message translates to:
+  /// **'امروز برای نمادهای مرتبط رویداد کیفیت داده‌ای ثبت نشده است.'**
+  String get dailyReviewNoEvents;
+
+  /// No description provided for @dailyReviewNext.
+  ///
+  /// In fa, this message translates to:
+  /// **'ادامهٔ بررسی'**
+  String get dailyReviewNext;
+
+  /// No description provided for @dailyReviewCheckPositions.
+  ///
+  /// In fa, this message translates to:
+  /// **'بررسی موقعیت‌ها و وضعیت حساب مجازی'**
+  String get dailyReviewCheckPositions;
+
+  /// No description provided for @dailyReviewCheckMarket.
+  ///
+  /// In fa, this message translates to:
+  /// **'بررسی فرصت‌ها در دیدبان بازار'**
+  String get dailyReviewCheckMarket;
+
+  /// No description provided for @dailyReviewCheckData.
+  ///
+  /// In fa, this message translates to:
+  /// **'بررسی کیفیت دادهٔ نمادها'**
+  String get dailyReviewCheckData;
+
+  /// No description provided for @navShadow.
+  ///
+  /// In fa, this message translates to:
+  /// **'اجرای سایه'**
+  String get navShadow;
+
+  /// No description provided for @screenShadowSub.
+  ///
+  /// In fa, this message translates to:
+  /// **'مقایسهٔ آینده‌نگر سیاست پایه، فیلتر ورود AI و مسیر اختیاری تصمیم کاربر'**
+  String get screenShadowSub;
+
+  /// No description provided for @shadowStart.
+  ///
+  /// In fa, this message translates to:
+  /// **'اجرای سایهٔ جدید'**
+  String get shadowStart;
+
+  /// No description provided for @shadowStartHelp.
+  ///
+  /// In fa, this message translates to:
+  /// **'نماد و نسخهٔ دارای بک‌تست ساعتی را انتخاب کنید. سرمایه و هزینه‌ها از همان گزارش ثبت می‌شوند. اجرا از ساعت کامل بعدی به مدت ۷ روز نمونه می‌گیرد و برای سیگنال‌های ورود از سهمیهٔ روزانهٔ دستیار استفاده می‌کند.'**
+  String get shadowStartHelp;
+
+  /// No description provided for @shadowLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال دریافت وضعیت اجرای سایه…'**
+  String get shadowLoading;
+
+  /// No description provided for @shadowEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز اجرای سایه‌ای ثبت نشده است.'**
+  String get shadowEmpty;
+
+  /// No description provided for @shadowProviderUnavailable.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای ثبت اجرای تازه، جریان بازار و دستیار را در موتور فعال کنید.'**
+  String get shadowProviderUnavailable;
+
+  /// No description provided for @shadowRegister.
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت اجرای آینده‌نگر'**
+  String get shadowRegister;
+
+  /// No description provided for @shadowRegistering.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال ثبت اجرا…'**
+  String get shadowRegistering;
+
+  /// No description provided for @shadowStop.
+  ///
+  /// In fa, this message translates to:
+  /// **'توقف اجرا'**
+  String get shadowStop;
+
+  /// No description provided for @shadowStopConfirm.
+  ///
+  /// In fa, this message translates to:
+  /// **'با توقف، نمونه‌برداری آینده پایان می‌یابد و نتایج ثبت‌شده برای مرور در دسترس می‌مانند.'**
+  String get shadowStopConfirm;
+
+  /// No description provided for @shadowAssumptions.
+  ///
+  /// In fa, this message translates to:
+  /// **'فرض‌های ثبت‌شدهٔ اجرا'**
+  String get shadowAssumptions;
+
+  /// No description provided for @shadowRegisteredAt.
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان ثبت اجرا'**
+  String get shadowRegisteredAt;
+
+  /// No description provided for @shadowWindow.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازهٔ ثبت‌شده'**
+  String get shadowWindow;
+
+  /// No description provided for @shadowFillAssumption.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصمیم مشترک دو دقیقه بعد از بسته‌شدن کندل ساعتی ثبت می‌شود. اجرای فرضی از اولین بازشدن مجاز بعد از تصمیم استفاده می‌کند. فیلتر AI فقط ورود را بررسی می‌کند.'**
+  String get shadowFillAssumption;
+
+  /// No description provided for @shadowAwaiting.
+  ///
+  /// In fa, this message translates to:
+  /// **'نتیجهٔ مقایسه پس از نخستین کندل کامل و رسیدن به زمان تصمیم مشترک نمایش داده می‌شود.'**
+  String get shadowAwaiting;
+
+  /// No description provided for @shadowResults.
+  ///
+  /// In fa, this message translates to:
+  /// **'نتیجهٔ شبیه‌سازی'**
+  String get shadowResults;
+
+  /// No description provided for @shadowBaseline.
+  ///
+  /// In fa, this message translates to:
+  /// **'سیاست پایه'**
+  String get shadowBaseline;
+
+  /// No description provided for @shadowAi.
+  ///
+  /// In fa, this message translates to:
+  /// **'فیلتر AI'**
+  String get shadowAi;
+
+  /// No description provided for @shadowEntries.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورودهای شبیه‌سازی‌شده'**
+  String get shadowEntries;
+
+  /// No description provided for @shadowCommonHours.
+  ///
+  /// In fa, this message translates to:
+  /// **'نمونهٔ مشترک {hours} کندل ساعتی'**
+  String shadowCommonHours(int hours);
+
+  /// No description provided for @shadowUsage.
+  ///
+  /// In fa, this message translates to:
+  /// **'مصرف مدل {input} توکن ورودی و {output} توکن خروجی'**
+  String shadowUsage(String input, String output);
+
+  /// No description provided for @shadowObservations.
+  ///
+  /// In fa, this message translates to:
+  /// **'شواهد کندل و تصمیم فیلتر'**
+  String get shadowObservations;
+
+  /// No description provided for @shadowDecisionAt.
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان تصمیم مشترک'**
+  String get shadowDecisionAt;
+
+  /// No description provided for @shadowGateAt.
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان پاسخ فیلتر'**
+  String get shadowGateAt;
+
+  /// No description provided for @shadowActive.
+  ///
+  /// In fa, this message translates to:
+  /// **'اجرای فعال'**
+  String get shadowActive;
+
+  /// No description provided for @shadowComplete.
+  ///
+  /// In fa, this message translates to:
+  /// **'دوره کامل شد'**
+  String get shadowComplete;
+
+  /// No description provided for @shadowStopped.
+  ///
+  /// In fa, this message translates to:
+  /// **'متوقف‌شده'**
+  String get shadowStopped;
+
+  /// No description provided for @shadowGap.
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان نمونه‌برداری به‌دلیل وقفهٔ داده'**
+  String get shadowGap;
+
+  /// No description provided for @shadowBuildChanged.
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان نمونه‌برداری به‌دلیل تغییر نسخهٔ موتور یا سیاست'**
+  String get shadowBuildChanged;
+
+  /// No description provided for @shadowNoSignal.
+  ///
+  /// In fa, this message translates to:
+  /// **'بدون سیگنال ورود'**
+  String get shadowNoSignal;
+
+  /// No description provided for @shadowPending.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال بررسی'**
+  String get shadowPending;
+
+  /// No description provided for @shadowAllow.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود مجاز'**
+  String get shadowAllow;
+
+  /// No description provided for @shadowBlock.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود رد شد'**
+  String get shadowBlock;
+
+  /// No description provided for @shadowGateUnavailable.
+  ///
+  /// In fa, this message translates to:
+  /// **'فیلتر در دسترس نبود و ورود انجام نشد'**
+  String get shadowGateUnavailable;
+
+  /// No description provided for @shadowUserTrack.
+  ///
+  /// In fa, this message translates to:
+  /// **'مسیر کاربر'**
+  String get shadowUserTrack;
+
+  /// No description provided for @shadowUserTrackEnable.
+  ///
+  /// In fa, this message translates to:
+  /// **'فعال‌کردن مسیر تصمیم کاربر'**
+  String get shadowUserTrackEnable;
+
+  /// No description provided for @shadowUserTrackHelp.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای هر سیگنال، اجازه یا رد ورود را تا زمان تصمیم مشترک ثبت کنید. در صورت بی‌پاسخ ماندن، مسیر کاربر از آن ورود می‌گذرد.'**
+  String get shadowUserTrackHelp;
+
+  /// No description provided for @shadowUserDecisionTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصمیم کاربر برای سیگنال'**
+  String get shadowUserDecisionTitle;
+
+  /// No description provided for @shadowUserDecisionHelp.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصمیم شما به مسیر شبیه‌سازی کاربر اعمال می‌شود.'**
+  String get shadowUserDecisionHelp;
+
+  /// No description provided for @shadowUserDeadline.
+  ///
+  /// In fa, this message translates to:
+  /// **'مهلت ثبت'**
+  String get shadowUserDeadline;
+
+  /// No description provided for @shadowUserAllow.
+  ///
+  /// In fa, this message translates to:
+  /// **'اجازهٔ ورود در مسیر کاربر'**
+  String get shadowUserAllow;
+
+  /// No description provided for @shadowUserSkip.
+  ///
+  /// In fa, this message translates to:
+  /// **'رد ورود در مسیر کاربر'**
+  String get shadowUserSkip;
+
+  /// No description provided for @shadowUserConfirm.
+  ///
+  /// In fa, this message translates to:
+  /// **'اولین تصمیم ثبت‌شده برای همین سیگنال اعمال می‌شود و قطعی است.'**
+  String get shadowUserConfirm;
+
+  /// No description provided for @shadowUserRecorded.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصمیم ثبت شد.'**
+  String get shadowUserRecorded;
+
+  /// No description provided for @shadowUserOpen.
+  ///
+  /// In fa, this message translates to:
+  /// **'منتظر تصمیم کاربر'**
+  String get shadowUserOpen;
+
+  /// No description provided for @shadowUserUnanswered.
+  ///
+  /// In fa, this message translates to:
+  /// **'مهلت بسته شد؛ بدون تصمیم'**
+  String get shadowUserUnanswered;
+
+  /// No description provided for @shadowComparisonHelp.
+  ///
+  /// In fa, this message translates to:
+  /// **'اختلاف‌ها به همین شبیه‌سازی و نمونهٔ مشترک تعلق دارند. شمار تصمیم‌ها بر اساس کندل سیگنال است.'**
+  String get shadowComparisonHelp;
+
+  /// No description provided for @shadowSmallSample.
+  ///
+  /// In fa, this message translates to:
+  /// **'دست‌کم یک مسیر کمتر از {minimum} معاملهٔ بسته دارد. نتیجهٔ این نمونه محدود است.'**
+  String shadowSmallSample(int minimum);
+
+  /// No description provided for @shadowPnlDelta.
+  ///
+  /// In fa, this message translates to:
+  /// **'اختلاف سود خالص با پایه'**
+  String get shadowPnlDelta;
+
+  /// No description provided for @shadowReturnDelta.
+  ///
+  /// In fa, this message translates to:
+  /// **'اختلاف بازده با پایه'**
+  String get shadowReturnDelta;
+
+  /// No description provided for @shadowPercentagePoints.
+  ///
+  /// In fa, this message translates to:
+  /// **'واحد درصد'**
+  String get shadowPercentagePoints;
+
+  /// No description provided for @shadowSharedEntries.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصمیم ورود مشترک با پایه'**
+  String get shadowSharedEntries;
+
+  /// No description provided for @shadowBaselineOnlyEntries.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصمیم ورود فقط در پایه'**
+  String get shadowBaselineOnlyEntries;
+
+  /// No description provided for @shadowTrackOnlyEntries.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصمیم ورود فقط در این مسیر'**
+  String get shadowTrackOnlyEntries;
+
+  /// No description provided for @shadowDailyPnl.
+  ///
+  /// In fa, this message translates to:
+  /// **'سود خالص در بازه‌های ۲۴ساعته'**
+  String get shadowDailyPnl;
+
+  /// No description provided for @shadowPeriodStart.
+  ///
+  /// In fa, this message translates to:
+  /// **'شروع بازه'**
+  String get shadowPeriodStart;
+
+  /// No description provided for @shadowPeriodHours.
+  ///
+  /// In fa, this message translates to:
+  /// **'تعداد کندل‌های مشاهده‌شده'**
+  String get shadowPeriodHours;
+
+  /// No description provided for @shadowOperationalCost.
+  ///
+  /// In fa, this message translates to:
+  /// **'برآورد هزینهٔ عملیاتی مدل'**
+  String get shadowOperationalCost;
+
+  /// No description provided for @shadowModelAttempts.
+  ///
+  /// In fa, this message translates to:
+  /// **'{attempts} تلاش مدل'**
+  String shadowModelAttempts(int attempts);
+
+  /// No description provided for @shadowCostUnavailable.
+  ///
+  /// In fa, this message translates to:
+  /// **'برآورد هزینه در دسترس نیست.'**
+  String get shadowCostUnavailable;
+
+  /// No description provided for @shadowMissingUsage.
+  ///
+  /// In fa, this message translates to:
+  /// **'مصرف کامل {count} تلاش در دسترس نیست. هزینه بر پایهٔ مصرف ثبت‌شده است.'**
+  String shadowMissingUsage(int count);
+
+  /// No description provided for @shadowInputRate.
+  ///
+  /// In fa, this message translates to:
+  /// **'نرخ هر میلیون توکن ورودی'**
+  String get shadowInputRate;
+
+  /// No description provided for @shadowOutputRate.
+  ///
+  /// In fa, this message translates to:
+  /// **'نرخ هر میلیون توکن خروجی'**
+  String get shadowOutputRate;
+
+  /// No description provided for @shadowExecutionEvidence.
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان پرشدن ورود در مسیرها'**
+  String get shadowExecutionEvidence;
+
+  /// No description provided for @shadowUnfilled.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصمیم ورود ثبت شد؛ بدون پرشدن'**
+  String get shadowUnfilled;
+
   /// No description provided for @screenPaperSub.
   ///
   /// In fa, this message translates to:
@@ -1220,6 +1790,324 @@ abstract class L10n {
   /// In fa, this message translates to:
   /// **'مشاهدهٔ نسخه'**
   String get marketOpportunityRule;
+
+  /// No description provided for @assistantOpportunityTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار بررسی فرصت'**
+  String get assistantOpportunityTitle;
+
+  /// No description provided for @assistantOpportunityProvider.
+  ///
+  /// In fa, this message translates to:
+  /// **'با درخواست توضیح، دادهٔ عمومی کندل و نوع سیگنال به OpenAI فرستاده می‌شود.'**
+  String get assistantOpportunityProvider;
+
+  /// No description provided for @assistantOpportunityRequest.
+  ///
+  /// In fa, this message translates to:
+  /// **'دریافت توضیح'**
+  String get assistantOpportunityRequest;
+
+  /// No description provided for @assistantOpportunityLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال دریافت پاسخ دستیار…'**
+  String get assistantOpportunityLoading;
+
+  /// No description provided for @assistantOpportunityCancel.
+  ///
+  /// In fa, this message translates to:
+  /// **'لغو درخواست'**
+  String get assistantOpportunityCancel;
+
+  /// No description provided for @assistantOpportunityRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'تلاش دوباره'**
+  String get assistantOpportunityRetry;
+
+  /// No description provided for @assistantOpportunityFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'دریافت پاسخ دستیار ممکن نشد. می‌توانید دوباره تلاش کنید.'**
+  String get assistantOpportunityFailed;
+
+  /// No description provided for @assistantUnavailable.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار برای این شواهد در دسترس نیست.'**
+  String get assistantUnavailable;
+
+  /// No description provided for @assistantOpportunityQuota.
+  ///
+  /// In fa, this message translates to:
+  /// **'سهمیهٔ امروز دستیار تمام شده است و در آغاز روز بعد به وقت UTC تازه می‌شود.'**
+  String get assistantOpportunityQuota;
+
+  /// No description provided for @assistantOpportunityInProgress.
+  ///
+  /// In fa, this message translates to:
+  /// **'همین درخواست در حال پردازش است. کمی بعد دوباره بررسی کنید.'**
+  String get assistantOpportunityInProgress;
+
+  /// No description provided for @assistantOpportunityRule.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرور را از شرط ورود نسخهٔ استراتژی شروع کنید. این شرط منشأ سیگنال ثبت‌شده است.'**
+  String get assistantOpportunityRule;
+
+  /// No description provided for @assistantOpportunitySnapshot.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرور را از کندل مرجع و بازهٔ اعتبار فرصت شروع کنید. این داده مربوط به هنگام ثبت سیگنال است.'**
+  String get assistantOpportunitySnapshot;
+
+  /// No description provided for @assistantOpportunityReport.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرور را از گزارش بک‌تستِ همین نسخه شروع کنید تا نتیجهٔ تاریخی را کنار سیگنال ثبت‌شده ببینید.'**
+  String get assistantOpportunityReport;
+
+  /// No description provided for @assistantOpportunityOpenSnapshot.
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهدهٔ دادهٔ ثبت‌شده'**
+  String get assistantOpportunityOpenSnapshot;
+
+  /// No description provided for @assistantPaperProposal.
+  ///
+  /// In fa, this message translates to:
+  /// **'پیشنهاد پیش‌نمایش Paper'**
+  String get assistantPaperProposal;
+
+  /// No description provided for @assistantPaperSignalRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'حد ضرر از کف و هدف از سقف کندل ثبت‌شدهٔ سیگنال گرفته شده است.'**
+  String get assistantPaperSignalRange;
+
+  /// No description provided for @assistantPaperCostInPreview.
+  ///
+  /// In fa, this message translates to:
+  /// **'هزینه، حجم و ریسک پس از بررسی حساب و قیمت تازه در پیش‌نمایش دیده می‌شوند.'**
+  String get assistantPaperCostInPreview;
+
+  /// No description provided for @assistantPaperPreview.
+  ///
+  /// In fa, this message translates to:
+  /// **'ساخت پیش‌نمایش Paper'**
+  String get assistantPaperPreview;
+
+  /// No description provided for @assistantPaperPreviewLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال بررسی قیمت و ریسک…'**
+  String get assistantPaperPreviewLoading;
+
+  /// No description provided for @assistantPaperPreviewInactive.
+  ///
+  /// In fa, this message translates to:
+  /// **'ساخت پیش‌نمایش به فرصت معتبر و اتصال موتور نیاز دارد.'**
+  String get assistantPaperPreviewInactive;
+
+  /// No description provided for @assistantPaperAccountNeeded.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای این پیش‌نمایش ابتدا حساب Paper را ایجاد کنید.'**
+  String get assistantPaperAccountNeeded;
+
+  /// No description provided for @assistantPaperPreviewFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نمایش Paper آماده نشد.'**
+  String get assistantPaperPreviewFailed;
+
+  /// No description provided for @assistantOpportunityCached.
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیح ذخیره‌شده'**
+  String get assistantOpportunityCached;
+
+  /// No description provided for @assistantResearchTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار مرور گزارش'**
+  String get assistantResearchTitle;
+
+  /// No description provided for @assistantResearchCompareTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار مقایسهٔ گزارش‌ها'**
+  String get assistantResearchCompareTitle;
+
+  /// No description provided for @assistantResearchProvider.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای مرور با مدل، فقط معیارهای بازده، افت سرمایه و تعداد معاملات بستهٔ خارج از نمونه به OpenAI فرستاده می‌شوند.'**
+  String get assistantResearchProvider;
+
+  /// No description provided for @assistantResearchAssumptions.
+  ///
+  /// In fa, this message translates to:
+  /// **'موتور اختلاف‌هایی در فرض‌های اجرا پیدا کرد. مرور را از همین اختلاف‌ها شروع کنید.'**
+  String get assistantResearchAssumptions;
+
+  /// No description provided for @assistantResearchReturn.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرور را از بازده خالص خارج از نمونه شروع کنید. این معیار به دورهٔ ثبت‌شده در گزارش محدود است.'**
+  String get assistantResearchReturn;
+
+  /// No description provided for @assistantResearchDrawdown.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرور را از بیشترین افت سرمایه خارج از نمونه شروع کنید. این افت فاصلهٔ یک قله تا کف بعدی را نشان می‌دهد.'**
+  String get assistantResearchDrawdown;
+
+  /// No description provided for @assistantResearchSample.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرور را از تعداد معاملات بستهٔ خارج از نمونه شروع کنید. نمونهٔ کوچک دامنهٔ نتیجه‌گیری را محدود می‌کند.'**
+  String get assistantResearchSample;
+
+  /// No description provided for @assistantResearchThin.
+  ///
+  /// In fa, this message translates to:
+  /// **'رسیدن دست‌کم به {minimum} معاملهٔ بسته برای همهٔ گزارش‌ها احراز نشده است. نتیجه را با توجه به محدودیت نمونه بخوانید.'**
+  String assistantResearchThin(int minimum);
+
+  /// No description provided for @assistantResearchSources.
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهدهٔ منابع گزارش'**
+  String get assistantResearchSources;
+
+  /// No description provided for @assistantResearchOos.
+  ///
+  /// In fa, this message translates to:
+  /// **'دورهٔ خارج از نمونه'**
+  String get assistantResearchOos;
+
+  /// No description provided for @assistantResearchMissingMetric.
+  ///
+  /// In fa, this message translates to:
+  /// **'این معیار برای این گزارش در دسترس نیست.'**
+  String get assistantResearchMissingMetric;
+
+  /// No description provided for @assistantDraftTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس از متن'**
+  String get assistantDraftTitle;
+
+  /// No description provided for @assistantDraftDescription.
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیح استراتژی'**
+  String get assistantDraftDescription;
+
+  /// No description provided for @assistantDraftExample.
+  ///
+  /// In fa, this message translates to:
+  /// **'مثال: روی کندل ۱ ساعته، بالای میانگین ۲۰ کندلی وارد شو و زیر میانگین ۱۰ کندلی خارج شو. سهم سرمایه ۲۵٪.'**
+  String get assistantDraftExample;
+
+  /// No description provided for @assistantDraftDisclosure.
+  ///
+  /// In fa, this message translates to:
+  /// **'متنی که اینجا وارد می‌کنید برای ساخت پیش‌نویس به OpenAI ارسال می‌شود.'**
+  String get assistantDraftDisclosure;
+
+  /// No description provided for @assistantDraftSubmit.
+  ///
+  /// In fa, this message translates to:
+  /// **'ساخت پیش‌نویس'**
+  String get assistantDraftSubmit;
+
+  /// No description provided for @assistantDraftReady.
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس آمادهٔ بازبینی است'**
+  String get assistantDraftReady;
+
+  /// No description provided for @assistantDraftNeedsDefinition.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای تهیهٔ پیش‌نویس، این موارد را در متن مشخص کنید'**
+  String get assistantDraftNeedsDefinition;
+
+  /// No description provided for @assistantDraftAskEntry.
+  ///
+  /// In fa, this message translates to:
+  /// **'در بسته‌شدن کندل کدام شرط باعث ورود می‌شود؟'**
+  String get assistantDraftAskEntry;
+
+  /// No description provided for @assistantDraftAskExit.
+  ///
+  /// In fa, this message translates to:
+  /// **'کدام شرط روی کندل بسته‌شده باعث خروج می‌شود؟'**
+  String get assistantDraftAskExit;
+
+  /// No description provided for @assistantDraftAskExposure.
+  ///
+  /// In fa, this message translates to:
+  /// **'چه درصدی از سرمایه به موقعیت اختصاص یابد؟ درصد را با رقم بنویسید.'**
+  String get assistantDraftAskExposure;
+
+  /// No description provided for @assistantDraftAskTimeframe.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازهٔ پایهٔ کندل کدام است؟ ۱ یا ۱۵ دقیقه، ۱ یا ۴ ساعت، یا ۱ روز.'**
+  String get assistantDraftAskTimeframe;
+
+  /// No description provided for @assistantDraftAskSupported.
+  ///
+  /// In fa, this message translates to:
+  /// **'شرط را با قواعد ورود و خروج اسپات و دادهٔ کندل بسته‌شده تعریف کنید.'**
+  String get assistantDraftAskSupported;
+
+  /// No description provided for @assistantDraftAskParameters.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام اندیکاتور، دوره و آستانه‌های لازم را مشخص کنید و عددها را با رقم بنویسید.'**
+  String get assistantDraftAskParameters;
+
+  /// No description provided for @assistantDraftEntry.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود وقتی {rule} باشد.'**
+  String assistantDraftEntry(String rule);
+
+  /// No description provided for @assistantDraftExit.
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج وقتی {rule} باشد.'**
+  String assistantDraftExit(String rule);
+
+  /// No description provided for @assistantDraftExposure.
+  ///
+  /// In fa, this message translates to:
+  /// **'سهم سرمایه'**
+  String get assistantDraftExposure;
+
+  /// No description provided for @assistantDraftData.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازهٔ پایه {timeframe}، با حداقل {bars} کندل بسته برای بررسی قواعد'**
+  String assistantDraftData(String timeframe, int bars);
+
+  /// No description provided for @assistantDraftOpenEditor.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازبینی در ویرایشگر قواعد'**
+  String get assistantDraftOpenEditor;
+
+  /// No description provided for @assistantOpportunityTokens.
+  ///
+  /// In fa, this message translates to:
+  /// **'{input} توکن ورودی، {output} توکن خروجی'**
+  String assistantOpportunityTokens(int input, int output);
 
   /// No description provided for @marketOpportunityReport.
   ///

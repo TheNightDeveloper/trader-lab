@@ -22,6 +22,8 @@ import '../features/reports/compare_screen.dart';
 import '../features/reports/report_screen.dart';
 import '../features/reports/reports_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/shadow/shadow_screen.dart';
+import '../features/daily_review/daily_review_screen.dart';
 import '../shell/app_shell.dart';
 import 'nav.dart';
 
@@ -96,12 +98,25 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
           path: Dest.learning.path,
           pageBuilder: (context, state) => _page(context, state, const LearningScreen()),
         ),
+        GoRoute(path: Dest.shadow.path, pageBuilder: (context, state) => _page(context, state, const ShadowScreen())),
+        GoRoute(
+          path: '/shadow/:id',
+          redirect: (context, state) {
+            final id = Int64.tryParseInt(state.pathParameters['id'] ?? '');
+            return id == null || id <= Int64.ZERO ? Dest.shadow.path : null;
+          },
+          pageBuilder: (context, state) => _page(context, state, ShadowScreen(id: Int64.parseInt(state.pathParameters['id']!))),
+        ),
         GoRoute(
           path: Dest.chart.path,
           pageBuilder: (context, state) =>
               _page(context, state, ChartScreen(report: state.uri.queryParameters['report'])),
         ),
         GoRoute(path: Dest.data.path, pageBuilder: (context, state) => _page(context, state, const DataScreen())),
+        GoRoute(
+          path: Dest.dailyReview.path,
+          pageBuilder: (context, state) => _page(context, state, const DailyReviewScreen()),
+        ),
         GoRoute(
           path: Dest.market.path,
           pageBuilder: (context, state) => _page(

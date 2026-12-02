@@ -28,6 +28,23 @@ type AlgorithmVersion struct {
 	CreatedAt   time.Time
 }
 
+type AssistantRun struct {
+	ID             int64
+	OpportunityID  *int64
+	EvidenceSha256 string
+	Model          string
+	PromptVersion  string
+	StartedAt      time.Time
+	LatencyMs      *int64
+	Status         string
+	Focus          string
+	InputTokens    pgtype.Int4
+	OutputTokens   pgtype.Int4
+	ReportIds      []string
+	RuleDraft      bool
+	ShadowHourID   *int64
+}
+
 type Attempt struct {
 	ExperimentID string
 	Seq          int32
@@ -73,6 +90,12 @@ type CycleCandidate struct {
 	Status     string
 	Failure    string
 	Result     []byte
+}
+
+type DailyReviewStatus struct {
+	Singleton       bool
+	ReminderEnabled bool
+	ReviewedDay     *time.Time
 }
 
 type Dataset struct {
@@ -414,6 +437,48 @@ type Setting struct {
 	Key       string
 	Value     []byte
 	UpdatedAt time.Time
+}
+
+type ShadowDeployment struct {
+	ID                    int64
+	Symbol                string
+	RuleVersionID         int64
+	RuleContentHash       string
+	ReportID              string
+	RegisteredAt          time.Time
+	StartAt               time.Time
+	EndAt                 time.Time
+	SettledAt             *time.Time
+	State                 string
+	SimConfig             []byte
+	SpecRevision          string
+	RuntimePolicy         string
+	FillModel             string
+	AiModel               string
+	AiPromptVersion       string
+	EngineBuild           string
+	UserTrack             bool
+	ModelInputPerMillion  *int64
+	ModelOutputPerMillion *int64
+}
+
+type ShadowHour struct {
+	ID             int64
+	DeploymentID   int64
+	ClosedAt       time.Time
+	ObservedAt     time.Time
+	DecisionAt     time.Time
+	Bar            []byte
+	Warmup         []byte
+	Reason         string
+	Gate           string
+	GateResolvedAt *time.Time
+}
+
+type ShadowUserDecision struct {
+	HourID    int64
+	Allow     bool
+	DecidedAt time.Time
 }
 
 type StrategyRuleVersion struct {

@@ -542,3 +542,97 @@ recorded opportunity and rule, the hashed plan, the revalidation candle and one
 execution event at a time. Older receipts can lack revalidation candle evidence.
 Personal notes use separate append-only revisions so editing them leaves the
 trade history and replay stable.
+
+## ADR-064 Constrain the first assistant action to recorded evidence
+
+The opportunity assistant gives a replaceable provider a fixed observation
+payload. Its structured reply selects one of three evidence references. The API
+resolves prices, timestamps and links from the verified market record. Prompt
+inputs contain the engine's match category and OHLC, with strategy definitions,
+workspace records and user text kept local.
+
+The outbound-order guard permits the literal OpenAI inference POST in the
+adapter and continues to scan that file for order endpoints and signed requests.
+The adapter refuses redirects. A planted order request in the same file fails
+the guard.
+
+PostgreSQL serializes admission, reserves one UTC daily request before calling
+the provider, and reuses successes by opportunity, snapshot, model and prompt.
+Failed and interrupted attempts count against the cap. Provider-reported token
+counts and elapsed time are recorded when they are available. This controls
+request volume. Monetary attribution will require pinned price metadata.
+
+Report review extends the same budget and audit history with ordered report IDs
+and an evidence digest. The model sees only approved OOS metrics. The comparison
+engine's blocking assumptions take precedence, and the API returns those values
+without inference when they differ. The database refuses a downgrade to migration
+21 while research assistant audit rows exist.
+
+## ADR-065 Validate natural-language rule drafts before review
+
+Drafting sends a bounded description to the pinned provider. Its structured
+reply carries a candidate AST or allowlisted clarification codes. The engine
+compiles the candidate through the same `rules/v1` validator as Library Save.
+It also checks the stated numeric literals, candle intervals and capital share.
+Those checks establish that the inputs were mentioned. Reviewing the proposed
+entry and exit still requires the user in the existing rule editor.
+
+Draft attempts share the assistant quota and record a description digest,
+status, usage and latency. PostgreSQL deduplicates concurrent submissions of
+the same text. The description and generated AST are transient. Only the regular
+explicit save stores the edited definition as a strategy version.
+
+## ADR-066 Register the first prospective Shadow comparison
+
+One active deployment pins a USDT spot symbol, a saved hourly rule and its
+report. The simulator configuration, instrument specification, engine build,
+model and prompt are stored before the next full UTC hour. The window spans
+seven days. Both tracks use the causal hourly simulator with separate capital
+and the same fees, latency and slippage. Each captured candle has a common
+decision cutoff two minutes after close. A gap ends the observed prefix.
+
+The baseline uses the validated rule. The filtered track evaluates the same
+entry plus a bounded model gate from the recorded candle. Declined, unavailable
+or late gates suppress only that entry. Both tracks keep rule exits and continue
+with their own simulation state. A committed gate claim is expired after its
+deadline if the engine restarts. Candle revisions arriving after capture stay
+outside the comparison. Assistant token usage shares the existing quota and is
+reported separately from simulated execution costs.
+
+## ADR-067 Freeze user intervention and report Shadow differences
+
+An optional user track is registered with the deployment. Its only intervention
+is an allow or skip decision for a recorded entry signal before the common
+cutoff. The first decision is immutable and an identical retry recovers its
+receipt. Signals without a decision default to skip. The user track keeps the
+same execution assumptions and rule exits as both other tracks.
+
+Attribution compares observed-prefix metrics and sets of emitted entry decisions
+against baseline, keyed by the signal candle. A decision and its simulated fill
+are separate evidence. Operator-provided token rates are immutable per deployment
+and are applied to observed usage outside the simulated trading metrics.
+
+## ADR-068 Compose Daily Review from recorded workspace data
+
+Daily Review uses the engine's UTC day and one read-only database snapshot.
+It reads reconciled Paper positions, checks open opportunities against committed
+feed candles, and links to the active or most recent Shadow run. Concentration
+is each symbol's share of the total marked value of open Paper positions. A
+missing mark suppresses the concentration calculation. Data-quality events come
+from issues detected today for watched symbols, open positions, or the selected
+Shadow run.
+
+The in-app reminder is opt-in. PostgreSQL stores the setting and the last
+acknowledged UTC day. Opening the review leaves it unread until explicitly
+marked. Duplicate acknowledgements of the same day are idempotent. An open page
+from the previous day cannot mark the new day as reviewed.
+
+
+## ADR-069 Use immutable signal levels for assistant Paper preview
+
+The model continues to select an explanation from recorded evidence. The Go
+engine verifies the snapshot and offers its low and high as Paper levels when
+they bracket the recorded close and match the symbol's price increments.
+Preview derives those prices on the server, records the source in the hashed
+plan, and applies the usual live-price, account and cost gates. The normal
+Paper review still requires separate explicit confirmation.

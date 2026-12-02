@@ -461,8 +461,10 @@ type PreviewPaperPlanRequest struct {
 	OpportunityId int64                  `protobuf:"varint,2,opt,name=opportunity_id,json=opportunityId,proto3" json:"opportunity_id,omitempty"`
 	Stop          *Money                 `protobuf:"bytes,3,opt,name=stop,proto3" json:"stop,omitempty"`
 	TakeProfit    *Money                 `protobuf:"bytes,4,opt,name=take_profit,json=takeProfit,proto3" json:"take_profit,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Use the recorded signal range. Mutually exclusive with manual prices.
+	UseSignalRange bool `protobuf:"varint,5,opt,name=use_signal_range,json=useSignalRange,proto3" json:"use_signal_range,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *PreviewPaperPlanRequest) Reset() {
@@ -521,6 +523,13 @@ func (x *PreviewPaperPlanRequest) GetTakeProfit() *Money {
 		return x.TakeProfit
 	}
 	return nil
+}
+
+func (x *PreviewPaperPlanRequest) GetUseSignalRange() bool {
+	if x != nil {
+		return x.UseSignalRange
+	}
+	return false
 }
 
 type PreviewPaperPlanResponse struct {
@@ -2630,6 +2639,7 @@ type PaperPlan struct {
 	ReferenceCandleClosedAtUnixMs int64                  `protobuf:"varint,25,opt,name=reference_candle_closed_at_unix_ms,json=referenceCandleClosedAtUnixMs,proto3" json:"reference_candle_closed_at_unix_ms,omitempty"`
 	ReferenceCandleRevision       int32                  `protobuf:"varint,26,opt,name=reference_candle_revision,json=referenceCandleRevision,proto3" json:"reference_candle_revision,omitempty"`
 	EngineBuildSha256             string                 `protobuf:"bytes,27,opt,name=engine_build_sha256,json=engineBuildSha256,proto3" json:"engine_build_sha256,omitempty"`
+	UsesSignalRange               bool                   `protobuf:"varint,28,opt,name=uses_signal_range,json=usesSignalRange,proto3" json:"uses_signal_range,omitempty"`
 	unknownFields                 protoimpl.UnknownFields
 	sizeCache                     protoimpl.SizeCache
 }
@@ -2853,6 +2863,13 @@ func (x *PaperPlan) GetEngineBuildSha256() string {
 	return ""
 }
 
+func (x *PaperPlan) GetUsesSignalRange() bool {
+	if x != nil {
+		return x.UsesSignalRange
+	}
+	return false
+}
+
 var File_lab_v1_paper_proto protoreflect.FileDescriptor
 
 const file_lab_v1_paper_proto_rawDesc = "" +
@@ -2880,13 +2897,14 @@ const file_lab_v1_paper_proto_rawDesc = "" +
 	"\x11max_spot_exposure\x18\x06 \x01(\v2\r.lab.v1.MoneyR\x0fmaxSpotExposure\x12*\n" +
 	"\bfee_rate\x18\a \x01(\v2\x0f.lab.v1.DecimalR\afeeRate\x124\n" +
 	"\rslippage_rate\x18\b \x01(\v2\x0f.lab.v1.DecimalR\fslippageRate\x12%\n" +
-	"\x0eentries_paused\x18\t \x01(\bR\rentriesPaused\"\xc1\x01\n" +
+	"\x0eentries_paused\x18\t \x01(\bR\rentriesPaused\"\xeb\x01\n" +
 	"\x17PreviewPaperPlanRequest\x12,\n" +
 	"\aaccount\x18\x01 \x01(\v2\x12.lab.v1.AccountRefR\aaccount\x12%\n" +
 	"\x0eopportunity_id\x18\x02 \x01(\x03R\ropportunityId\x12!\n" +
 	"\x04stop\x18\x03 \x01(\v2\r.lab.v1.MoneyR\x04stop\x12.\n" +
 	"\vtake_profit\x18\x04 \x01(\v2\r.lab.v1.MoneyR\n" +
-	"takeProfit\"}\n" +
+	"takeProfit\x12(\n" +
+	"\x10use_signal_range\x18\x05 \x01(\bR\x0euseSignalRange\"}\n" +
 	"\x18PreviewPaperPlanResponse\x12%\n" +
 	"\x04plan\x18\x01 \x01(\v2\x11.lab.v1.PaperPlanR\x04plan\x12:\n" +
 	"\vrestriction\x18\x02 \x01(\v2\x18.lab.v1.PaperRestrictionR\vrestriction\"2\n" +
@@ -3049,7 +3067,7 @@ const file_lab_v1_paper_proto_rawDesc = "" +
 	"\x19_candle_opened_at_unix_ms\">\n" +
 	"\x10PaperRestriction\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x16\n" +
-	"\x06detail\x18\x02 \x01(\tR\x06detail\"\x85\n" +
+	"\x06detail\x18\x02 \x01(\tR\x06detail\"\xb1\n" +
 	"\n" +
 	"\tPaperPlan\x12\x1b\n" +
 	"\tplan_hash\x18\x01 \x01(\tR\bplanHash\x12,\n" +
@@ -3084,7 +3102,8 @@ const file_lab_v1_paper_proto_rawDesc = "" +
 	"fill_model\x18\x18 \x01(\tR\tfillModel\x12I\n" +
 	"\"reference_candle_closed_at_unix_ms\x18\x19 \x01(\x03R\x1dreferenceCandleClosedAtUnixMs\x12:\n" +
 	"\x19reference_candle_revision\x18\x1a \x01(\x05R\x17referenceCandleRevision\x12.\n" +
-	"\x13engine_build_sha256\x18\x1b \x01(\tR\x11engineBuildSha256*\xa7\x01\n" +
+	"\x13engine_build_sha256\x18\x1b \x01(\tR\x11engineBuildSha256\x12*\n" +
+	"\x11uses_signal_range\x18\x1c \x01(\bR\x0fusesSignalRange*\xa7\x01\n" +
 	"\x13PaperReductionState\x12%\n" +
 	"!PAPER_REDUCTION_STATE_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dPAPER_REDUCTION_STATE_PENDING\x10\x01\x12 \n" +

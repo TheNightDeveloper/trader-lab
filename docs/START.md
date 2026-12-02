@@ -90,6 +90,73 @@ The engine reads `engine.json` from its working directory (`engine/engine.json` 
 | `research_share` | Concurrent research slots as a percentage of CPU count (1..100); this is not an OS CPU quota |
 | `research_memory_mib` | Shared conservative active-work budget, default 1024 MiB, valid 16..65536; exhaustion rejects the job with a reason |
 | `live_symbols` | Pairs kept current from the REST mirror; `[]` turns live data off |
+| `assistant_daily_requests` | Maximum paid assistant attempts per UTC day. Default `0` disables inference |
+
+To enable explanations, set a positive `assistant_daily_requests` and provide
+`TRADINGLAB_ASSISTANT_API_KEY` in the engine process environment before starting
+it. The first adapter uses the pinned `gpt-4.1-mini-2025-04-14` model. An explicit
+explanation request sends the instrument symbol, recorded rule-match category,
+last candle OHLC, and opportunity validity duration to OpenAI. Successful results
+are reused for the same observation, snapshot, model and prompt version.
+When the saved candle has a usable low and high on either side of the signal
+close, the opportunity assistant shows them as candidate Paper levels. Click
+**ساخت پیش‌نمایش Paper** to review the account-adjusted size, risk and estimated
+execution cost. The preview records its price source beside those values.
+Confirmation happens on the normal Paper review page.
+
+Report review uses the same quota and sends only available out-of-sample return,
+drawdown and closed-trade counts. The engine checks the comparison assumptions
+before inference. When assumptions differ, it returns the differences locally.
+
+In **کتابخانهٔ قواعد → پیش‌نویس از متن**, include the entry and exit
+conditions, base candle interval and capital share as a percentage. Write
+periods and thresholds in digits. Submitting sends the typed description to
+OpenAI under the same quota. A complete draft opens in the standard rule editor
+for review and an explicit save. For ambiguous text, edit the description with
+the requested details and submit again.
+
+In **اجرای سایه**, select a live-watch symbol and a rule with a current hourly
+report. Registration freezes the report's simulation assumptions and starts
+at the next UTC hour for seven days. Each observed signal can consume assistant
+budget. The simulator processes the recorded prefix on its own timeline, and a
+manual stop keeps the observed results available for review.
+
+Enable the user decision track during registration to allow or skip each entry
+before its displayed cutoff. The first decision is final. A signal without a
+decision by the deadline is skipped on the user track. Existing deployments
+retain their originally registered tracks.
+
+The optional `shadow_model_rates` engine setting accepts decimal USDT strings
+`input_usdt_per_million` and `output_usdt_per_million`. A new deployment freezes
+these rates for its operational cost estimate. The estimate uses the provider's
+recorded token counts at the configured rates. Unknown usage is shown separately.
+
+### Seven-day live acceptance
+
+Before starting the P4 acceptance run:
+
+- [ ] Create an [OpenAI API key](https://platform.openai.com/api-keys).
+- [ ] Set `TRADINGLAB_ASSISTANT_API_KEY` in the engine process environment and
+  keep the key out of repository files. Set `assistant_daily_requests` to a
+  positive daily limit in the engine config, then start or restart the engine.
+
+Register the chosen hourly rule and symbol with the intended AI request cap
+and model rates already configured. Enable the user track at registration if
+user decisions should be included. Keep the same engine build and a live
+feed running through the last hour's displayed decision cutoff.
+
+Record the deployment ID at registration. At the end, record its final state,
+captured hours (168 for a complete run), entries and closed trades by track,
+net P&L and deltas against the baseline, model attempts, unknown token usage
+and estimated model cost. Keep the baseline visible regardless of the result.
+If the run stops at a gap, build change or explicit stop, keep its observed
+prefix and register a fresh run for the complete observation window.
+
+Open **Daily Review (مرور روزانه)** from the sidebar to review the engine's
+current UTC day. It links to Paper receipts, the reports that support observed
+opportunities, the selected Shadow deployment, and data-quality issues.
+Enable the in-app reminder on the review page if desired. Marking the day as
+reviewed clears its reminder across sessions. The next UTC day starts unread.
 
 ## 5. First use
 

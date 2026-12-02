@@ -289,6 +289,7 @@ const PreviewPaperPlanRequest$json = {
       '6': '.lab.v1.Money',
       '10': 'takeProfit'
     },
+    {'1': 'use_signal_range', '3': 5, '4': 1, '5': 8, '10': 'useSignalRange'},
   ],
 };
 
@@ -297,7 +298,8 @@ final $typed_data.Uint8List previewPaperPlanRequestDescriptor = $convert.base64D
     'ChdQcmV2aWV3UGFwZXJQbGFuUmVxdWVzdBIsCgdhY2NvdW50GAEgASgLMhIubGFiLnYxLkFjY2'
     '91bnRSZWZSB2FjY291bnQSJQoOb3Bwb3J0dW5pdHlfaWQYAiABKANSDW9wcG9ydHVuaXR5SWQS'
     'IQoEc3RvcBgDIAEoCzINLmxhYi52MS5Nb25leVIEc3RvcBIuCgt0YWtlX3Byb2ZpdBgEIAEoCz'
-    'INLmxhYi52MS5Nb25leVIKdGFrZVByb2ZpdA==');
+    'INLmxhYi52MS5Nb25leVIKdGFrZVByb2ZpdBIoChB1c2Vfc2lnbmFsX3JhbmdlGAUgASgIUg51'
+    'c2VTaWduYWxSYW5nZQ==');
 
 @$core.Deprecated('Use previewPaperPlanResponseDescriptor instead')
 const PreviewPaperPlanResponse$json = {
@@ -1523,6 +1525,13 @@ const PaperPlan$json = {
       '5': 9,
       '10': 'engineBuildSha256'
     },
+    {
+      '1': 'uses_signal_range',
+      '3': 28,
+      '4': 1,
+      '5': 8,
+      '10': 'usesSignalRange'
+    },
   ],
 };
 
@@ -1551,7 +1560,7 @@ final $typed_data.Uint8List paperPlanDescriptor = $convert.base64Decode(
     'cmVuY2VfY2FuZGxlX2Nsb3NlZF9hdF91bml4X21zGBkgASgDUh1yZWZlcmVuY2VDYW5kbGVDbG'
     '9zZWRBdFVuaXhNcxI6ChlyZWZlcmVuY2VfY2FuZGxlX3JldmlzaW9uGBogASgFUhdyZWZlcmVu'
     'Y2VDYW5kbGVSZXZpc2lvbhIuChNlbmdpbmVfYnVpbGRfc2hhMjU2GBsgASgJUhFlbmdpbmVCdW'
-    'lsZFNoYTI1Ng==');
+    'lsZFNoYTI1NhIqChF1c2VzX3NpZ25hbF9yYW5nZRgcIAEoCFIPdXNlc1NpZ25hbFJhbmdl');
 
 const $core.Map<$core.String, $core.dynamic> PaperServiceBase$json = {
   '1': 'PaperService',

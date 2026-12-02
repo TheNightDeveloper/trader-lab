@@ -2,6 +2,138 @@
 
 Update at the end of every session.
 
+## P4 Paper proposal and acceptance (2026-11-30)
+
+The opportunity assistant can open a Paper preview using price levels derived
+from its verified signal candle. Paper calculates the size, risk and estimated
+cost through the existing gates and records the level source in the review.
+The user confirms a preview explicitly through the existing Paper review.
+
+The controlled PostgreSQL test exercises all 168 hourly closes to the
+registered Shadow completion boundary. To close P4 live acceptance, create and
+configure the assistant API key, set a positive daily request cap, and record
+the results of a full seven-day deployment with the live feed. See the
+[seven-day live acceptance checklist](START.md#seven-day-live-acceptance).
+
+The focused PostgreSQL tests, all 58 Flutter tests, Dart analysis and the web
+release build passed. The full Go suite still reports the pre-existing `TestRoundTripFitReference`
+fixture mismatch on the local runner. The same mismatch reproduced on main.
+
+## P4 Daily Review (2026-11-28)
+
+Daily Review shows open Paper positions, concentration by marked value, open
+and expired opportunities, the selected Shadow strategy, and local data-quality
+events for the current engine UTC day. It links to the underlying records and
+offers a next step for review. Concentration is unavailable when an open position
+lacks a fresh mark. The opportunity previews show up to five records per group.
+
+The optional in-app reminder and today's acknowledgement are stored in
+PostgreSQL. Acknowledgement clears the reminder across tabs and restarts. A new
+UTC day has its own acknowledgement. External events and delivery channels are
+outside this slice.
+
+Go with PostgreSQL and the 57 existing Flutter tests passed. Chrome exercised
+open positions, missing marks, opportunity expiry, Shadow links and reminder
+rollover at 390 and 1440 pixels with a controlled feed. Release web built and
+the changed Dart files passed static analysis. Full-app analysis reports four
+existing lint infos in the Learning screen.
+
+The seven-day live observation gate remains open.
+
+## P4 Shadow user decisions and attribution (2026-11-28)
+
+Shadow can register an optional user-decision track alongside the baseline and
+AI tracks. Each observed signal accepts one approval or skip before the common
+cutoff. Retrying the same decision returns the original receipt. An unanswered
+signal skips the entry in the user track.
+
+All tracks replay the same captured candles. The Shadow page shows simulated
+entry and fill evidence, net PnL and return deltas from baseline, entry overlap,
+24-hour PnL, and a warning for small trade samples. The cost estimate uses the
+rates recorded at registration and flags attempts with missing token usage.
+
+PostgreSQL tests covered concurrent retries, the exact cutoff, and fill
+differences across tracks. The Go and existing Flutter suites passed. Chrome
+exercised registration, approval, all three results, and the 24-hour table at
+390 pixels, plus stopping at 1440 pixels with a controlled market and provider.
+
+## P4 prospective Shadow deployment (2026-11-28)
+
+Shadow registers one active hourly run for a USDT spot symbol. It pins the
+rule, report, simulation assumptions and AI policy for a seven-day window
+starting at the next full UTC hour. The worker captures each candle before a
+fixed cutoff. Both tracks reuse the causal simulator with independent capital.
+The AI filter can veto an entry. The rule governs exits on both tracks.
+
+The Shadow page lists registered assumptions, captured candle times, gate
+outcomes, simulated metrics and separate token usage. An interrupted data
+window retains its observed prefix. Model unavailability vetoes new filtered
+entries and leaves baseline and exits running. Existing Paper accounts are
+independent of the Shadow simulation.
+
+PostgreSQL tests covered the common decision cutoff, missed-hour termination,
+immutable candle evidence, continued exits after model failure and an unchanged
+Paper ledger. Chrome verified registration, live capture, review and stopping at
+390 and 1440 pixels against a controlled market clock and provider.
+
+## P4 natural-language strategy draft (2026-11-28)
+
+The rule library accepts a Persian strategy description with entry, exit,
+capital percentage and base timeframe. The assistant returns clarification
+questions or an editable `rules/v1` AST and its required candle history. The
+engine compiles the AST and checks numeric literals against the input before
+presenting it. The existing editor handles review and explicit version saving.
+
+Draft inference shares the assistant quota. Concurrent identical submissions
+are deduplicated, with only a fingerprint and usage metadata kept in the audit.
+Chrome verified clarification, preview, editing and explicit saving at 390
+pixels, and opening the draft dialog at 1440 pixels. The flow used PostgreSQL
+and a controlled provider.
+
+The next P4 slice is prospective Shadow deployment, followed by attribution
+and daily review.
+
+## P4 strategy report assistant (2026-11-28)
+
+The report and comparison screens can request a review of one saved strategy
+run or up to six reports. The model can cite an available out-of-sample return,
+drawdown or closed-trade count. The engine supplies the values, report sources
+and sample-size warning. Comparisons with blocking differences show the exact
+assumptions from the comparison engine without spending assistant budget.
+
+The research review shares the opportunity assistant's daily cap, timeout,
+deduplication and durable usage records. The Flutter panels share the existing
+request, cancellation and retry flow. The Chrome release build passed at 390
+and 1440 pixels with a controlled provider, covering single-report review,
+matched comparison, reopening a cached result and mismatched assumptions.
+The verification opened no holdout results and made no paid model calls.
+
+The next P4 slice is natural-language drafts through the existing rule
+validator. Prospective Shadow policies, attribution and daily review follow.
+
+## P4 opportunity assistant (2026-11-28)
+
+The first P4 slice explains where to start reviewing a recorded opportunity in
+Market Watch. The assistant chooses a rule, candle or backtest reference. The
+engine verifies the original causal snapshot and returns the evidence behind the
+reference. Flutter shows the selected source, token usage, and the available
+request, cancellation and retry states in Persian.
+
+The opt-in adapter uses a pinned model and stores every admitted attempt in
+PostgreSQL. Concurrent requests for the same opportunity share admission, and a
+successful response is reusable after restart. The UTC daily request cap also
+covers failures. See [configuration](START.md#4-configuration) and
+[ADR-064](DECISIONS.md#adr-064-constrain-the-first-assistant-action-to-recorded-evidence).
+
+The Chrome release build passed at 390 and 1440 pixels against the Go engine,
+PostgreSQL and a controlled provider. The flow covered cancellation, provider
+failure with Paper review still available, opening the candle source, and
+recovering the cached result after reloading. No paid provider call was made.
+
+The next P4 slices are strategy explanation and comparison, natural-language
+drafts through the existing rule validator, then prospective Shadow policies,
+attribution and the daily review. The P4 release gate remains open.
+
 ## P3 correctness and performance follow-up (2026-11-26)
 
 New Paper plans use `spot-closed-1m-v2`. Entry price eligibility uses the candle

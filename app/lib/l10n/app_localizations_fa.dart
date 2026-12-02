@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -88,6 +87,319 @@ class L10nFa extends L10n {
 
   @override
   String get navPaper => 'حساب مجازی';
+
+  @override
+  String get navDailyReview => 'مرور روزانه';
+
+  @override
+  String get screenDailyReviewSub =>
+      'موقعیت‌های مجازی، فرصت‌ها، اجرای سایه و رویدادهای ثبت‌شدهٔ امروز';
+
+  @override
+  String get dailyReviewLoading => 'در حال دریافت مرور روزانه…';
+
+  @override
+  String get dailyReviewRefresh => 'به‌روزرسانی مرور';
+
+  @override
+  String get dailyReviewDay => 'روز مرور';
+
+  @override
+  String get dailyReviewAsOf => 'زمان دریافت داده';
+
+  @override
+  String get dailyReviewReminder => 'یادآوری مرور روزانه در برنامه';
+
+  @override
+  String get dailyReviewPending => 'مرور امروز در انتظار بررسی است';
+
+  @override
+  String get dailyReviewMarkRead => 'ثبت پایان مرور امروز';
+
+  @override
+  String get dailyReviewRead => 'مرور امروز ثبت شد';
+
+  @override
+  String get dailyReviewNoPaper =>
+      'برای این محیط هنوز حساب مجازی ساخته نشده است.';
+
+  @override
+  String get dailyReviewNoPositions => 'موقعیت بازی ثبت نشده است.';
+
+  @override
+  String get dailyReviewConcentration => 'تمرکز موقعیت‌های باز';
+
+  @override
+  String get dailyReviewExposureHelp =>
+      'سهم هر نماد از ارزش بازار همهٔ موقعیت‌های باز حساب مجازی';
+
+  @override
+  String get dailyReviewExposureUnavailable =>
+      'برای محاسبهٔ سهم نمادها، قیمت تازهٔ همهٔ موقعیت‌ها و ارزش کل مثبت لازم است.';
+
+  @override
+  String get dailyReviewOpenWindow => 'فرصت‌های در مهلت امروز';
+
+  @override
+  String get dailyReviewExpired => 'فرصت‌های منقضی‌شدهٔ امروز';
+
+  @override
+  String get dailyReviewNoOpportunities => 'فرصتی برای این وضعیت ثبت نشده است.';
+
+  @override
+  String dailyReviewPreviewCount(int shown, String total) {
+    return 'نمایش $shown مورد از $total فرصت';
+  }
+
+  @override
+  String get dailyReviewUnverified => 'اعتبار فرصت نیاز به دادهٔ تازه دارد';
+
+  @override
+  String get dailyReviewExpiredStatus => 'منقضی‌شده';
+
+  @override
+  String get dailyReviewShadow => 'استراتژی تحت بررسی';
+
+  @override
+  String get dailyReviewOpenShadow => 'مشاهدهٔ اجرای سایه';
+
+  @override
+  String get dailyReviewEvents => 'رویدادهای کیفیت داده';
+
+  @override
+  String get dailyReviewNoEvents =>
+      'امروز برای نمادهای مرتبط رویداد کیفیت داده‌ای ثبت نشده است.';
+
+  @override
+  String get dailyReviewNext => 'ادامهٔ بررسی';
+
+  @override
+  String get dailyReviewCheckPositions => 'بررسی موقعیت‌ها و وضعیت حساب مجازی';
+
+  @override
+  String get dailyReviewCheckMarket => 'بررسی فرصت‌ها در دیدبان بازار';
+
+  @override
+  String get dailyReviewCheckData => 'بررسی کیفیت دادهٔ نمادها';
+
+  @override
+  String get navShadow => 'اجرای سایه';
+
+  @override
+  String get screenShadowSub =>
+      'مقایسهٔ آینده‌نگر سیاست پایه، فیلتر ورود AI و مسیر اختیاری تصمیم کاربر';
+
+  @override
+  String get shadowStart => 'اجرای سایهٔ جدید';
+
+  @override
+  String get shadowStartHelp =>
+      'نماد و نسخهٔ دارای بک‌تست ساعتی را انتخاب کنید. سرمایه و هزینه‌ها از همان گزارش ثبت می‌شوند. اجرا از ساعت کامل بعدی به مدت ۷ روز نمونه می‌گیرد و برای سیگنال‌های ورود از سهمیهٔ روزانهٔ دستیار استفاده می‌کند.';
+
+  @override
+  String get shadowLoading => 'در حال دریافت وضعیت اجرای سایه…';
+
+  @override
+  String get shadowEmpty => 'هنوز اجرای سایه‌ای ثبت نشده است.';
+
+  @override
+  String get shadowProviderUnavailable =>
+      'برای ثبت اجرای تازه، جریان بازار و دستیار را در موتور فعال کنید.';
+
+  @override
+  String get shadowRegister => 'ثبت اجرای آینده‌نگر';
+
+  @override
+  String get shadowRegistering => 'در حال ثبت اجرا…';
+
+  @override
+  String get shadowStop => 'توقف اجرا';
+
+  @override
+  String get shadowStopConfirm =>
+      'با توقف، نمونه‌برداری آینده پایان می‌یابد و نتایج ثبت‌شده برای مرور در دسترس می‌مانند.';
+
+  @override
+  String get shadowAssumptions => 'فرض‌های ثبت‌شدهٔ اجرا';
+
+  @override
+  String get shadowRegisteredAt => 'زمان ثبت اجرا';
+
+  @override
+  String get shadowWindow => 'بازهٔ ثبت‌شده';
+
+  @override
+  String get shadowFillAssumption =>
+      'تصمیم مشترک دو دقیقه بعد از بسته‌شدن کندل ساعتی ثبت می‌شود. اجرای فرضی از اولین بازشدن مجاز بعد از تصمیم استفاده می‌کند. فیلتر AI فقط ورود را بررسی می‌کند.';
+
+  @override
+  String get shadowAwaiting =>
+      'نتیجهٔ مقایسه پس از نخستین کندل کامل و رسیدن به زمان تصمیم مشترک نمایش داده می‌شود.';
+
+  @override
+  String get shadowResults => 'نتیجهٔ شبیه‌سازی';
+
+  @override
+  String get shadowBaseline => 'سیاست پایه';
+
+  @override
+  String get shadowAi => 'فیلتر AI';
+
+  @override
+  String get shadowEntries => 'ورودهای شبیه‌سازی‌شده';
+
+  @override
+  String shadowCommonHours(int hours) {
+    return 'نمونهٔ مشترک $hours کندل ساعتی';
+  }
+
+  @override
+  String shadowUsage(String input, String output) {
+    return 'مصرف مدل $input توکن ورودی و $output توکن خروجی';
+  }
+
+  @override
+  String get shadowObservations => 'شواهد کندل و تصمیم فیلتر';
+
+  @override
+  String get shadowDecisionAt => 'زمان تصمیم مشترک';
+
+  @override
+  String get shadowGateAt => 'زمان پاسخ فیلتر';
+
+  @override
+  String get shadowActive => 'اجرای فعال';
+
+  @override
+  String get shadowComplete => 'دوره کامل شد';
+
+  @override
+  String get shadowStopped => 'متوقف‌شده';
+
+  @override
+  String get shadowGap => 'پایان نمونه‌برداری به‌دلیل وقفهٔ داده';
+
+  @override
+  String get shadowBuildChanged =>
+      'پایان نمونه‌برداری به‌دلیل تغییر نسخهٔ موتور یا سیاست';
+
+  @override
+  String get shadowNoSignal => 'بدون سیگنال ورود';
+
+  @override
+  String get shadowPending => 'در حال بررسی';
+
+  @override
+  String get shadowAllow => 'ورود مجاز';
+
+  @override
+  String get shadowBlock => 'ورود رد شد';
+
+  @override
+  String get shadowGateUnavailable => 'فیلتر در دسترس نبود و ورود انجام نشد';
+
+  @override
+  String get shadowUserTrack => 'مسیر کاربر';
+
+  @override
+  String get shadowUserTrackEnable => 'فعال‌کردن مسیر تصمیم کاربر';
+
+  @override
+  String get shadowUserTrackHelp =>
+      'برای هر سیگنال، اجازه یا رد ورود را تا زمان تصمیم مشترک ثبت کنید. در صورت بی‌پاسخ ماندن، مسیر کاربر از آن ورود می‌گذرد.';
+
+  @override
+  String get shadowUserDecisionTitle => 'تصمیم کاربر برای سیگنال';
+
+  @override
+  String get shadowUserDecisionHelp =>
+      'تصمیم شما به مسیر شبیه‌سازی کاربر اعمال می‌شود.';
+
+  @override
+  String get shadowUserDeadline => 'مهلت ثبت';
+
+  @override
+  String get shadowUserAllow => 'اجازهٔ ورود در مسیر کاربر';
+
+  @override
+  String get shadowUserSkip => 'رد ورود در مسیر کاربر';
+
+  @override
+  String get shadowUserConfirm =>
+      'اولین تصمیم ثبت‌شده برای همین سیگنال اعمال می‌شود و قطعی است.';
+
+  @override
+  String get shadowUserRecorded => 'تصمیم ثبت شد.';
+
+  @override
+  String get shadowUserOpen => 'منتظر تصمیم کاربر';
+
+  @override
+  String get shadowUserUnanswered => 'مهلت بسته شد؛ بدون تصمیم';
+
+  @override
+  String get shadowComparisonHelp =>
+      'اختلاف‌ها به همین شبیه‌سازی و نمونهٔ مشترک تعلق دارند. شمار تصمیم‌ها بر اساس کندل سیگنال است.';
+
+  @override
+  String shadowSmallSample(int minimum) {
+    return 'دست‌کم یک مسیر کمتر از $minimum معاملهٔ بسته دارد. نتیجهٔ این نمونه محدود است.';
+  }
+
+  @override
+  String get shadowPnlDelta => 'اختلاف سود خالص با پایه';
+
+  @override
+  String get shadowReturnDelta => 'اختلاف بازده با پایه';
+
+  @override
+  String get shadowPercentagePoints => 'واحد درصد';
+
+  @override
+  String get shadowSharedEntries => 'تصمیم ورود مشترک با پایه';
+
+  @override
+  String get shadowBaselineOnlyEntries => 'تصمیم ورود فقط در پایه';
+
+  @override
+  String get shadowTrackOnlyEntries => 'تصمیم ورود فقط در این مسیر';
+
+  @override
+  String get shadowDailyPnl => 'سود خالص در بازه‌های ۲۴ساعته';
+
+  @override
+  String get shadowPeriodStart => 'شروع بازه';
+
+  @override
+  String get shadowPeriodHours => 'تعداد کندل‌های مشاهده‌شده';
+
+  @override
+  String get shadowOperationalCost => 'برآورد هزینهٔ عملیاتی مدل';
+
+  @override
+  String shadowModelAttempts(int attempts) {
+    return '$attempts تلاش مدل';
+  }
+
+  @override
+  String get shadowCostUnavailable => 'برآورد هزینه در دسترس نیست.';
+
+  @override
+  String shadowMissingUsage(int count) {
+    return 'مصرف کامل $count تلاش در دسترس نیست. هزینه بر پایهٔ مصرف ثبت‌شده است.';
+  }
+
+  @override
+  String get shadowInputRate => 'نرخ هر میلیون توکن ورودی';
+
+  @override
+  String get shadowOutputRate => 'نرخ هر میلیون توکن خروجی';
+
+  @override
+  String get shadowExecutionEvidence => 'زمان پرشدن ورود در مسیرها';
+
+  @override
+  String get shadowUnfilled => 'تصمیم ورود ثبت شد؛ بدون پرشدن';
 
   @override
   String get screenPaperSub => 'موجودی USDT و حدود ریسک معاملات آزمایشی اسپات';
@@ -599,6 +911,201 @@ class L10nFa extends L10n {
 
   @override
   String get marketOpportunityRule => 'مشاهدهٔ نسخه';
+
+  @override
+  String get assistantOpportunityTitle => 'دستیار بررسی فرصت';
+
+  @override
+  String get assistantOpportunityProvider =>
+      'با درخواست توضیح، دادهٔ عمومی کندل و نوع سیگنال به OpenAI فرستاده می‌شود.';
+
+  @override
+  String get assistantOpportunityRequest => 'دریافت توضیح';
+
+  @override
+  String get assistantOpportunityLoading => 'در حال دریافت پاسخ دستیار…';
+
+  @override
+  String get assistantOpportunityCancel => 'لغو درخواست';
+
+  @override
+  String get assistantOpportunityRetry => 'تلاش دوباره';
+
+  @override
+  String get assistantOpportunityFailed =>
+      'دریافت پاسخ دستیار ممکن نشد. می‌توانید دوباره تلاش کنید.';
+
+  @override
+  String get assistantUnavailable => 'دستیار برای این شواهد در دسترس نیست.';
+
+  @override
+  String get assistantOpportunityQuota =>
+      'سهمیهٔ امروز دستیار تمام شده است و در آغاز روز بعد به وقت UTC تازه می‌شود.';
+
+  @override
+  String get assistantOpportunityInProgress =>
+      'همین درخواست در حال پردازش است. کمی بعد دوباره بررسی کنید.';
+
+  @override
+  String get assistantOpportunityRule =>
+      'مرور را از شرط ورود نسخهٔ استراتژی شروع کنید. این شرط منشأ سیگنال ثبت‌شده است.';
+
+  @override
+  String get assistantOpportunitySnapshot =>
+      'مرور را از کندل مرجع و بازهٔ اعتبار فرصت شروع کنید. این داده مربوط به هنگام ثبت سیگنال است.';
+
+  @override
+  String get assistantOpportunityReport =>
+      'مرور را از گزارش بک‌تستِ همین نسخه شروع کنید تا نتیجهٔ تاریخی را کنار سیگنال ثبت‌شده ببینید.';
+
+  @override
+  String get assistantOpportunityOpenSnapshot => 'مشاهدهٔ دادهٔ ثبت‌شده';
+
+  @override
+  String get assistantPaperProposal => 'پیشنهاد پیش‌نمایش Paper';
+
+  @override
+  String get assistantPaperSignalRange =>
+      'حد ضرر از کف و هدف از سقف کندل ثبت‌شدهٔ سیگنال گرفته شده است.';
+
+  @override
+  String get assistantPaperCostInPreview =>
+      'هزینه، حجم و ریسک پس از بررسی حساب و قیمت تازه در پیش‌نمایش دیده می‌شوند.';
+
+  @override
+  String get assistantPaperPreview => 'ساخت پیش‌نمایش Paper';
+
+  @override
+  String get assistantPaperPreviewLoading => 'در حال بررسی قیمت و ریسک…';
+
+  @override
+  String get assistantPaperPreviewInactive =>
+      'ساخت پیش‌نمایش به فرصت معتبر و اتصال موتور نیاز دارد.';
+
+  @override
+  String get assistantPaperAccountNeeded =>
+      'برای این پیش‌نمایش ابتدا حساب Paper را ایجاد کنید.';
+
+  @override
+  String get assistantPaperPreviewFailed => 'پیش‌نمایش Paper آماده نشد.';
+
+  @override
+  String get assistantOpportunityCached => 'توضیح ذخیره‌شده';
+
+  @override
+  String get assistantResearchTitle => 'دستیار مرور گزارش';
+
+  @override
+  String get assistantResearchCompareTitle => 'دستیار مقایسهٔ گزارش‌ها';
+
+  @override
+  String get assistantResearchProvider =>
+      'برای مرور با مدل، فقط معیارهای بازده، افت سرمایه و تعداد معاملات بستهٔ خارج از نمونه به OpenAI فرستاده می‌شوند.';
+
+  @override
+  String get assistantResearchAssumptions =>
+      'موتور اختلاف‌هایی در فرض‌های اجرا پیدا کرد. مرور را از همین اختلاف‌ها شروع کنید.';
+
+  @override
+  String get assistantResearchReturn =>
+      'مرور را از بازده خالص خارج از نمونه شروع کنید. این معیار به دورهٔ ثبت‌شده در گزارش محدود است.';
+
+  @override
+  String get assistantResearchDrawdown =>
+      'مرور را از بیشترین افت سرمایه خارج از نمونه شروع کنید. این افت فاصلهٔ یک قله تا کف بعدی را نشان می‌دهد.';
+
+  @override
+  String get assistantResearchSample =>
+      'مرور را از تعداد معاملات بستهٔ خارج از نمونه شروع کنید. نمونهٔ کوچک دامنهٔ نتیجه‌گیری را محدود می‌کند.';
+
+  @override
+  String assistantResearchThin(int minimum) {
+    return 'رسیدن دست‌کم به $minimum معاملهٔ بسته برای همهٔ گزارش‌ها احراز نشده است. نتیجه را با توجه به محدودیت نمونه بخوانید.';
+  }
+
+  @override
+  String get assistantResearchSources => 'مشاهدهٔ منابع گزارش';
+
+  @override
+  String get assistantResearchOos => 'دورهٔ خارج از نمونه';
+
+  @override
+  String get assistantResearchMissingMetric =>
+      'این معیار برای این گزارش در دسترس نیست.';
+
+  @override
+  String get assistantDraftTitle => 'پیش‌نویس از متن';
+
+  @override
+  String get assistantDraftDescription => 'توضیح استراتژی';
+
+  @override
+  String get assistantDraftExample =>
+      'مثال: روی کندل ۱ ساعته، بالای میانگین ۲۰ کندلی وارد شو و زیر میانگین ۱۰ کندلی خارج شو. سهم سرمایه ۲۵٪.';
+
+  @override
+  String get assistantDraftDisclosure =>
+      'متنی که اینجا وارد می‌کنید برای ساخت پیش‌نویس به OpenAI ارسال می‌شود.';
+
+  @override
+  String get assistantDraftSubmit => 'ساخت پیش‌نویس';
+
+  @override
+  String get assistantDraftReady => 'پیش‌نویس آمادهٔ بازبینی است';
+
+  @override
+  String get assistantDraftNeedsDefinition =>
+      'برای تهیهٔ پیش‌نویس، این موارد را در متن مشخص کنید';
+
+  @override
+  String get assistantDraftAskEntry =>
+      'در بسته‌شدن کندل کدام شرط باعث ورود می‌شود؟';
+
+  @override
+  String get assistantDraftAskExit =>
+      'کدام شرط روی کندل بسته‌شده باعث خروج می‌شود؟';
+
+  @override
+  String get assistantDraftAskExposure =>
+      'چه درصدی از سرمایه به موقعیت اختصاص یابد؟ درصد را با رقم بنویسید.';
+
+  @override
+  String get assistantDraftAskTimeframe =>
+      'بازهٔ پایهٔ کندل کدام است؟ ۱ یا ۱۵ دقیقه، ۱ یا ۴ ساعت، یا ۱ روز.';
+
+  @override
+  String get assistantDraftAskSupported =>
+      'شرط را با قواعد ورود و خروج اسپات و دادهٔ کندل بسته‌شده تعریف کنید.';
+
+  @override
+  String get assistantDraftAskParameters =>
+      'نام اندیکاتور، دوره و آستانه‌های لازم را مشخص کنید و عددها را با رقم بنویسید.';
+
+  @override
+  String assistantDraftEntry(String rule) {
+    return 'ورود وقتی $rule باشد.';
+  }
+
+  @override
+  String assistantDraftExit(String rule) {
+    return 'خروج وقتی $rule باشد.';
+  }
+
+  @override
+  String get assistantDraftExposure => 'سهم سرمایه';
+
+  @override
+  String assistantDraftData(String timeframe, int bars) {
+    return 'بازهٔ پایه $timeframe، با حداقل $bars کندل بسته برای بررسی قواعد';
+  }
+
+  @override
+  String get assistantDraftOpenEditor => 'بازبینی در ویرایشگر قواعد';
+
+  @override
+  String assistantOpportunityTokens(int input, int output) {
+    return '$input توکن ورودی، $output توکن خروجی';
+  }
 
   @override
   String get marketOpportunityReport => 'مشاهدهٔ بک‌تست';
