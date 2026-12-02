@@ -25,4 +25,11 @@ abstract final class PnlService {
     labv1pnl.CalculateTradeRequest.new,
     labv1pnl.CalculateTradeResponse.new,
   );
+
+  static const calculatePerpetual = connect.Spec(
+    '/$name/CalculatePerpetual',
+    connect.StreamType.unary,
+    labv1pnl.CalculatePerpetualRequest.new,
+    labv1pnl.CalculatePerpetualResponse.new,
+  );
 }

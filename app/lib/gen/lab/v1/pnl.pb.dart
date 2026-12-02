@@ -17,9 +17,12 @@ import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
 import 'common.pb.dart' as $0;
+import 'pnl.pbenum.dart';
 import 'report.pb.dart' as $1;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
+
+export 'pnl.pbenum.dart';
 
 class RecalculateRequest extends $pb.GeneratedMessage {
   factory RecalculateRequest({
@@ -963,6 +966,340 @@ class CalculateTradeResponse extends $pb.GeneratedMessage {
   $0.Money ensureNetToman() => $_ensure(10);
 }
 
+class CalculatePerpetualRequest extends $pb.GeneratedMessage {
+  factory CalculatePerpetualRequest({
+    PerpetualSide? side,
+    $0.Money? entry,
+    $0.Money? exit,
+    $0.Decimal? qty,
+    $0.Money? accountEquity,
+    $core.int? leverage,
+    $0.Decimal? fee,
+    $0.Money? funding,
+  }) {
+    final result = CalculatePerpetualRequest._();
+    if (side != null) result.side = side;
+    if (entry != null) result.entry = entry;
+    if (exit != null) result.exit = exit;
+    if (qty != null) result.qty = qty;
+    if (accountEquity != null) result.accountEquity = accountEquity;
+    if (leverage != null) result.leverage = leverage;
+    if (fee != null) result.fee = fee;
+    if (funding != null) result.funding = funding;
+    return result;
+  }
+
+  CalculatePerpetualRequest._();
+
+  factory CalculatePerpetualRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CalculatePerpetualRequest()..mergeFromBuffer(data, registry);
+  factory CalculatePerpetualRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CalculatePerpetualRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CalculatePerpetualRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: CalculatePerpetualRequest.$_createMessage)
+    ..aE<PerpetualSide>(1, _omitFieldNames ? '' : 'side',
+        enumValues: PerpetualSide.values)
+    ..aOM<$0.Money>(2, _omitFieldNames ? '' : 'entry',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(3, _omitFieldNames ? '' : 'exit',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Decimal>(4, _omitFieldNames ? '' : 'qty',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..aOM<$0.Money>(5, _omitFieldNames ? '' : 'accountEquity',
+        subBuilder: $0.Money.$_createMessage)
+    ..aI(6, _omitFieldNames ? '' : 'leverage')
+    ..aOM<$0.Decimal>(7, _omitFieldNames ? '' : 'fee',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..aOM<$0.Money>(8, _omitFieldNames ? '' : 'funding',
+        subBuilder: $0.Money.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CalculatePerpetualRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CalculatePerpetualRequest copyWith(
+          void Function(CalculatePerpetualRequest) updates) =>
+      super.copyWith((message) => updates(message as CalculatePerpetualRequest))
+          as CalculatePerpetualRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CalculatePerpetualRequest() / CalculatePerpetualRequest.new instead')
+  static CalculatePerpetualRequest create() => CalculatePerpetualRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CalculatePerpetualRequest._();
+  @$core.override
+  CalculatePerpetualRequest createEmptyInstance() =>
+      CalculatePerpetualRequest._();
+  @$core.pragma('dart2js:noInline')
+  static CalculatePerpetualRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CalculatePerpetualRequest>(
+          CalculatePerpetualRequest.$_createMessage);
+  static CalculatePerpetualRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  PerpetualSide get side => $_getN(0);
+  @$pb.TagNumber(1)
+  set side(PerpetualSide value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSide() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSide() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $0.Money get entry => $_getN(1);
+  @$pb.TagNumber(2)
+  set entry($0.Money value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasEntry() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearEntry() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.Money ensureEntry() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $0.Money get exit => $_getN(2);
+  @$pb.TagNumber(3)
+  set exit($0.Money value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasExit() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearExit() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.Money ensureExit() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $0.Decimal get qty => $_getN(3);
+  @$pb.TagNumber(4)
+  set qty($0.Decimal value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasQty() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearQty() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $0.Decimal ensureQty() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  $0.Money get accountEquity => $_getN(4);
+  @$pb.TagNumber(5)
+  set accountEquity($0.Money value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAccountEquity() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAccountEquity() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $0.Money ensureAccountEquity() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  $core.int get leverage => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set leverage($core.int value) => $_setSignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLeverage() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLeverage() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $0.Decimal get fee => $_getN(6);
+  @$pb.TagNumber(7)
+  set fee($0.Decimal value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasFee() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearFee() => $_clearField(7);
+  @$pb.TagNumber(7)
+  $0.Decimal ensureFee() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $0.Money get funding => $_getN(7);
+  @$pb.TagNumber(8)
+  set funding($0.Money value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasFunding() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearFunding() => $_clearField(8);
+  @$pb.TagNumber(8)
+  $0.Money ensureFunding() => $_ensure(7);
+}
+
+class CalculatePerpetualResponse extends $pb.GeneratedMessage {
+  factory CalculatePerpetualResponse({
+    $0.Money? entryNotional,
+    $0.Money? initialMargin,
+    $0.Money? gross,
+    $0.Money? fees,
+    $0.Money? funding,
+    $0.Money? net,
+    $0.Decimal? marginRoi,
+    $0.Decimal? accountReturn,
+  }) {
+    final result = CalculatePerpetualResponse._();
+    if (entryNotional != null) result.entryNotional = entryNotional;
+    if (initialMargin != null) result.initialMargin = initialMargin;
+    if (gross != null) result.gross = gross;
+    if (fees != null) result.fees = fees;
+    if (funding != null) result.funding = funding;
+    if (net != null) result.net = net;
+    if (marginRoi != null) result.marginRoi = marginRoi;
+    if (accountReturn != null) result.accountReturn = accountReturn;
+    return result;
+  }
+
+  CalculatePerpetualResponse._();
+
+  factory CalculatePerpetualResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CalculatePerpetualResponse()..mergeFromBuffer(data, registry);
+  factory CalculatePerpetualResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CalculatePerpetualResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CalculatePerpetualResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: CalculatePerpetualResponse.$_createMessage)
+    ..aOM<$0.Money>(1, _omitFieldNames ? '' : 'entryNotional',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(2, _omitFieldNames ? '' : 'initialMargin',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(3, _omitFieldNames ? '' : 'gross',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(4, _omitFieldNames ? '' : 'fees',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(5, _omitFieldNames ? '' : 'funding',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(6, _omitFieldNames ? '' : 'net',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Decimal>(7, _omitFieldNames ? '' : 'marginRoi',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..aOM<$0.Decimal>(8, _omitFieldNames ? '' : 'accountReturn',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CalculatePerpetualResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CalculatePerpetualResponse copyWith(
+          void Function(CalculatePerpetualResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as CalculatePerpetualResponse))
+          as CalculatePerpetualResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CalculatePerpetualResponse() / CalculatePerpetualResponse.new instead')
+  static CalculatePerpetualResponse create() => CalculatePerpetualResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CalculatePerpetualResponse._();
+  @$core.override
+  CalculatePerpetualResponse createEmptyInstance() =>
+      CalculatePerpetualResponse._();
+  @$core.pragma('dart2js:noInline')
+  static CalculatePerpetualResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CalculatePerpetualResponse>(
+          CalculatePerpetualResponse.$_createMessage);
+  static CalculatePerpetualResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.Money get entryNotional => $_getN(0);
+  @$pb.TagNumber(1)
+  set entryNotional($0.Money value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEntryNotional() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEntryNotional() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.Money ensureEntryNotional() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $0.Money get initialMargin => $_getN(1);
+  @$pb.TagNumber(2)
+  set initialMargin($0.Money value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasInitialMargin() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearInitialMargin() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.Money ensureInitialMargin() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $0.Money get gross => $_getN(2);
+  @$pb.TagNumber(3)
+  set gross($0.Money value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasGross() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearGross() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.Money ensureGross() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $0.Money get fees => $_getN(3);
+  @$pb.TagNumber(4)
+  set fees($0.Money value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasFees() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearFees() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $0.Money ensureFees() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  $0.Money get funding => $_getN(4);
+  @$pb.TagNumber(5)
+  set funding($0.Money value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasFunding() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearFunding() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $0.Money ensureFunding() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  $0.Money get net => $_getN(5);
+  @$pb.TagNumber(6)
+  set net($0.Money value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasNet() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearNet() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $0.Money ensureNet() => $_ensure(5);
+
+  @$pb.TagNumber(7)
+  $0.Decimal get marginRoi => $_getN(6);
+  @$pb.TagNumber(7)
+  set marginRoi($0.Decimal value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMarginRoi() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMarginRoi() => $_clearField(7);
+  @$pb.TagNumber(7)
+  $0.Decimal ensureMarginRoi() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $0.Decimal get accountReturn => $_getN(7);
+  @$pb.TagNumber(8)
+  set accountReturn($0.Decimal value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAccountReturn() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAccountReturn() => $_clearField(8);
+  @$pb.TagNumber(8)
+  $0.Decimal ensureAccountReturn() => $_ensure(7);
+}
+
 /// PnlService: what-if on a recorded run, and a single-trade calculator. Both use
 /// the simulator math; the UI never computes P&L.
 class PnlServiceApi {
@@ -978,6 +1315,10 @@ class PnlServiceApi {
           $pb.ClientContext? ctx, CalculateTradeRequest request) =>
       _client.invoke<CalculateTradeResponse>(ctx, 'PnlService',
           'CalculateTrade', request, CalculateTradeResponse());
+  $async.Future<CalculatePerpetualResponse> calculatePerpetual(
+          $pb.ClientContext? ctx, CalculatePerpetualRequest request) =>
+      _client.invoke<CalculatePerpetualResponse>(ctx, 'PnlService',
+          'CalculatePerpetual', request, CalculatePerpetualResponse());
 }
 
 const $core.bool _omitFieldNames =

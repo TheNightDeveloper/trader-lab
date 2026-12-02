@@ -9,3 +9,32 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 // ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
 // ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+
+import 'dart:core' as $core;
+
+import 'package:protobuf/protobuf.dart' as $pb;
+
+class PerpetualSide extends $pb.ProtobufEnum {
+  static const PerpetualSide PERPETUAL_SIDE_UNSPECIFIED =
+      PerpetualSide._(0, _omitEnumNames ? '' : 'PERPETUAL_SIDE_UNSPECIFIED');
+  static const PerpetualSide PERPETUAL_SIDE_LONG =
+      PerpetualSide._(1, _omitEnumNames ? '' : 'PERPETUAL_SIDE_LONG');
+  static const PerpetualSide PERPETUAL_SIDE_SHORT =
+      PerpetualSide._(2, _omitEnumNames ? '' : 'PERPETUAL_SIDE_SHORT');
+
+  static const $core.List<PerpetualSide> values = <PerpetualSide>[
+    PERPETUAL_SIDE_UNSPECIFIED,
+    PERPETUAL_SIDE_LONG,
+    PERPETUAL_SIDE_SHORT,
+  ];
+
+  static final $core.List<PerpetualSide?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static PerpetualSide? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PerpetualSide._(super.value, super.name);
+}
+
+const $core.bool _omitEnumNames =
+    $core.bool.fromEnvironment('protobuf.omit_enum_names');

@@ -38,12 +38,16 @@ const (
 	// PnlServiceCalculateTradeProcedure is the fully-qualified name of the PnlService's CalculateTrade
 	// RPC.
 	PnlServiceCalculateTradeProcedure = "/lab.v1.PnlService/CalculateTrade"
+	// PnlServiceCalculatePerpetualProcedure is the fully-qualified name of the PnlService's
+	// CalculatePerpetual RPC.
+	PnlServiceCalculatePerpetualProcedure = "/lab.v1.PnlService/CalculatePerpetual"
 )
 
 // PnlServiceClient is a client for the lab.v1.PnlService service.
 type PnlServiceClient interface {
 	Recalculate(context.Context, *connect.Request[v1.RecalculateRequest]) (*connect.Response[v1.RecalculateResponse], error)
 	CalculateTrade(context.Context, *connect.Request[v1.CalculateTradeRequest]) (*connect.Response[v1.CalculateTradeResponse], error)
+	CalculatePerpetual(context.Context, *connect.Request[v1.CalculatePerpetualRequest]) (*connect.Response[v1.CalculatePerpetualResponse], error)
 }
 
 // NewPnlServiceClient constructs a client for the lab.v1.PnlService service. By default, it uses
@@ -69,13 +73,20 @@ func NewPnlServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			connect.WithSchema(pnlServiceMethods.ByName("CalculateTrade")),
 			connect.WithClientOptions(opts...),
 		),
+		calculatePerpetual: connect.NewClient[v1.CalculatePerpetualRequest, v1.CalculatePerpetualResponse](
+			httpClient,
+			baseURL+PnlServiceCalculatePerpetualProcedure,
+			connect.WithSchema(pnlServiceMethods.ByName("CalculatePerpetual")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // pnlServiceClient implements PnlServiceClient.
 type pnlServiceClient struct {
-	recalculate    *connect.Client[v1.RecalculateRequest, v1.RecalculateResponse]
-	calculateTrade *connect.Client[v1.CalculateTradeRequest, v1.CalculateTradeResponse]
+	recalculate        *connect.Client[v1.RecalculateRequest, v1.RecalculateResponse]
+	calculateTrade     *connect.Client[v1.CalculateTradeRequest, v1.CalculateTradeResponse]
+	calculatePerpetual *connect.Client[v1.CalculatePerpetualRequest, v1.CalculatePerpetualResponse]
 }
 
 // Recalculate calls lab.v1.PnlService.Recalculate.
@@ -88,10 +99,16 @@ func (c *pnlServiceClient) CalculateTrade(ctx context.Context, req *connect.Requ
 	return c.calculateTrade.CallUnary(ctx, req)
 }
 
+// CalculatePerpetual calls lab.v1.PnlService.CalculatePerpetual.
+func (c *pnlServiceClient) CalculatePerpetual(ctx context.Context, req *connect.Request[v1.CalculatePerpetualRequest]) (*connect.Response[v1.CalculatePerpetualResponse], error) {
+	return c.calculatePerpetual.CallUnary(ctx, req)
+}
+
 // PnlServiceHandler is an implementation of the lab.v1.PnlService service.
 type PnlServiceHandler interface {
 	Recalculate(context.Context, *connect.Request[v1.RecalculateRequest]) (*connect.Response[v1.RecalculateResponse], error)
 	CalculateTrade(context.Context, *connect.Request[v1.CalculateTradeRequest]) (*connect.Response[v1.CalculateTradeResponse], error)
+	CalculatePerpetual(context.Context, *connect.Request[v1.CalculatePerpetualRequest]) (*connect.Response[v1.CalculatePerpetualResponse], error)
 }
 
 // NewPnlServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -113,12 +130,20 @@ func NewPnlServiceHandler(svc PnlServiceHandler, opts ...connect.HandlerOption) 
 		connect.WithSchema(pnlServiceMethods.ByName("CalculateTrade")),
 		connect.WithHandlerOptions(opts...),
 	)
+	pnlServiceCalculatePerpetualHandler := connect.NewUnaryHandler(
+		PnlServiceCalculatePerpetualProcedure,
+		svc.CalculatePerpetual,
+		connect.WithSchema(pnlServiceMethods.ByName("CalculatePerpetual")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/lab.v1.PnlService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case PnlServiceRecalculateProcedure:
 			pnlServiceRecalculateHandler.ServeHTTP(w, r)
 		case PnlServiceCalculateTradeProcedure:
 			pnlServiceCalculateTradeHandler.ServeHTTP(w, r)
+		case PnlServiceCalculatePerpetualProcedure:
+			pnlServiceCalculatePerpetualHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -134,4 +159,8 @@ func (UnimplementedPnlServiceHandler) Recalculate(context.Context, *connect.Requ
 
 func (UnimplementedPnlServiceHandler) CalculateTrade(context.Context, *connect.Request[v1.CalculateTradeRequest]) (*connect.Response[v1.CalculateTradeResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.PnlService.CalculateTrade is not implemented"))
+}
+
+func (UnimplementedPnlServiceHandler) CalculatePerpetual(context.Context, *connect.Request[v1.CalculatePerpetualRequest]) (*connect.Response[v1.CalculatePerpetualResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.PnlService.CalculatePerpetual is not implemented"))
 }

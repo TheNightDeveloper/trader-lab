@@ -18,6 +18,21 @@ import 'dart:typed_data' as $typed_data;
 import 'common.pbjson.dart' as $0;
 import 'report.pbjson.dart' as $1;
 
+@$core.Deprecated('Use perpetualSideDescriptor instead')
+const PerpetualSide$json = {
+  '1': 'PerpetualSide',
+  '2': [
+    {'1': 'PERPETUAL_SIDE_UNSPECIFIED', '2': 0},
+    {'1': 'PERPETUAL_SIDE_LONG', '2': 1},
+    {'1': 'PERPETUAL_SIDE_SHORT', '2': 2},
+  ],
+};
+
+/// Descriptor for `PerpetualSide`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List perpetualSideDescriptor = $convert.base64Decode(
+    'Cg1QZXJwZXR1YWxTaWRlEh4KGlBFUlBFVFVBTF9TSURFX1VOU1BFQ0lGSUVEEAASFwoTUEVSUE'
+    'VUVUFMX1NJREVfTE9ORxABEhgKFFBFUlBFVFVBTF9TSURFX1NIT1JUEAI=');
+
 @$core.Deprecated('Use recalculateRequestDescriptor instead')
 const RecalculateRequest$json = {
   '1': 'RecalculateRequest',
@@ -367,6 +382,126 @@ final $typed_data.Uint8List calculateTradeResponseDescriptor = $convert.base64De
     'ZXJkaWN0EhIKBHRvbmUYCSABKAlSBHRvbmUSGgoIc2VudGVuY2UYCiABKAlSCHNlbnRlbmNlEi'
     'oKCW5ldF90b21hbhgLIAEoCzINLmxhYi52MS5Nb25leVIIbmV0VG9tYW4=');
 
+@$core.Deprecated('Use calculatePerpetualRequestDescriptor instead')
+const CalculatePerpetualRequest$json = {
+  '1': 'CalculatePerpetualRequest',
+  '2': [
+    {
+      '1': 'side',
+      '3': 1,
+      '4': 1,
+      '5': 14,
+      '6': '.lab.v1.PerpetualSide',
+      '10': 'side'
+    },
+    {
+      '1': 'entry',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'entry'
+    },
+    {'1': 'exit', '3': 3, '4': 1, '5': 11, '6': '.lab.v1.Money', '10': 'exit'},
+    {'1': 'qty', '3': 4, '4': 1, '5': 11, '6': '.lab.v1.Decimal', '10': 'qty'},
+    {
+      '1': 'account_equity',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'accountEquity'
+    },
+    {'1': 'leverage', '3': 6, '4': 1, '5': 5, '10': 'leverage'},
+    {'1': 'fee', '3': 7, '4': 1, '5': 11, '6': '.lab.v1.Decimal', '10': 'fee'},
+    {
+      '1': 'funding',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'funding'
+    },
+  ],
+};
+
+/// Descriptor for `CalculatePerpetualRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List calculatePerpetualRequestDescriptor = $convert.base64Decode(
+    'ChlDYWxjdWxhdGVQZXJwZXR1YWxSZXF1ZXN0EikKBHNpZGUYASABKA4yFS5sYWIudjEuUGVycG'
+    'V0dWFsU2lkZVIEc2lkZRIjCgVlbnRyeRgCIAEoCzINLmxhYi52MS5Nb25leVIFZW50cnkSIQoE'
+    'ZXhpdBgDIAEoCzINLmxhYi52MS5Nb25leVIEZXhpdBIhCgNxdHkYBCABKAsyDy5sYWIudjEuRG'
+    'VjaW1hbFIDcXR5EjQKDmFjY291bnRfZXF1aXR5GAUgASgLMg0ubGFiLnYxLk1vbmV5Ug1hY2Nv'
+    'dW50RXF1aXR5EhoKCGxldmVyYWdlGAYgASgFUghsZXZlcmFnZRIhCgNmZWUYByABKAsyDy5sYW'
+    'IudjEuRGVjaW1hbFIDZmVlEicKB2Z1bmRpbmcYCCABKAsyDS5sYWIudjEuTW9uZXlSB2Z1bmRp'
+    'bmc=');
+
+@$core.Deprecated('Use calculatePerpetualResponseDescriptor instead')
+const CalculatePerpetualResponse$json = {
+  '1': 'CalculatePerpetualResponse',
+  '2': [
+    {
+      '1': 'entry_notional',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'entryNotional'
+    },
+    {
+      '1': 'initial_margin',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'initialMargin'
+    },
+    {
+      '1': 'gross',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'gross'
+    },
+    {'1': 'fees', '3': 4, '4': 1, '5': 11, '6': '.lab.v1.Money', '10': 'fees'},
+    {
+      '1': 'funding',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'funding'
+    },
+    {'1': 'net', '3': 6, '4': 1, '5': 11, '6': '.lab.v1.Money', '10': 'net'},
+    {
+      '1': 'margin_roi',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Decimal',
+      '10': 'marginRoi'
+    },
+    {
+      '1': 'account_return',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Decimal',
+      '10': 'accountReturn'
+    },
+  ],
+};
+
+/// Descriptor for `CalculatePerpetualResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List calculatePerpetualResponseDescriptor = $convert.base64Decode(
+    'ChpDYWxjdWxhdGVQZXJwZXR1YWxSZXNwb25zZRI0Cg5lbnRyeV9ub3Rpb25hbBgBIAEoCzINLm'
+    'xhYi52MS5Nb25leVINZW50cnlOb3Rpb25hbBI0Cg5pbml0aWFsX21hcmdpbhgCIAEoCzINLmxh'
+    'Yi52MS5Nb25leVINaW5pdGlhbE1hcmdpbhIjCgVncm9zcxgDIAEoCzINLmxhYi52MS5Nb25leV'
+    'IFZ3Jvc3MSIQoEZmVlcxgEIAEoCzINLmxhYi52MS5Nb25leVIEZmVlcxInCgdmdW5kaW5nGAUg'
+    'ASgLMg0ubGFiLnYxLk1vbmV5UgdmdW5kaW5nEh8KA25ldBgGIAEoCzINLmxhYi52MS5Nb25leV'
+    'IDbmV0Ei4KCm1hcmdpbl9yb2kYByABKAsyDy5sYWIudjEuRGVjaW1hbFIJbWFyZ2luUm9pEjYK'
+    'DmFjY291bnRfcmV0dXJuGAggASgLMg8ubGFiLnYxLkRlY2ltYWxSDWFjY291bnRSZXR1cm4=');
+
 const $core.Map<$core.String, $core.dynamic> PnlServiceBase$json = {
   '1': 'PnlService',
   '2': [
@@ -379,6 +514,11 @@ const $core.Map<$core.String, $core.dynamic> PnlServiceBase$json = {
       '1': 'CalculateTrade',
       '2': '.lab.v1.CalculateTradeRequest',
       '3': '.lab.v1.CalculateTradeResponse'
+    },
+    {
+      '1': 'CalculatePerpetual',
+      '2': '.lab.v1.CalculatePerpetualRequest',
+      '3': '.lab.v1.CalculatePerpetualResponse'
     },
   ],
 };
@@ -397,10 +537,14 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
   '.lab.v1.CalculateTradeRequest': CalculateTradeRequest$json,
   '.lab.v1.CalculateTradeResponse': CalculateTradeResponse$json,
   '.lab.v1.TradeLeg': TradeLeg$json,
+  '.lab.v1.CalculatePerpetualRequest': CalculatePerpetualRequest$json,
+  '.lab.v1.CalculatePerpetualResponse': CalculatePerpetualResponse$json,
 };
 
 /// Descriptor for `PnlService`. Decode as a `google.protobuf.ServiceDescriptorProto`.
 final $typed_data.Uint8List pnlServiceDescriptor = $convert.base64Decode(
     'CgpQbmxTZXJ2aWNlEkYKC1JlY2FsY3VsYXRlEhoubGFiLnYxLlJlY2FsY3VsYXRlUmVxdWVzdB'
     'obLmxhYi52MS5SZWNhbGN1bGF0ZVJlc3BvbnNlEk8KDkNhbGN1bGF0ZVRyYWRlEh0ubGFiLnYx'
-    'LkNhbGN1bGF0ZVRyYWRlUmVxdWVzdBoeLmxhYi52MS5DYWxjdWxhdGVUcmFkZVJlc3BvbnNl');
+    'LkNhbGN1bGF0ZVRyYWRlUmVxdWVzdBoeLmxhYi52MS5DYWxjdWxhdGVUcmFkZVJlc3BvbnNlEl'
+    'sKEkNhbGN1bGF0ZVBlcnBldHVhbBIhLmxhYi52MS5DYWxjdWxhdGVQZXJwZXR1YWxSZXF1ZXN0'
+    'GiIubGFiLnYxLkNhbGN1bGF0ZVBlcnBldHVhbFJlc3BvbnNl');

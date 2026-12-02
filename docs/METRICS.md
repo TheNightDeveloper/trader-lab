@@ -8,6 +8,23 @@ This eligibility gate leaves evaluation p0.3, training causal-features/v1 and go
 
 Source of truth for every number the engine reports. Start from IMPLEMENTATION_PLAN.md §4 and expand each entry with: formula, units, frequency/annualization, minimum samples, invalid conditions, and the test that covers it.
 
+## Linear USDT perpetual scenario (P5)
+
+- Entry notional is base quantity × entry fill price. Isolated initial margin
+  is entry notional divided by leverage. Entry notional and margin round up to
+  the nearest 10⁻⁸ USDT. The account must cover initial margin and entry fee.
+- Gross price P&L is base quantity × (exit fill − entry fill) × direction
+  (+1 Long, −1 Short), rounded half-even to 10⁻⁸ USDT.
+- Net P&L is gross P&L minus both fees plus signed funding. Each fee uses the
+  assumed fill notional and rounds upward. Funding is a user-supplied USDT cash
+  flow. Positive is received and negative is paid.
+- Margin ROI divides net P&L by initial margin. Account return divides the same
+  net P&L by starting account equity. Both fractions round half-even to six
+  decimals. At fixed quantity, changing leverage changes the margin denominator.
+- The scenario uses fixed fill prices supplied by the user. It assumes the
+  position stays open until the given exit and provides no liquidation estimate.
+- Tests: `perp/TestGoldenCalculate`, `perp/TestPricePnLDoesNotDependOnLeverage`.
+
 ## Valuation and display (M1)
 
 ### USDT valuation of an asset — `fx.ToUSDT`

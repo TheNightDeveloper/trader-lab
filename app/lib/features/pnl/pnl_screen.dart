@@ -24,6 +24,8 @@ import '../reports/report_providers.dart';
 import '../reports/report_screen.dart';
 import '../settings/settings_screen.dart' show ratesProvider;
 
+part 'perp_calculator.dart';
+
 final _num = RegExp(r'^\d+(\.\d{1,8})?$');
 bool _isPos(String s) => _num.hasMatch(s.trim()) && Decimal.parse(s.trim()) > Decimal.zero;
 bool _isBps(String s) =>
@@ -65,8 +67,10 @@ class PnlScreen extends StatefulWidget {
   State<PnlScreen> createState() => _PnlScreenState();
 }
 
+enum _PnlMode { run, spot, perpetual }
+
 class _PnlScreenState extends State<PnlScreen> {
-  bool _run = true;
+  _PnlMode _mode = _PnlMode.run;
 
   @override
   Widget build(BuildContext context) {
@@ -74,16 +78,25 @@ class _PnlScreenState extends State<PnlScreen> {
     return PageFrame(
       children: [
         PageHeader(title: Dest.pnl.label(l), subtitle: l.pnlSubtitle),
-        LabChoiceChips<bool>(
-          options: [(true, l.pnlTabRun), (false, l.pnlTabTrade)],
-          selected: {_run},
-          onChanged: (v) => setState(() => _run = v.first),
+        LabChoiceChips<_PnlMode>(
+          options: [
+            (_PnlMode.run, l.pnlTabRun),
+            (_PnlMode.spot, l.pnlTabTrade),
+            (_PnlMode.perpetual, l.pnlTabPerp),
+          ],
+          selected: {_mode},
+          onChanged: (v) => setState(() => _mode = v.first),
         ),
         AnimatedSwitcher(
           duration: AppMotion.of(context, AppMotion.normal),
-          child: _run
-              ? _RunCalc(key: const ValueKey('run'), initial: widget.reportId)
-              : const _TradeCalc(key: ValueKey('trade')),
+          child: switch (_mode) {
+            _PnlMode.run => _RunCalc(
+              key: const ValueKey('run'),
+              initial: widget.reportId,
+            ),
+            _PnlMode.spot => const _TradeCalc(key: ValueKey('trade')),
+            _PnlMode.perpetual => const _PerpCalc(),
+          },
         ),
       ],
     );

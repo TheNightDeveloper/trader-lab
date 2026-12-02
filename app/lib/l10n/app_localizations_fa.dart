@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1873,13 +1874,62 @@ class L10nFa extends L10n {
 
   @override
   String get pnlSubtitle =>
-      'ببینید یک الگوریتم یا یک معامله، پس از کارمزد و لغزش، دقیقاً چقدر سود یا زیان می‌سازد — و اگر شرایط عوض شود چه می‌شود.';
+      'سود و زیان اجرای ثبت‌شده یا سناریوی یک معامله را بررسی کنید.';
 
   @override
   String get pnlTabRun => 'نتیجه یک الگوریتم (از اجرای ثبت‌شده)';
 
   @override
-  String get pnlTabTrade => 'یک معامله';
+  String get pnlTabTrade => 'معامله اسپات';
+
+  @override
+  String get pnlTabPerp => 'قرارداد دائمی';
+
+  @override
+  String get pnlPerpNote =>
+      'سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله. قیمت‌های ورود و خروج را با احتساب لغزش وارد کنید. امکان لیکوئیدشدن در این محاسبه بررسی نمی‌شود.';
+
+  @override
+  String get pnlPerpLong => 'خرید (Long)';
+
+  @override
+  String get pnlPerpShort => 'فروش (Short)';
+
+  @override
+  String get pnlPerpQty => 'مقدار دارایی پایه';
+
+  @override
+  String get pnlPerpAccount => 'ارزش حساب پیش از ورود';
+
+  @override
+  String get pnlPerpLeverage => 'اهرم';
+
+  @override
+  String get pnlPerpLeverageError => 'یک اهرم صحیح و مثبت وارد کنید.';
+
+  @override
+  String get pnlPerpFunding => 'خالص پرداخت‌های Funding';
+
+  @override
+  String get pnlPerpFundingError => 'یک مبلغ با حداکثر ۸ رقم اعشار وارد کنید.';
+
+  @override
+  String get pnlPerpFundingHelp => 'مبلغ دریافتی مثبت و مبلغ پرداختی منفی است.';
+
+  @override
+  String get pnlPerpNotional => 'ارزش اسمی ورود';
+
+  @override
+  String get pnlPerpMargin => 'مارجین اولیه';
+
+  @override
+  String get pnlPerpFees => 'مجموع کارمزدها';
+
+  @override
+  String get pnlPerpMarginRoi => 'بازده روی مارجین';
+
+  @override
+  String get pnlPerpAccountReturn => 'بازده روی ارزش حساب';
 
   @override
   String get pnlInputs => 'ورودی‌ها';

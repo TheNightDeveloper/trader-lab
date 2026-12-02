@@ -10,6 +10,7 @@ import "lab/v1/report.proto";
 service PnlService {
   rpc Recalculate(RecalculateRequest) returns (RecalculateResponse);
   rpc CalculateTrade(CalculateTradeRequest) returns (CalculateTradeResponse);
+  rpc CalculatePerpetual(CalculatePerpetualRequest) returns (CalculatePerpetualResponse);
 }
 
 message RecalculateRequest {
@@ -78,4 +79,32 @@ message CalculateTradeResponse {
   string tone = 9;
   string sentence = 10;
   Money net_toman = 11;
+}
+
+enum PerpetualSide {
+  PERPETUAL_SIDE_UNSPECIFIED = 0;
+  PERPETUAL_SIDE_LONG = 1;
+  PERPETUAL_SIDE_SHORT = 2;
+}
+
+message CalculatePerpetualRequest {
+  PerpetualSide side = 1;
+  Money entry = 2; // assumed fill price, USDT per base unit
+  Money exit = 3;  // assumed fill price, USDT per base unit
+  Decimal qty = 4;
+  Money account_equity = 5; // before opening the position
+  int32 leverage = 6;
+  Decimal fee = 7; // same rate on each leg
+  Money funding = 8; // signed net cash flow, positive when received
+}
+
+message CalculatePerpetualResponse {
+  Money entry_notional = 1;
+  Money initial_margin = 2;
+  Money gross = 3;
+  Money fees = 4;
+  Money funding = 5;
+  Money net = 6;
+  Decimal margin_roi = 7; // net / initial_margin
+  Decimal account_return = 8; // net / account_equity
 }

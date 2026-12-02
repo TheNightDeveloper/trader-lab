@@ -25,6 +25,8 @@ abstract class PnlServiceBase extends $pb.GeneratedService {
       $pb.ServerContext ctx, $2.RecalculateRequest request);
   $async.Future<$2.CalculateTradeResponse> calculateTrade(
       $pb.ServerContext ctx, $2.CalculateTradeRequest request);
+  $async.Future<$2.CalculatePerpetualResponse> calculatePerpetual(
+      $pb.ServerContext ctx, $2.CalculatePerpetualRequest request);
 
   $pb.GeneratedMessage createRequest($core.String methodName) {
     switch (methodName) {
@@ -32,6 +34,8 @@ abstract class PnlServiceBase extends $pb.GeneratedService {
         return $2.RecalculateRequest();
       case 'CalculateTrade':
         return $2.CalculateTradeRequest();
+      case 'CalculatePerpetual':
+        return $2.CalculatePerpetualRequest();
       default:
         throw $core.ArgumentError('Unknown method: $methodName');
     }
@@ -44,6 +48,8 @@ abstract class PnlServiceBase extends $pb.GeneratedService {
         return recalculate(ctx, request as $2.RecalculateRequest);
       case 'CalculateTrade':
         return calculateTrade(ctx, request as $2.CalculateTradeRequest);
+      case 'CalculatePerpetual':
+        return calculatePerpetual(ctx, request as $2.CalculatePerpetualRequest);
       default:
         throw $core.ArgumentError('Unknown method: $methodName');
     }

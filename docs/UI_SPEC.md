@@ -69,7 +69,7 @@ unreachable: banner, last data kept visible).
 | `/experiments/:id/queue` | `Queue.dc.html` | Experiment (stream progress, list attempts) | Stacked progress bar (done/failed/cancelled); tabs filter attempts server-side; pause/cancel confirm dialog. |
 | `/reports/:id` | `Report.dc.html` | Report, Pnl | Order: badges → plain summary + waterfall → equity → metric groups → folds + stress → sensitivity. Holdout section hidden behind an explicit “show” action that logs a view. |
 | `/compare` | `Compare.dc.html` | Report.Compare | Assumption diff table first; mismatches highlighted with warning banner; then chart and metrics. |
-| `/pnl` | `Calculator.dc.html` | Pnl, Fx | Two tabs. Inputs debounce 300 ms → `PnlService`. Reset restores the run's original settings. Toman shown only when a rate is chosen. |
+| `/pnl` | `Calculator.dc.html` | Pnl, Fx | Recorded run, spot trade and linear USDT perpetual scenario. Inputs debounce 300 ms → `PnlService`. Perpetual displays initial margin and net returns on margin and account equity separately. |
 | `/learning` | `Learning.dc.html` | Learning | Approve button disabled until every gate passes; approve and rollback require a confirm dialog that restates what changes. |
 | `/chart` | `Chart.dc.html` | Chart | Chart area LTR inside RTL page; selected marker drives the decision panel. Replay button disabled (later phase). |
 | `/data` | `Data.dc.html` | Data | Coverage timeline LTR; import form validates range and shows the resulting dataset version on success. |

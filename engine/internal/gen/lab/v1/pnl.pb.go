@@ -21,6 +21,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type PerpetualSide int32
+
+const (
+	PerpetualSide_PERPETUAL_SIDE_UNSPECIFIED PerpetualSide = 0
+	PerpetualSide_PERPETUAL_SIDE_LONG        PerpetualSide = 1
+	PerpetualSide_PERPETUAL_SIDE_SHORT       PerpetualSide = 2
+)
+
+// Enum value maps for PerpetualSide.
+var (
+	PerpetualSide_name = map[int32]string{
+		0: "PERPETUAL_SIDE_UNSPECIFIED",
+		1: "PERPETUAL_SIDE_LONG",
+		2: "PERPETUAL_SIDE_SHORT",
+	}
+	PerpetualSide_value = map[string]int32{
+		"PERPETUAL_SIDE_UNSPECIFIED": 0,
+		"PERPETUAL_SIDE_LONG":        1,
+		"PERPETUAL_SIDE_SHORT":       2,
+	}
+)
+
+func (x PerpetualSide) Enum() *PerpetualSide {
+	p := new(PerpetualSide)
+	*p = x
+	return p
+}
+
+func (x PerpetualSide) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PerpetualSide) Descriptor() protoreflect.EnumDescriptor {
+	return file_lab_v1_pnl_proto_enumTypes[0].Descriptor()
+}
+
+func (PerpetualSide) Type() protoreflect.EnumType {
+	return &file_lab_v1_pnl_proto_enumTypes[0]
+}
+
+func (x PerpetualSide) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PerpetualSide.Descriptor instead.
+func (PerpetualSide) EnumDescriptor() ([]byte, []int) {
+	return file_lab_v1_pnl_proto_rawDescGZIP(), []int{0}
+}
+
 type RecalculateRequest struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	ReportId string                 `protobuf:"bytes,1,opt,name=report_id,json=reportId,proto3" json:"report_id,omitempty"`
@@ -623,6 +672,206 @@ func (x *CalculateTradeResponse) GetNetToman() *Money {
 	return nil
 }
 
+type CalculatePerpetualRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Side          PerpetualSide          `protobuf:"varint,1,opt,name=side,proto3,enum=lab.v1.PerpetualSide" json:"side,omitempty"`
+	Entry         *Money                 `protobuf:"bytes,2,opt,name=entry,proto3" json:"entry,omitempty"` // assumed fill price, USDT per base unit
+	Exit          *Money                 `protobuf:"bytes,3,opt,name=exit,proto3" json:"exit,omitempty"`   // assumed fill price, USDT per base unit
+	Qty           *Decimal               `protobuf:"bytes,4,opt,name=qty,proto3" json:"qty,omitempty"`
+	AccountEquity *Money                 `protobuf:"bytes,5,opt,name=account_equity,json=accountEquity,proto3" json:"account_equity,omitempty"` // before opening the position
+	Leverage      int32                  `protobuf:"varint,6,opt,name=leverage,proto3" json:"leverage,omitempty"`
+	Fee           *Decimal               `protobuf:"bytes,7,opt,name=fee,proto3" json:"fee,omitempty"`         // same rate on each leg
+	Funding       *Money                 `protobuf:"bytes,8,opt,name=funding,proto3" json:"funding,omitempty"` // signed net cash flow, positive when received
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CalculatePerpetualRequest) Reset() {
+	*x = CalculatePerpetualRequest{}
+	mi := &file_lab_v1_pnl_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CalculatePerpetualRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CalculatePerpetualRequest) ProtoMessage() {}
+
+func (x *CalculatePerpetualRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_pnl_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CalculatePerpetualRequest.ProtoReflect.Descriptor instead.
+func (*CalculatePerpetualRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_pnl_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *CalculatePerpetualRequest) GetSide() PerpetualSide {
+	if x != nil {
+		return x.Side
+	}
+	return PerpetualSide_PERPETUAL_SIDE_UNSPECIFIED
+}
+
+func (x *CalculatePerpetualRequest) GetEntry() *Money {
+	if x != nil {
+		return x.Entry
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualRequest) GetExit() *Money {
+	if x != nil {
+		return x.Exit
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualRequest) GetQty() *Decimal {
+	if x != nil {
+		return x.Qty
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualRequest) GetAccountEquity() *Money {
+	if x != nil {
+		return x.AccountEquity
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualRequest) GetLeverage() int32 {
+	if x != nil {
+		return x.Leverage
+	}
+	return 0
+}
+
+func (x *CalculatePerpetualRequest) GetFee() *Decimal {
+	if x != nil {
+		return x.Fee
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualRequest) GetFunding() *Money {
+	if x != nil {
+		return x.Funding
+	}
+	return nil
+}
+
+type CalculatePerpetualResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EntryNotional *Money                 `protobuf:"bytes,1,opt,name=entry_notional,json=entryNotional,proto3" json:"entry_notional,omitempty"`
+	InitialMargin *Money                 `protobuf:"bytes,2,opt,name=initial_margin,json=initialMargin,proto3" json:"initial_margin,omitempty"`
+	Gross         *Money                 `protobuf:"bytes,3,opt,name=gross,proto3" json:"gross,omitempty"`
+	Fees          *Money                 `protobuf:"bytes,4,opt,name=fees,proto3" json:"fees,omitempty"`
+	Funding       *Money                 `protobuf:"bytes,5,opt,name=funding,proto3" json:"funding,omitempty"`
+	Net           *Money                 `protobuf:"bytes,6,opt,name=net,proto3" json:"net,omitempty"`
+	MarginRoi     *Decimal               `protobuf:"bytes,7,opt,name=margin_roi,json=marginRoi,proto3" json:"margin_roi,omitempty"`             // net / initial_margin
+	AccountReturn *Decimal               `protobuf:"bytes,8,opt,name=account_return,json=accountReturn,proto3" json:"account_return,omitempty"` // net / account_equity
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CalculatePerpetualResponse) Reset() {
+	*x = CalculatePerpetualResponse{}
+	mi := &file_lab_v1_pnl_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CalculatePerpetualResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CalculatePerpetualResponse) ProtoMessage() {}
+
+func (x *CalculatePerpetualResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_pnl_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CalculatePerpetualResponse.ProtoReflect.Descriptor instead.
+func (*CalculatePerpetualResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_pnl_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *CalculatePerpetualResponse) GetEntryNotional() *Money {
+	if x != nil {
+		return x.EntryNotional
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualResponse) GetInitialMargin() *Money {
+	if x != nil {
+		return x.InitialMargin
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualResponse) GetGross() *Money {
+	if x != nil {
+		return x.Gross
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualResponse) GetFees() *Money {
+	if x != nil {
+		return x.Fees
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualResponse) GetFunding() *Money {
+	if x != nil {
+		return x.Funding
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualResponse) GetNet() *Money {
+	if x != nil {
+		return x.Net
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualResponse) GetMarginRoi() *Decimal {
+	if x != nil {
+		return x.MarginRoi
+	}
+	return nil
+}
+
+func (x *CalculatePerpetualResponse) GetAccountReturn() *Decimal {
+	if x != nil {
+		return x.AccountReturn
+	}
+	return nil
+}
+
 var File_lab_v1_pnl_proto protoreflect.FileDescriptor
 
 const file_lab_v1_pnl_proto_rawDesc = "" +
@@ -685,11 +934,35 @@ const file_lab_v1_pnl_proto_rawDesc = "" +
 	"\x04tone\x18\t \x01(\tR\x04tone\x12\x1a\n" +
 	"\bsentence\x18\n" +
 	" \x01(\tR\bsentence\x12*\n" +
-	"\tnet_toman\x18\v \x01(\v2\r.lab.v1.MoneyR\bnetToman2\xa5\x01\n" +
+	"\tnet_toman\x18\v \x01(\v2\r.lab.v1.MoneyR\bnetToman\"\xcf\x02\n" +
+	"\x19CalculatePerpetualRequest\x12)\n" +
+	"\x04side\x18\x01 \x01(\x0e2\x15.lab.v1.PerpetualSideR\x04side\x12#\n" +
+	"\x05entry\x18\x02 \x01(\v2\r.lab.v1.MoneyR\x05entry\x12!\n" +
+	"\x04exit\x18\x03 \x01(\v2\r.lab.v1.MoneyR\x04exit\x12!\n" +
+	"\x03qty\x18\x04 \x01(\v2\x0f.lab.v1.DecimalR\x03qty\x124\n" +
+	"\x0eaccount_equity\x18\x05 \x01(\v2\r.lab.v1.MoneyR\raccountEquity\x12\x1a\n" +
+	"\bleverage\x18\x06 \x01(\x05R\bleverage\x12!\n" +
+	"\x03fee\x18\a \x01(\v2\x0f.lab.v1.DecimalR\x03fee\x12'\n" +
+	"\afunding\x18\b \x01(\v2\r.lab.v1.MoneyR\afunding\"\x82\x03\n" +
+	"\x1aCalculatePerpetualResponse\x124\n" +
+	"\x0eentry_notional\x18\x01 \x01(\v2\r.lab.v1.MoneyR\rentryNotional\x124\n" +
+	"\x0einitial_margin\x18\x02 \x01(\v2\r.lab.v1.MoneyR\rinitialMargin\x12#\n" +
+	"\x05gross\x18\x03 \x01(\v2\r.lab.v1.MoneyR\x05gross\x12!\n" +
+	"\x04fees\x18\x04 \x01(\v2\r.lab.v1.MoneyR\x04fees\x12'\n" +
+	"\afunding\x18\x05 \x01(\v2\r.lab.v1.MoneyR\afunding\x12\x1f\n" +
+	"\x03net\x18\x06 \x01(\v2\r.lab.v1.MoneyR\x03net\x12.\n" +
+	"\n" +
+	"margin_roi\x18\a \x01(\v2\x0f.lab.v1.DecimalR\tmarginRoi\x126\n" +
+	"\x0eaccount_return\x18\b \x01(\v2\x0f.lab.v1.DecimalR\raccountReturn*b\n" +
+	"\rPerpetualSide\x12\x1e\n" +
+	"\x1aPERPETUAL_SIDE_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13PERPETUAL_SIDE_LONG\x10\x01\x12\x18\n" +
+	"\x14PERPETUAL_SIDE_SHORT\x10\x022\x82\x02\n" +
 	"\n" +
 	"PnlService\x12F\n" +
 	"\vRecalculate\x12\x1a.lab.v1.RecalculateRequest\x1a\x1b.lab.v1.RecalculateResponse\x12O\n" +
-	"\x0eCalculateTrade\x12\x1d.lab.v1.CalculateTradeRequest\x1a\x1e.lab.v1.CalculateTradeResponseB|\n" +
+	"\x0eCalculateTrade\x12\x1d.lab.v1.CalculateTradeRequest\x1a\x1e.lab.v1.CalculateTradeResponse\x12[\n" +
+	"\x12CalculatePerpetual\x12!.lab.v1.CalculatePerpetualRequest\x1a\".lab.v1.CalculatePerpetualResponseB|\n" +
 	"\n" +
 	"com.lab.v1B\bPnlProtoP\x01Z+tradinglab/engine/internal/gen/lab/v1;labv1\xa2\x02\x03LXX\xaa\x02\x06Lab.V1\xca\x02\x06Lab\\V1\xe2\x02\x12Lab\\V1\\GPBMetadata\xea\x02\aLab::V1b\x06proto3"
 
@@ -705,69 +978,90 @@ func file_lab_v1_pnl_proto_rawDescGZIP() []byte {
 	return file_lab_v1_pnl_proto_rawDescData
 }
 
-var file_lab_v1_pnl_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_lab_v1_pnl_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_lab_v1_pnl_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_lab_v1_pnl_proto_goTypes = []any{
-	(*RecalculateRequest)(nil),     // 0: lab.v1.RecalculateRequest
-	(*Waterfall)(nil),              // 1: lab.v1.Waterfall
-	(*RecalculateResponse)(nil),    // 2: lab.v1.RecalculateResponse
-	(*CalculateTradeRequest)(nil),  // 3: lab.v1.CalculateTradeRequest
-	(*TradeLeg)(nil),               // 4: lab.v1.TradeLeg
-	(*CalculateTradeResponse)(nil), // 5: lab.v1.CalculateTradeResponse
-	(*Money)(nil),                  // 6: lab.v1.Money
-	(*Decimal)(nil),                // 7: lab.v1.Decimal
-	(*Metric)(nil),                 // 8: lab.v1.Metric
-	(*EquityPoint)(nil),            // 9: lab.v1.EquityPoint
-	(*TradeRow)(nil),               // 10: lab.v1.TradeRow
+	(PerpetualSide)(0),                 // 0: lab.v1.PerpetualSide
+	(*RecalculateRequest)(nil),         // 1: lab.v1.RecalculateRequest
+	(*Waterfall)(nil),                  // 2: lab.v1.Waterfall
+	(*RecalculateResponse)(nil),        // 3: lab.v1.RecalculateResponse
+	(*CalculateTradeRequest)(nil),      // 4: lab.v1.CalculateTradeRequest
+	(*TradeLeg)(nil),                   // 5: lab.v1.TradeLeg
+	(*CalculateTradeResponse)(nil),     // 6: lab.v1.CalculateTradeResponse
+	(*CalculatePerpetualRequest)(nil),  // 7: lab.v1.CalculatePerpetualRequest
+	(*CalculatePerpetualResponse)(nil), // 8: lab.v1.CalculatePerpetualResponse
+	(*Money)(nil),                      // 9: lab.v1.Money
+	(*Decimal)(nil),                    // 10: lab.v1.Decimal
+	(*Metric)(nil),                     // 11: lab.v1.Metric
+	(*EquityPoint)(nil),                // 12: lab.v1.EquityPoint
+	(*TradeRow)(nil),                   // 13: lab.v1.TradeRow
 }
 var file_lab_v1_pnl_proto_depIdxs = []int32{
-	6,  // 0: lab.v1.RecalculateRequest.capital:type_name -> lab.v1.Money
-	7,  // 1: lab.v1.RecalculateRequest.position_size:type_name -> lab.v1.Decimal
-	7,  // 2: lab.v1.RecalculateRequest.fee:type_name -> lab.v1.Decimal
-	7,  // 3: lab.v1.RecalculateRequest.slippage:type_name -> lab.v1.Decimal
-	6,  // 4: lab.v1.Waterfall.gross:type_name -> lab.v1.Money
-	6,  // 5: lab.v1.Waterfall.fees:type_name -> lab.v1.Money
-	6,  // 6: lab.v1.Waterfall.slippage:type_name -> lab.v1.Money
-	6,  // 7: lab.v1.Waterfall.net:type_name -> lab.v1.Money
-	6,  // 8: lab.v1.RecalculateResponse.capital:type_name -> lab.v1.Money
-	7,  // 9: lab.v1.RecalculateResponse.position_size:type_name -> lab.v1.Decimal
-	7,  // 10: lab.v1.RecalculateResponse.fee:type_name -> lab.v1.Decimal
-	7,  // 11: lab.v1.RecalculateResponse.slippage:type_name -> lab.v1.Decimal
-	1,  // 12: lab.v1.RecalculateResponse.waterfall:type_name -> lab.v1.Waterfall
-	8,  // 13: lab.v1.RecalculateResponse.metrics:type_name -> lab.v1.Metric
-	9,  // 14: lab.v1.RecalculateResponse.equity:type_name -> lab.v1.EquityPoint
-	10, // 15: lab.v1.RecalculateResponse.trades:type_name -> lab.v1.TradeRow
-	7,  // 16: lab.v1.RecalculateResponse.break_even_fee:type_name -> lab.v1.Decimal
-	6,  // 17: lab.v1.RecalculateResponse.original_net:type_name -> lab.v1.Money
-	6,  // 18: lab.v1.RecalculateResponse.net_toman:type_name -> lab.v1.Money
-	6,  // 19: lab.v1.RecalculateResponse.final_equity_toman:type_name -> lab.v1.Money
-	6,  // 20: lab.v1.CalculateTradeRequest.entry:type_name -> lab.v1.Money
-	6,  // 21: lab.v1.CalculateTradeRequest.exit:type_name -> lab.v1.Money
-	6,  // 22: lab.v1.CalculateTradeRequest.amount:type_name -> lab.v1.Money
-	7,  // 23: lab.v1.CalculateTradeRequest.fee:type_name -> lab.v1.Decimal
-	7,  // 24: lab.v1.CalculateTradeRequest.slippage:type_name -> lab.v1.Decimal
-	6,  // 25: lab.v1.TradeLeg.ref_price:type_name -> lab.v1.Money
-	6,  // 26: lab.v1.TradeLeg.price:type_name -> lab.v1.Money
-	6,  // 27: lab.v1.TradeLeg.ref_value:type_name -> lab.v1.Money
-	6,  // 28: lab.v1.TradeLeg.value:type_name -> lab.v1.Money
-	6,  // 29: lab.v1.TradeLeg.slippage:type_name -> lab.v1.Money
-	6,  // 30: lab.v1.TradeLeg.fee:type_name -> lab.v1.Money
-	7,  // 31: lab.v1.CalculateTradeResponse.qty:type_name -> lab.v1.Decimal
-	4,  // 32: lab.v1.CalculateTradeResponse.buy:type_name -> lab.v1.TradeLeg
-	4,  // 33: lab.v1.CalculateTradeResponse.sell:type_name -> lab.v1.TradeLeg
-	1,  // 34: lab.v1.CalculateTradeResponse.waterfall:type_name -> lab.v1.Waterfall
-	6,  // 35: lab.v1.CalculateTradeResponse.cost:type_name -> lab.v1.Money
-	7,  // 36: lab.v1.CalculateTradeResponse.return:type_name -> lab.v1.Decimal
-	6,  // 37: lab.v1.CalculateTradeResponse.break_even_exit:type_name -> lab.v1.Money
-	6,  // 38: lab.v1.CalculateTradeResponse.net_toman:type_name -> lab.v1.Money
-	0,  // 39: lab.v1.PnlService.Recalculate:input_type -> lab.v1.RecalculateRequest
-	3,  // 40: lab.v1.PnlService.CalculateTrade:input_type -> lab.v1.CalculateTradeRequest
-	2,  // 41: lab.v1.PnlService.Recalculate:output_type -> lab.v1.RecalculateResponse
-	5,  // 42: lab.v1.PnlService.CalculateTrade:output_type -> lab.v1.CalculateTradeResponse
-	41, // [41:43] is the sub-list for method output_type
-	39, // [39:41] is the sub-list for method input_type
-	39, // [39:39] is the sub-list for extension type_name
-	39, // [39:39] is the sub-list for extension extendee
-	0,  // [0:39] is the sub-list for field type_name
+	9,  // 0: lab.v1.RecalculateRequest.capital:type_name -> lab.v1.Money
+	10, // 1: lab.v1.RecalculateRequest.position_size:type_name -> lab.v1.Decimal
+	10, // 2: lab.v1.RecalculateRequest.fee:type_name -> lab.v1.Decimal
+	10, // 3: lab.v1.RecalculateRequest.slippage:type_name -> lab.v1.Decimal
+	9,  // 4: lab.v1.Waterfall.gross:type_name -> lab.v1.Money
+	9,  // 5: lab.v1.Waterfall.fees:type_name -> lab.v1.Money
+	9,  // 6: lab.v1.Waterfall.slippage:type_name -> lab.v1.Money
+	9,  // 7: lab.v1.Waterfall.net:type_name -> lab.v1.Money
+	9,  // 8: lab.v1.RecalculateResponse.capital:type_name -> lab.v1.Money
+	10, // 9: lab.v1.RecalculateResponse.position_size:type_name -> lab.v1.Decimal
+	10, // 10: lab.v1.RecalculateResponse.fee:type_name -> lab.v1.Decimal
+	10, // 11: lab.v1.RecalculateResponse.slippage:type_name -> lab.v1.Decimal
+	2,  // 12: lab.v1.RecalculateResponse.waterfall:type_name -> lab.v1.Waterfall
+	11, // 13: lab.v1.RecalculateResponse.metrics:type_name -> lab.v1.Metric
+	12, // 14: lab.v1.RecalculateResponse.equity:type_name -> lab.v1.EquityPoint
+	13, // 15: lab.v1.RecalculateResponse.trades:type_name -> lab.v1.TradeRow
+	10, // 16: lab.v1.RecalculateResponse.break_even_fee:type_name -> lab.v1.Decimal
+	9,  // 17: lab.v1.RecalculateResponse.original_net:type_name -> lab.v1.Money
+	9,  // 18: lab.v1.RecalculateResponse.net_toman:type_name -> lab.v1.Money
+	9,  // 19: lab.v1.RecalculateResponse.final_equity_toman:type_name -> lab.v1.Money
+	9,  // 20: lab.v1.CalculateTradeRequest.entry:type_name -> lab.v1.Money
+	9,  // 21: lab.v1.CalculateTradeRequest.exit:type_name -> lab.v1.Money
+	9,  // 22: lab.v1.CalculateTradeRequest.amount:type_name -> lab.v1.Money
+	10, // 23: lab.v1.CalculateTradeRequest.fee:type_name -> lab.v1.Decimal
+	10, // 24: lab.v1.CalculateTradeRequest.slippage:type_name -> lab.v1.Decimal
+	9,  // 25: lab.v1.TradeLeg.ref_price:type_name -> lab.v1.Money
+	9,  // 26: lab.v1.TradeLeg.price:type_name -> lab.v1.Money
+	9,  // 27: lab.v1.TradeLeg.ref_value:type_name -> lab.v1.Money
+	9,  // 28: lab.v1.TradeLeg.value:type_name -> lab.v1.Money
+	9,  // 29: lab.v1.TradeLeg.slippage:type_name -> lab.v1.Money
+	9,  // 30: lab.v1.TradeLeg.fee:type_name -> lab.v1.Money
+	10, // 31: lab.v1.CalculateTradeResponse.qty:type_name -> lab.v1.Decimal
+	5,  // 32: lab.v1.CalculateTradeResponse.buy:type_name -> lab.v1.TradeLeg
+	5,  // 33: lab.v1.CalculateTradeResponse.sell:type_name -> lab.v1.TradeLeg
+	2,  // 34: lab.v1.CalculateTradeResponse.waterfall:type_name -> lab.v1.Waterfall
+	9,  // 35: lab.v1.CalculateTradeResponse.cost:type_name -> lab.v1.Money
+	10, // 36: lab.v1.CalculateTradeResponse.return:type_name -> lab.v1.Decimal
+	9,  // 37: lab.v1.CalculateTradeResponse.break_even_exit:type_name -> lab.v1.Money
+	9,  // 38: lab.v1.CalculateTradeResponse.net_toman:type_name -> lab.v1.Money
+	0,  // 39: lab.v1.CalculatePerpetualRequest.side:type_name -> lab.v1.PerpetualSide
+	9,  // 40: lab.v1.CalculatePerpetualRequest.entry:type_name -> lab.v1.Money
+	9,  // 41: lab.v1.CalculatePerpetualRequest.exit:type_name -> lab.v1.Money
+	10, // 42: lab.v1.CalculatePerpetualRequest.qty:type_name -> lab.v1.Decimal
+	9,  // 43: lab.v1.CalculatePerpetualRequest.account_equity:type_name -> lab.v1.Money
+	10, // 44: lab.v1.CalculatePerpetualRequest.fee:type_name -> lab.v1.Decimal
+	9,  // 45: lab.v1.CalculatePerpetualRequest.funding:type_name -> lab.v1.Money
+	9,  // 46: lab.v1.CalculatePerpetualResponse.entry_notional:type_name -> lab.v1.Money
+	9,  // 47: lab.v1.CalculatePerpetualResponse.initial_margin:type_name -> lab.v1.Money
+	9,  // 48: lab.v1.CalculatePerpetualResponse.gross:type_name -> lab.v1.Money
+	9,  // 49: lab.v1.CalculatePerpetualResponse.fees:type_name -> lab.v1.Money
+	9,  // 50: lab.v1.CalculatePerpetualResponse.funding:type_name -> lab.v1.Money
+	9,  // 51: lab.v1.CalculatePerpetualResponse.net:type_name -> lab.v1.Money
+	10, // 52: lab.v1.CalculatePerpetualResponse.margin_roi:type_name -> lab.v1.Decimal
+	10, // 53: lab.v1.CalculatePerpetualResponse.account_return:type_name -> lab.v1.Decimal
+	1,  // 54: lab.v1.PnlService.Recalculate:input_type -> lab.v1.RecalculateRequest
+	4,  // 55: lab.v1.PnlService.CalculateTrade:input_type -> lab.v1.CalculateTradeRequest
+	7,  // 56: lab.v1.PnlService.CalculatePerpetual:input_type -> lab.v1.CalculatePerpetualRequest
+	3,  // 57: lab.v1.PnlService.Recalculate:output_type -> lab.v1.RecalculateResponse
+	6,  // 58: lab.v1.PnlService.CalculateTrade:output_type -> lab.v1.CalculateTradeResponse
+	8,  // 59: lab.v1.PnlService.CalculatePerpetual:output_type -> lab.v1.CalculatePerpetualResponse
+	57, // [57:60] is the sub-list for method output_type
+	54, // [54:57] is the sub-list for method input_type
+	54, // [54:54] is the sub-list for extension type_name
+	54, // [54:54] is the sub-list for extension extendee
+	0,  // [0:54] is the sub-list for field type_name
 }
 
 func init() { file_lab_v1_pnl_proto_init() }
@@ -782,13 +1076,14 @@ func file_lab_v1_pnl_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lab_v1_pnl_proto_rawDesc), len(file_lab_v1_pnl_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   6,
+			NumEnums:      1,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_lab_v1_pnl_proto_goTypes,
 		DependencyIndexes: file_lab_v1_pnl_proto_depIdxs,
+		EnumInfos:         file_lab_v1_pnl_proto_enumTypes,
 		MessageInfos:      file_lab_v1_pnl_proto_msgTypes,
 	}.Build()
 	File_lab_v1_pnl_proto = out.File

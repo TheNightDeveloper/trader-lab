@@ -2,6 +2,19 @@
 
 Update at the end of every session.
 
+## P5 Linear perpetual calculator (2026-12-02)
+
+The P&L page has a separate linear USDT perpetual scenario. Long and Short
+share the Go calculation behind `PnlService.CalculatePerpetual`. The form
+accepts assumed fill prices, base quantity, account equity, leverage, a per-leg
+fee rate and a signed funding cash flow. It displays entry notional, isolated
+initial margin, net P&L, return on margin and return on account equity.
+
+The historical and Paper slices use Binance USDⓈ-M as their reference venue.
+Mark and funding coverage, versioned maintenance tiers, replay and Paper
+execution are open. Paper derivatives remain unavailable until policy,
+accounting and execution are in place.
+
 ## P4 Paper proposal and acceptance (2026-11-30)
 
 The opportunity assistant can open a Paper preview using price levels derived

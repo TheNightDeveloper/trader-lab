@@ -636,3 +636,11 @@ they bracket the recorded close and match the symbol's price increments.
 Preview derives those prices on the server, records the source in the hashed
 plan, and applies the usual live-price, account and cost gates. The normal
 Paper review still requires separate explicit confirmation.
+## ADR-070 Separate linear perpetual scenarios from spot execution
+
+The P5 calculator uses a separate request and fixed-point calculation for
+USDT-settled perpetuals. User-supplied fills give it a stable contract across
+venue data revisions. The response exposes funding, margin and account return
+separately. The historical data and Paper slices use Binance USDⓈ-M isolated
+one-way contracts. Venue tier snapshots and a versioned liquidation policy are
+prerequisites for liquidation-aware results and Paper activation.

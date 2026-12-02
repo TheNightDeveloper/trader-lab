@@ -3516,7 +3516,7 @@ abstract class L10n {
   /// No description provided for @pnlSubtitle.
   ///
   /// In fa, this message translates to:
-  /// **'ببینید یک الگوریتم یا یک معامله، پس از کارمزد و لغزش، دقیقاً چقدر سود یا زیان می‌سازد — و اگر شرایط عوض شود چه می‌شود.'**
+  /// **'سود و زیان اجرای ثبت‌شده یا سناریوی یک معامله را بررسی کنید.'**
   String get pnlSubtitle;
 
   /// No description provided for @pnlTabRun.
@@ -3528,8 +3528,104 @@ abstract class L10n {
   /// No description provided for @pnlTabTrade.
   ///
   /// In fa, this message translates to:
-  /// **'یک معامله'**
+  /// **'معامله اسپات'**
   String get pnlTabTrade;
+
+  /// No description provided for @pnlTabPerp.
+  ///
+  /// In fa, this message translates to:
+  /// **'قرارداد دائمی'**
+  String get pnlTabPerp;
+
+  /// No description provided for @pnlPerpNote.
+  ///
+  /// In fa, this message translates to:
+  /// **'سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله. قیمت‌های ورود و خروج را با احتساب لغزش وارد کنید. امکان لیکوئیدشدن در این محاسبه بررسی نمی‌شود.'**
+  String get pnlPerpNote;
+
+  /// No description provided for @pnlPerpLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'خرید (Long)'**
+  String get pnlPerpLong;
+
+  /// No description provided for @pnlPerpShort.
+  ///
+  /// In fa, this message translates to:
+  /// **'فروش (Short)'**
+  String get pnlPerpShort;
+
+  /// No description provided for @pnlPerpQty.
+  ///
+  /// In fa, this message translates to:
+  /// **'مقدار دارایی پایه'**
+  String get pnlPerpQty;
+
+  /// No description provided for @pnlPerpAccount.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارزش حساب پیش از ورود'**
+  String get pnlPerpAccount;
+
+  /// No description provided for @pnlPerpLeverage.
+  ///
+  /// In fa, this message translates to:
+  /// **'اهرم'**
+  String get pnlPerpLeverage;
+
+  /// No description provided for @pnlPerpLeverageError.
+  ///
+  /// In fa, this message translates to:
+  /// **'یک اهرم صحیح و مثبت وارد کنید.'**
+  String get pnlPerpLeverageError;
+
+  /// No description provided for @pnlPerpFunding.
+  ///
+  /// In fa, this message translates to:
+  /// **'خالص پرداخت‌های Funding'**
+  String get pnlPerpFunding;
+
+  /// No description provided for @pnlPerpFundingError.
+  ///
+  /// In fa, this message translates to:
+  /// **'یک مبلغ با حداکثر ۸ رقم اعشار وارد کنید.'**
+  String get pnlPerpFundingError;
+
+  /// No description provided for @pnlPerpFundingHelp.
+  ///
+  /// In fa, this message translates to:
+  /// **'مبلغ دریافتی مثبت و مبلغ پرداختی منفی است.'**
+  String get pnlPerpFundingHelp;
+
+  /// No description provided for @pnlPerpNotional.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارزش اسمی ورود'**
+  String get pnlPerpNotional;
+
+  /// No description provided for @pnlPerpMargin.
+  ///
+  /// In fa, this message translates to:
+  /// **'مارجین اولیه'**
+  String get pnlPerpMargin;
+
+  /// No description provided for @pnlPerpFees.
+  ///
+  /// In fa, this message translates to:
+  /// **'مجموع کارمزدها'**
+  String get pnlPerpFees;
+
+  /// No description provided for @pnlPerpMarginRoi.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازده روی مارجین'**
+  String get pnlPerpMarginRoi;
+
+  /// No description provided for @pnlPerpAccountReturn.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازده روی ارزش حساب'**
+  String get pnlPerpAccountReturn;
 
   /// No description provided for @pnlInputs.
   ///
