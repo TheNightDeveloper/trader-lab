@@ -51,8 +51,11 @@ func (s *Shadow) StartShadowDeployment(ctx context.Context, req *connect.Request
 	} else if !errors.Is(err, pgx.ErrNoRows) {
 		return nil, err
 	}
-	if s.Market.Live == nil || !s.assistantEnabled() {
-		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("برای شروع شَدو، جریان بازار و دستیار را در موتور فعال کنید"))
+	if s.Market.Live == nil {
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("برای شروع شَدو، جریان زندهٔ بازار را با live_symbols در تنظیمات موتور فعال کنید"))
+	}
+	if !s.assistantEnabled() {
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("برای شروع شَدو، کلید OpenAI را در محیط موتور با TRADINGLAB_ASSISTANT_API_KEY تنظیم کنید و assistant_daily_requests را روی مقدار مثبت بگذارید. سپس موتور را دوباره راه‌اندازی کنید."))
 	}
 	rule, err := s.Market.marketRule(ctx, symbol, id)
 	if err != nil {

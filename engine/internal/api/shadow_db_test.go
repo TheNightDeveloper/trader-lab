@@ -64,6 +64,16 @@ func TestShadowRegistersBeforeLiveEvidenceAndAttributesTracks(t *testing.T) {
 	})}
 	s := &Shadow{Market: market, Assistant: a, ModelRates: &ShadowModelRates{InputPerMillion: unit, OutputPerMillion: 2 * unit}}
 	startReq := connect.NewRequest(&labv1.StartShadowDeploymentRequest{Symbol: opp.Symbol, RuleVersionId: opp.RuleVersionID, UserTrack: true})
+	withoutAssistant := &Shadow{Market: market}
+	_, err = withoutAssistant.StartShadowDeployment(ctx, startReq)
+	require.Equal(t, connect.CodeFailedPrecondition, code(err))
+	require.ErrorContains(t, err, "TRADINGLAB_ASSISTANT_API_KEY")
+	require.ErrorContains(t, err, "assistant_daily_requests")
+	withoutFeed := &Shadow{Market: &Market{Store: st}, Assistant: a}
+	_, err = withoutFeed.StartShadowDeployment(ctx, startReq)
+	require.Equal(t, connect.CodeFailedPrecondition, code(err))
+	require.ErrorContains(t, err, "live_symbols")
+
 	start, err := s.StartShadowDeployment(ctx, startReq)
 	require.NoError(t, err)
 	duplicate, err := s.StartShadowDeployment(ctx, startReq)
