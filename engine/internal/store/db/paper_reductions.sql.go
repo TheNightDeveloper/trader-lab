@@ -105,6 +105,42 @@ func (q *Queries) PaperReductionAtRevision(ctx context.Context, arg PaperReducti
 	return i, err
 }
 
+const pendingPaperPositionReductions = `-- name: PendingPaperPositionReductions :many
+SELECT r.id, r.entry_id, r.position_revision, r.quantity, r.requested_at, r.next_open_at, r.state, r.result_event_id FROM paper_reductions r
+JOIN paper_positions p ON p.entry_id = r.entry_id
+JOIN paper_entries e ON e.id = p.entry_id
+WHERE e.account_id = $1 AND r.state = 1
+`
+
+func (q *Queries) PendingPaperPositionReductions(ctx context.Context, accountID string) ([]PaperReduction, error) {
+	rows, err := q.db.Query(ctx, pendingPaperPositionReductions, accountID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []PaperReduction
+	for rows.Next() {
+		var i PaperReduction
+		if err := rows.Scan(
+			&i.ID,
+			&i.EntryID,
+			&i.PositionRevision,
+			&i.Quantity,
+			&i.RequestedAt,
+			&i.NextOpenAt,
+			&i.State,
+			&i.ResultEventID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const pendingPaperReduction = `-- name: PendingPaperReduction :one
 SELECT id, entry_id, position_revision, quantity, requested_at, next_open_at, state, result_event_id FROM paper_reductions WHERE entry_id = $1 AND state = 1
 `

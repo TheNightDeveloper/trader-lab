@@ -8,6 +8,12 @@ SELECT * FROM paper_reductions WHERE entry_id = $1 AND position_revision = $2;
 -- name: PendingPaperReduction :one
 SELECT * FROM paper_reductions WHERE entry_id = $1 AND state = 1;
 
+-- name: PendingPaperPositionReductions :many
+SELECT r.* FROM paper_reductions r
+JOIN paper_positions p ON p.entry_id = r.entry_id
+JOIN paper_entries e ON e.id = p.entry_id
+WHERE e.account_id = $1 AND r.state = 1;
+
 -- name: LatestPaperReduction :one
 SELECT * FROM paper_reductions WHERE entry_id = $1 ORDER BY id DESC LIMIT 1;
 

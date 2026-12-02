@@ -4,11 +4,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"connectrpc.com/connect"
 	"github.com/jackc/pgx/v5"
 
+	"tradinglab/engine/internal/data"
 	labv1 "tradinglab/engine/internal/gen/lab/v1"
 	"tradinglab/engine/internal/instrument"
 	"tradinglab/engine/internal/money"
@@ -28,7 +30,7 @@ func paperAccountMatches(ref *labv1.AccountRef) bool {
 }
 
 func (p *Paper) GetPaperAccount(ctx context.Context, _ *connect.Request[labv1.GetPaperAccountRequest]) (*connect.Response[labv1.GetPaperAccountResponse], error) {
-	book, err := p.readPaperBook(ctx)
+	book, err := p.readPaperBook(ctx, true)
 	if err != nil {
 		return nil, err
 	}
@@ -116,17 +118,29 @@ func (p *Paper) InitializePaperAccount(ctx context.Context, req *connect.Request
 	if err != nil {
 		return nil, err
 	}
-	book, err := p.readPaperBook(ctx)
+	book, err := p.readPaperBook(ctx, false)
 	if err != nil {
 		return nil, err
 	}
 	return connect.NewResponse(&labv1.InitializePaperAccountResponse{PaperAccount: book.PaperAccount}), nil
 }
 
-func (p *Paper) readPaperBook(ctx context.Context) (*labv1.GetPaperAccountResponse, error) {
+func (p *Paper) readPaperBook(ctx context.Context, includeReceipts bool) (*labv1.GetPaperAccountResponse, error) {
 	book := &labv1.GetPaperAccountResponse{}
 	err := p.Market.Store.InTxOptions(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(q *db.Queries) error {
-		return p.readPaperBookAt(ctx, q, book, p.Market.Clock.Now())
+		if err := p.readPaperBookAt(ctx, q, book, p.Market.Clock.Now()); err != nil {
+			return err
+		}
+		if includeReceipts && book.PaperAccount != nil {
+			entries, err := q.RecentPaperEntries(ctx, paperAccountID)
+			if err != nil {
+				return err
+			}
+			for _, entry := range entries {
+				book.RecentReceipts = append(book.RecentReceipts, paperReceiptP(entry))
+			}
+		}
+		return nil
 	})
 	return book, err
 }
@@ -157,13 +171,26 @@ func (p *Paper) readPaperBookAt(ctx context.Context, q *db.Queries, book *labv1.
 			return err
 		}
 	}
-	var stale bool
-	for _, position := range positions {
-		entry, err := readPaperEntry(ctx, q, position.EntryID)
+	byEntry := make(map[int64]db.PaperReduction)
+	if len(positions) > 0 {
+		reductions, err := q.PendingPaperPositionReductions(ctx, row.ID)
 		if err != nil {
 			return err
 		}
-		plan, err := readPaperPlan(ctx, q, entry.PlanHash)
+		for _, reduction := range reductions {
+			byEntry[reduction.EntryID] = reduction
+		}
+	}
+	var marks map[string]int64
+	if ledger.PositionsMatch && len(positions) > 0 {
+		marks, err = p.paperBookMarks(ctx, q, positions, now)
+		if err != nil {
+			return err
+		}
+	}
+	var stale bool
+	for _, position := range positions {
+		plan, err := decodePaperPlan(position.Body, position.PlanHash)
 		if err != nil {
 			return err
 		}
@@ -176,26 +203,20 @@ func (p *Paper) readPaperBookAt(ctx context.Context, q *db.Queries, book *labv1.
 			Quantity: moneyP(money.Amount{Asset: spec.Base, V: position.Quantity}), CostBasis: usdtP(position.CostBasis),
 			Revision: position.Revision, Lot: moneyP(money.Amount{Asset: spec.Base, V: spec.Lot.V}),
 		}
-		reduction, err := q.PendingPaperReduction(ctx, position.EntryID)
-		if err == nil {
+		if reduction, ok := byEntry[position.EntryID]; ok {
 			view.PendingReduction = paperReductionP(position.Symbol, reduction)
-		} else if !errors.Is(err, pgx.ErrNoRows) {
-			return err
 		}
 		if !ledger.PositionsMatch {
 			view.MarketValue = invalidPaperValue()
 			book.Positions = append(book.Positions, view)
 			continue
 		}
-		candle, err := p.paperCandle(ctx, q, position.Symbol, now, time.Time{})
-		if errors.Is(err, errMarketFeed) {
+		price, ok := marks[position.Symbol]
+		if !ok {
 			stale = true
 			view.MarketValue = stalePaperValue()
 		} else {
-			if err != nil {
-				return err
-			}
-			value, err := money.MulScaled(position.Quantity, spec.Base.Scale, candle.C, instrument.Scale, instrument.Scale, money.Floor)
+			value, err := money.MulScaled(position.Quantity, spec.Base.Scale, price, instrument.Scale, instrument.Scale, money.Floor)
 			if err != nil {
 				return err
 			}
@@ -221,14 +242,41 @@ func (p *Paper) readPaperBookAt(ctx context.Context, q *db.Queries, book *labv1.
 		book.PaperAccount.Snapshot.AvailableBalance = invalidPaperValue()
 		book.PaperAccount.ReservedBalance = nil
 	}
-	entries, err := q.RecentPaperEntries(ctx, row.ID)
-	if err != nil {
-		return err
-	}
-	for _, entry := range entries {
-		book.RecentReceipts = append(book.RecentReceipts, paperReceiptP(entry))
-	}
 	return nil
+}
+
+func (p *Paper) paperBookMarks(ctx context.Context, q *db.Queries, positions []db.ListPaperPositionsRow, now time.Time) (map[string]int64, error) {
+	if p.Market.Live == nil {
+		return nil, nil
+	}
+	held := make(map[string]bool)
+	for _, position := range positions {
+		held[position.Symbol] = true
+	}
+	feeds := make(map[string]data.LiveSymbolStatus)
+	var symbols []string
+	for _, feed := range p.Market.Live.Status().Symbols {
+		if held[feed.Symbol] && feed.State == data.LiveFresh && slices.Contains(p.Market.Symbols, feed.Symbol) {
+			if _, seen := feeds[feed.Symbol]; !seen {
+				symbols = append(symbols, feed.Symbol)
+				feeds[feed.Symbol] = feed
+			}
+		}
+	}
+	if len(symbols) == 0 {
+		return nil, nil
+	}
+	rows, err := q.LatestMarketCandles(ctx, db.LatestMarketCandlesParams{Symbols: symbols, AsOf: now})
+	if err != nil {
+		return nil, err
+	}
+	marks := make(map[string]int64, len(rows))
+	for _, row := range rows {
+		if paperCandleFresh(feeds[row.Symbol], row, now) {
+			marks[row.Symbol] = row.C
+		}
+	}
+	return marks, nil
 }
 
 func paperPolicyP(row db.ReadPaperAccountRow) *labv1.RiskPolicyVersion {

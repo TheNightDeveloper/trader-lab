@@ -2,6 +2,20 @@
 
 Update at the end of every session.
 
+## P4 and P5 correctness fixes (2026-12-03)
+
+Shadow retains captured observations and decisions when the recorded engine
+build or simulation policy is unavailable. Specific settled runs refresh on
+demand, and active user decisions expire using the snapshot's server clock.
+Perpetual funding archives reject missing scheduled slots and unsupported
+cadences. The calculator distinguishes omitted fees and funding from malformed
+decimal messages.
+
+On local PostgreSQL with 40 warm reads at each size, Daily Review used 12 SQL
+calls at each of 1, 10 and 100 positions, down from 15, 51 and 411. At 100
+positions p95 fell from 11.36 ms to 1.24 ms. The fixture checks equity,
+exposure, pending reductions, stale marks and reconciliation.
+
 ## P5 Linear perpetual calculator (2026-12-02)
 
 The P&L page has a separate linear USDT perpetual scenario. Long and Short

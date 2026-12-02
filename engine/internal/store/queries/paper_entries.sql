@@ -97,8 +97,9 @@ UPDATE paper_positions SET quantity = quantity - @sold::bigint,
     next_open_at = @next_open_at WHERE entry_id = @entry_id;
 
 -- name: ListPaperPositions :many
-SELECT p.entry_id, e.symbol, p.quantity, p.cost_basis, p.revision
+SELECT p.entry_id, e.symbol, p.quantity, p.cost_basis, p.revision, e.plan_hash, plan.body
 FROM paper_positions p JOIN paper_entries e ON e.id = p.entry_id
+JOIN paper_trade_plans plan ON plan.hash = e.plan_hash
 WHERE e.account_id = $1 ORDER BY p.entry_id;
 
 -- name: InsertPaperExecutionEvent :one

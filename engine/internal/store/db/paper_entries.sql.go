@@ -147,8 +147,9 @@ func (q *Queries) InsertPaperExecutionEvent(ctx context.Context, arg InsertPaper
 }
 
 const listPaperPositions = `-- name: ListPaperPositions :many
-SELECT p.entry_id, e.symbol, p.quantity, p.cost_basis, p.revision
+SELECT p.entry_id, e.symbol, p.quantity, p.cost_basis, p.revision, e.plan_hash, plan.body
 FROM paper_positions p JOIN paper_entries e ON e.id = p.entry_id
+JOIN paper_trade_plans plan ON plan.hash = e.plan_hash
 WHERE e.account_id = $1 ORDER BY p.entry_id
 `
 
@@ -158,6 +159,8 @@ type ListPaperPositionsRow struct {
 	Quantity  int64
 	CostBasis int64
 	Revision  int64
+	PlanHash  string
+	Body      []byte
 }
 
 func (q *Queries) ListPaperPositions(ctx context.Context, accountID string) ([]ListPaperPositionsRow, error) {
@@ -175,6 +178,8 @@ func (q *Queries) ListPaperPositions(ctx context.Context, accountID string) ([]L
 			&i.Quantity,
 			&i.CostBasis,
 			&i.Revision,
+			&i.PlanHash,
+			&i.Body,
 		); err != nil {
 			return nil, err
 		}

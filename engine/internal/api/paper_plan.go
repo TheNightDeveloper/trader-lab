@@ -278,6 +278,10 @@ func readPaperPlan(ctx context.Context, q *db.Queries, hash string) (*labv1.Pape
 	if err != nil {
 		return nil, err
 	}
+	return decodePaperPlan(body, hash)
+}
+
+func decodePaperPlan(body []byte, hash string) (*labv1.PaperPlan, error) {
 	plan := &labv1.PaperPlan{}
 	if err := proto.Unmarshal(body, plan); err != nil {
 		return nil, fmt.Errorf("decode paper plan: %w", err)
@@ -298,11 +302,15 @@ func (p *Paper) paperCandle(ctx context.Context, q *db.Queries, symbol string, n
 	if err != nil {
 		return db.LatestMarketCandlesRow{}, err
 	}
-	if len(candles) != 1 || marketFeedState(feed, candles[0].CloseTime) != labv1.LiveState_LIVE_STATE_FRESH ||
-		!now.Before(candles[0].CloseTime.Add(2*time.Minute)) || candles[0].C <= 0 {
+	if len(candles) != 1 || !paperCandleFresh(feed, candles[0], now) {
 		return db.LatestMarketCandlesRow{}, errMarketFeed
 	}
 	return candles[0], nil
+}
+
+func paperCandleFresh(feed data.LiveSymbolStatus, candle db.LatestMarketCandlesRow, now time.Time) bool {
+	return marketFeedState(feed, candle.CloseTime) == labv1.LiveState_LIVE_STATE_FRESH &&
+		now.Before(candle.CloseTime.Add(2*time.Minute)) && candle.C > 0
 }
 
 func paperSpotSpec(symbol string) (instrument.Spec, bool) {
