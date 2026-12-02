@@ -30,6 +30,8 @@ type PerpetualMonth struct {
 	LastSHA, MarkSHA, FundingSHA string
 }
 
+var ErrFundingCoverage = errors.New("perpetual archive: funding schedule cannot be verified")
+
 // LoadPerpetualMonth fetches verified USD-M archives for one UTC month.
 // The funding archive publishes scheduled rates. Exact settlement marks and
 // historical maintenance tiers need independent evidence before replay.
@@ -104,6 +106,7 @@ func parsePerpetualFunding(ctx context.Context, file ArchiveFile, from, to time.
 		return nil, errors.New("unexpected funding columns")
 	}
 	var result []PerpetualFunding
+	var lastSlot time.Time
 	for {
 		row, err := csv.Read()
 		if limited.N == 0 {
@@ -122,16 +125,39 @@ func parsePerpetualFunding(ctx context.Context, file ArchiveFile, from, to time.
 		hours, hourErr := strconv.Atoi(row[1])
 		rate, rateErr := money.Parse(row[2], 8)
 		at := time.UnixMilli(ms).UTC()
-		if timeErr != nil || at.Before(from) || !at.Before(to) ||
+		slot := at.Round(time.Hour)
+		if timeErr != nil || slot.Before(from) || !slot.Before(to) ||
 			hourErr != nil || hours < 1 || hours > 24 ||
 			rateErr != nil || rate <= -100_000_000 || rate >= 100_000_000 ||
 			(len(result) > 0 && !at.After(result[len(result)-1].At)) {
 			return nil, fmt.Errorf("invalid funding record at row %d", len(result)+2)
 		}
+		// Binance USDⓈ-M uses UTC slots at 1h, 4h or 8h intervals.
+		// Keep the raw archive timestamp and normalize only for coverage checks.
+		if (hours != 1 && hours != 4 && hours != 8) || slot.Hour()%hours != 0 ||
+			at.Sub(slot).Abs() > time.Second || (!lastSlot.IsZero() && !slot.After(lastSlot)) {
+			return nil, fmt.Errorf("%w: unexpected slot or interval at %s", ErrFundingCoverage, at)
+		}
+		expected := from
+		if !lastSlot.IsZero() {
+			expected = nextFundingSlot(lastSlot, hours)
+		}
+		if !slot.Equal(expected) {
+			return nil, fmt.Errorf("%w: expected funding at %s, got %s", ErrGap, expected, slot)
+		}
 		result = append(result, PerpetualFunding{At: at, IntervalHours: hours, Rate: rate})
+		lastSlot = slot
 	}
 	if len(result) == 0 {
-		return nil, errors.New("funding archive contains no records")
+		return nil, fmt.Errorf("%w: funding archive contains no records", ErrGap)
+	}
+	if next := nextFundingSlot(lastSlot, result[len(result)-1].IntervalHours); next.Before(to) {
+		return nil, fmt.Errorf("%w: expected funding at %s before month end", ErrGap, next)
 	}
 	return result, nil
+}
+
+func nextFundingSlot(after time.Time, intervalHours int) time.Time {
+	interval := time.Duration(intervalHours) * time.Hour
+	return after.Truncate(interval).Add(interval)
 }
