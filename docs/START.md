@@ -133,6 +133,13 @@ recorded token counts at the configured rates. Unknown usage is shown separately
 
 ### Seven-day live acceptance
 
+Before starting the P4 acceptance run:
+
+- [ ] Create an [OpenAI API key](https://platform.openai.com/api-keys).
+- [ ] Set `TRADINGLAB_ASSISTANT_API_KEY` in the engine process environment and
+  keep the key out of repository files. Set `assistant_daily_requests` to a
+  positive daily limit in the engine config, then start or restart the engine.
+
 Register the chosen hourly rule and symbol with the intended AI request cap
 and model rates already configured. Enable the user track at registration if
 user decisions should be included. Keep the same engine build and a live

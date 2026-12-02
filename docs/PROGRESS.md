@@ -10,9 +10,10 @@ cost through the existing gates and records the level source in the review.
 The user confirms a preview explicitly through the existing Paper review.
 
 The controlled PostgreSQL test exercises all 168 hourly closes to the
-registered Shadow completion boundary. Live acceptance stays open until
-the configured provider and feed have recorded a full seven-day deployment.
-See [seven-day live acceptance](START.md#seven-day-live-acceptance).
+registered Shadow completion boundary. To close P4 live acceptance, create and
+configure the assistant API key, set a positive daily request cap, and record
+the results of a full seven-day deployment with the live feed. See the
+[seven-day live acceptance checklist](START.md#seven-day-live-acceptance).
 
 The focused PostgreSQL tests, all 58 Flutter tests, Dart analysis and the web
 release build passed. The full Go suite still reports the pre-existing `TestRoundTripFitReference`
