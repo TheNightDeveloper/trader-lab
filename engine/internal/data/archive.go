@@ -87,6 +87,15 @@ func ParseArchiveContext(ctx context.Context, f ArchiveFile, symbol string, dela
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
+	r, err := openArchiveCSV(f)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = r.Close() }()
+	return ParseKlinesCSVContext(ctx, r, symbol, delay)
+}
+
+func openArchiveCSV(f ArchiveFile) (io.ReadCloser, error) {
 	if len(f.Zip) > maxArchiveBytes {
 		return nil, fmt.Errorf("%w: archive ZIP exceeds %d bytes", ErrLimit, maxArchiveBytes)
 	}
@@ -100,12 +109,7 @@ func ParseArchiveContext(ctx context.Context, f ArchiveFile, symbol string, dela
 	if zr.File[0].UncompressedSize64 > maxArchiveCSVBytes {
 		return nil, fmt.Errorf("%w: archive CSV exceeds %d bytes", ErrLimit, maxArchiveCSVBytes)
 	}
-	r, err := zr.File[0].Open()
-	if err != nil {
-		return nil, err
-	}
-	defer func() { _ = r.Close() }()
-	return ParseKlinesCSVContext(ctx, r, symbol, delay)
+	return zr.File[0].Open()
 }
 
 // ParseKlinesCSV parses Binance 1m kline rows:

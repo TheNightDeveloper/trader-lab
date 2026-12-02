@@ -10,10 +10,31 @@ accepts assumed fill prices, base quantity, account equity, leverage, a per-leg
 fee rate and a signed funding cash flow. It displays entry notional, isolated
 initial margin, net P&L, return on margin and return on account equity.
 
-The historical and Paper slices use Binance USDⓈ-M as their reference venue.
-Mark and funding coverage, versioned maintenance tiers, replay and Paper
-execution are open. Paper derivatives remain unavailable until policy,
-accounting and execution are in place.
+Go race tests covered Long and Short, funding, overflow, the leverage
+invariant and the Connect handler. The Flutter release build passed. The
+browser exercised both sides and invalid leverage, and rendered the result at
+390 px against the Go engine. Dart MCP analysis passed for the changed
+calculator and test. The native Flutter test runner stalled before connecting
+to its harness. The full Go suite still has the recorded ridge reference
+failure from P4. Full Go lint reports a punctuation diagnostic in the P4
+Shadow error, and full Dart analysis reports localization deprecations.
+
+## P5 Binance USDⓈ-M market-data foundation (2026-12-02)
+
+The loader reads one UTC month of BTCUSDT perpetual last-price candles,
+mark-price candles and funding rates from separate Binance USDⓈ-M archives.
+It preserves their SHA-256 digests and funding timestamps. It rejects missing
+or misordered price minutes and validates both funding precision and row order.
+
+Tests exercised checksum verification, separate prices, close-time availability,
+funding timestamps and missing coverage with a local archive server. Public
+sample downloads confirmed both candle formats and the funding CSV format.
+The full-month network check timed out in this environment.
+
+Storage, verified settlement marks, historical maintenance tiers, replay and
+Paper execution remain open. The calculator stays available independently of
+these datasets. Paper derivatives are unavailable pending policy, accounting
+and execution.
 
 ## P4 Paper proposal and acceptance (2026-11-30)
 
