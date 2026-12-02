@@ -610,6 +610,13 @@ const GetShadowSnapshotResponse$json = {
       '5': 9,
       '10': 'resultsUnavailable'
     },
+    {
+      '1': 'server_time_unix_ms',
+      '3': 17,
+      '4': 1,
+      '5': 3,
+      '10': 'serverTimeUnixMs'
+    },
   ],
   '8': [
     {'1': '_minimum_closed_trades'},
@@ -631,8 +638,9 @@ final $typed_data.Uint8List getShadowSnapshotResponseDescriptor = $convert.base6
     'eVISZXN0aW1hdGVkTW9kZWxDb3N0EiUKDm1vZGVsX2F0dGVtcHRzGA0gASgFUg1tb2RlbEF0dG'
     'VtcHRzEi4KE21pc3NpbmdfbW9kZWxfdXNhZ2UYDiABKAVSEW1pc3NpbmdNb2RlbFVzYWdlEjcK'
     'FW1pbmltdW1fY2xvc2VkX3RyYWRlcxgPIAEoBUgAUhNtaW5pbXVtQ2xvc2VkVHJhZGVziAEBEi'
-    '8KE3Jlc3VsdHNfdW5hdmFpbGFibGUYECABKAlSEnJlc3VsdHNVbmF2YWlsYWJsZUIYChZfbWlu'
-    'aW11bV9jbG9zZWRfdHJhZGVz');
+    '8KE3Jlc3VsdHNfdW5hdmFpbGFibGUYECABKAlSEnJlc3VsdHNVbmF2YWlsYWJsZRItChNzZXJ2'
+    'ZXJfdGltZV91bml4X21zGBEgASgDUhBzZXJ2ZXJUaW1lVW5peE1zQhgKFl9taW5pbXVtX2Nsb3'
+    'NlZF90cmFkZXM=');
 
 const $core.Map<$core.String, $core.dynamic> ShadowServiceBase$json = {
   '1': 'ShadowService',

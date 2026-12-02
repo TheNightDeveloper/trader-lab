@@ -1352,6 +1352,7 @@ class GetShadowSnapshotResponse extends $pb.GeneratedMessage {
     $core.int? missingModelUsage,
     $core.int? minimumClosedTrades,
     $core.String? resultsUnavailable,
+    $fixnum.Int64? serverTimeUnixMs,
   }) {
     final result = GetShadowSnapshotResponse._();
     if (deployments != null) result.deployments.addAll(deployments);
@@ -1373,6 +1374,7 @@ class GetShadowSnapshotResponse extends $pb.GeneratedMessage {
       result.minimumClosedTrades = minimumClosedTrades;
     if (resultsUnavailable != null)
       result.resultsUnavailable = resultsUnavailable;
+    if (serverTimeUnixMs != null) result.serverTimeUnixMs = serverTimeUnixMs;
     return result;
   }
 
@@ -1412,6 +1414,7 @@ class GetShadowSnapshotResponse extends $pb.GeneratedMessage {
     ..aI(14, _omitFieldNames ? '' : 'missingModelUsage')
     ..aI(15, _omitFieldNames ? '' : 'minimumClosedTrades')
     ..aOS(16, _omitFieldNames ? '' : 'resultsUnavailable')
+    ..aInt64(17, _omitFieldNames ? '' : 'serverTimeUnixMs')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1576,6 +1579,16 @@ class GetShadowSnapshotResponse extends $pb.GeneratedMessage {
   $core.bool hasResultsUnavailable() => $_has(15);
   @$pb.TagNumber(16)
   void clearResultsUnavailable() => $_clearField(16);
+
+  /// Clock reading taken before collecting the snapshot.
+  @$pb.TagNumber(17)
+  $fixnum.Int64 get serverTimeUnixMs => $_getI64(16);
+  @$pb.TagNumber(17)
+  set serverTimeUnixMs($fixnum.Int64 value) => $_setInt64(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasServerTimeUnixMs() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearServerTimeUnixMs() => $_clearField(17);
 }
 
 class ShadowServiceApi {

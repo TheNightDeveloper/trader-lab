@@ -23,15 +23,26 @@ import 'shadow_start_dialog.dart';
 import 'shadow_user_decision.dart';
 
 final _snapshot = StreamProvider.autoDispose
-    .family<GetShadowSnapshotResponse, Int64?>((ref, id) async* {
+    .family<({GetShadowSnapshotResponse data, Stopwatch age}), Int64?>((
+      ref,
+      id,
+    ) async* {
       final client = ShadowServiceClient(ref.watch(transportProvider));
       final signal = CancelableSignal();
       ref.onDispose(signal.cancel);
       while (ref.mounted) {
-        yield await client.getShadowSnapshot(
+        final age = Stopwatch()..start();
+        final data = await client.getShadowSnapshot(
           GetShadowSnapshotRequest(deploymentId: id),
           signal: TimeoutSignal(const Duration(seconds: 8), parent: signal),
         );
+        yield (data: data, age: age);
+        if (id != null &&
+            id != Int64.ZERO &&
+            data.hasSelected() &&
+            data.selected.state != ShadowState.SHADOW_STATE_ACTIVE) {
+          return;
+        }
         await Future<void>.delayed(const Duration(seconds: 12));
       }
     }, retry: reconnectForever);
@@ -91,7 +102,8 @@ class _ShadowScreenState extends ConsumerState<ShadowScreen> {
     final l = L10n.of(context);
     final provider = _snapshot(widget.id);
     final value = ref.watch(provider);
-    final data = value.value;
+    final snapshot = value.value;
+    final data = snapshot?.data;
     final d = data?.hasSelected() == true ? data!.selected : null;
     final openSignal = data?.observations
         .where(
@@ -115,6 +127,14 @@ class _ShadowScreenState extends ConsumerState<ShadowScreen> {
           title: l.navShadow,
           subtitle: l.screenShadowSub,
           actions: [
+            IconButton(
+              tooltip: MaterialLocalizations.of(context)
+                  .refreshIndicatorSemanticLabel,
+              onPressed: value.isLoading
+                  ? null
+                  : () => ref.invalidate(provider),
+              icon: const Icon(Icons.refresh_rounded),
+            ),
             FilledButton(
               onPressed: canStart ? () => _start(data.symbols) : null,
               child: Text(l.shadowStart),
@@ -163,6 +183,15 @@ class _ShadowScreenState extends ConsumerState<ShadowScreen> {
                 key: ValueKey(openSignal.id),
                 deploymentId: d.id,
                 observation: openSignal,
+                remaining: data.serverTimeUnixMs == Int64.ZERO
+                    ? Duration.zero
+                    : Duration(
+                            milliseconds:
+                                (openSignal.decisionAtUnixMs -
+                                        data.serverTimeUnixMs)
+                                    .toInt(),
+                          ) -
+                          snapshot!.age.elapsed,
                 connected: !value.hasError,
                 onRefresh: () => ref.invalidate(provider),
               ),

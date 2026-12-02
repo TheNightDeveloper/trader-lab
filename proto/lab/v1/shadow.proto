@@ -151,4 +151,6 @@ message GetShadowSnapshotResponse {
   optional int32 minimum_closed_trades = 15;
   // Recorded observations are available even if the simulator is incompatible.
   string results_unavailable = 16;
+  // Clock reading taken before collecting the snapshot.
+  int64 server_time_unix_ms = 17;
 }

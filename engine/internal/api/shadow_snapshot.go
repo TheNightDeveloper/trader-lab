@@ -35,6 +35,7 @@ func (s *Shadow) GetShadowSnapshot(ctx context.Context, req *connect.Request[lab
 	var bars []data.Bar
 	var decisions []db.ShadowUserDecision
 	asOf := s.Market.Clock.Now()
+	res.ServerTimeUnixMs = ms(asOf)
 	err := s.Market.Store.InTxOptions(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(q *db.Queries) error {
 		list, err := q.ListShadowDeployments(ctx)
 		if err != nil {

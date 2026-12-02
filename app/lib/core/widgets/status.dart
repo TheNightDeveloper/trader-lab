@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -44,7 +45,10 @@ class StatusText extends StatelessWidget {
         ),
         const SizedBox(width: 6),
         Flexible(
-          child: Text(label, style: AppText.body.copyWith(color: color, height: 1.4)),
+          child: Text(
+            label,
+            style: AppText.body.copyWith(color: color, height: 1.4),
+          ),
         ),
       ],
     );
@@ -53,7 +57,12 @@ class StatusText extends StatelessWidget {
 
 /// Horizontal bar of colored segments, each a fraction of [total]; animates on change.
 class StackedBar extends StatelessWidget {
-  const StackedBar({super.key, required this.segments, required this.total, this.height = 10});
+  const StackedBar({
+    super.key,
+    required this.segments,
+    required this.total,
+    this.height = 10,
+  });
   final List<(int, Color)> segments;
   final int total;
   final double height;
@@ -82,7 +91,13 @@ class StackedBar extends StatelessWidget {
 }
 
 /// Asks before an action that changes recorded state. Returns true on confirm.
-Future<bool> confirmAction(BuildContext context, {required String title, required String body, Widget? extra}) async {
+Future<bool> confirmAction(
+  BuildContext context, {
+  required String title,
+  required String body,
+  Widget? extra,
+  ValueListenable<bool>? canConfirm,
+}) async {
   final l = L10n.of(context);
   final ok = await showDialog<bool>(
     context: context,
@@ -101,8 +116,23 @@ Future<bool> confirmAction(BuildContext context, {required String title, require
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.cancel)),
-        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l.confirm)),
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(l.cancel),
+        ),
+        if (canConfirm == null)
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l.confirm),
+          )
+        else
+          ValueListenableBuilder<bool>(
+            valueListenable: canConfirm,
+            builder: (context, enabled, _) => FilledButton(
+              onPressed: enabled ? () => Navigator.pop(context, true) : null,
+              child: Text(l.confirm),
+            ),
+          ),
       ],
     ),
   );
