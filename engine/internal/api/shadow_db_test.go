@@ -242,6 +242,53 @@ func TestShadowRegistersBeforeLiveEvidenceAndAttributesTracks(t *testing.T) {
 		require.EqualValues(t, 168, complete.Msg.GetSampledHours())
 		require.Len(t, complete.Msg.GetBaseline().GetPeriods(), 7)
 		require.Len(t, complete.Msg.GetAi().GetPeriods(), 7)
+		build := market.Build
+		t.Cleanup(func() { market.Build = build })
+		market.Build += "-changed"
+		historical, err := s.GetShadowSnapshot(ctx, request)
+		require.NoError(t, err)
+		require.Equal(t, labv1.ShadowState_SHADOW_STATE_COMPLETE, historical.Msg.GetSelected().GetState())
+		require.EqualValues(t, 168, historical.Msg.GetSampledHours())
+		require.Len(t, historical.Msg.GetObservations(), 168)
+		require.NotEmpty(t, historical.Msg.GetResultsUnavailable())
+		require.Nil(t, historical.Msg.GetBaseline())
+	})
+
+	t.Run("deployment interrupted by a different build", func(t *testing.T) {
+		active, err := s.StartShadowDeployment(ctx, startReq)
+		require.NoError(t, err)
+		request := connect.NewRequest(&labv1.GetShadowSnapshotRequest{DeploymentId: active.Msg.GetDeploymentId()})
+		registered, err := s.GetShadowSnapshot(ctx, request)
+		require.NoError(t, err)
+		open := time.UnixMilli(registered.Msg.GetSelected().GetStartAtUnixMs())
+		close := open.Add(time.Hour)
+		addHour(t, open, 110)
+		market.Live = fakeLive{data.LiveStatus{Symbols: []data.LiveSymbolStatus{{Symbol: opp.Symbol, State: data.LiveFresh, LastClose: close}}}}
+		require.NoError(t, wall.Set(close.Add(time.Second)))
+		require.NoError(t, s.advanceShadow(ctx))
+		before, err := s.GetShadowSnapshot(ctx, request)
+		require.NoError(t, err)
+		require.Len(t, before.Msg.GetObservations(), 1)
+		allow := true
+		receipt, err := s.SetShadowUserDecision(ctx, connect.NewRequest(&labv1.SetShadowUserDecisionRequest{
+			DeploymentId: active.Msg.GetDeploymentId(), ObservationId: before.Msg.GetObservations()[0].GetId(), Allow: &allow,
+		}))
+		require.NoError(t, err)
+		require.NoError(t, wall.Set(close.Add(shadowDecisionDelay)))
+		build := market.Build
+		t.Cleanup(func() { market.Build = build })
+		market.Build += "-changed"
+		require.NoError(t, s.advanceShadow(ctx))
+		after, err := s.GetShadowSnapshot(ctx, request)
+		require.NoError(t, err)
+		require.Equal(t, labv1.ShadowState_SHADOW_STATE_BUILD_CHANGED, after.Msg.GetSelected().GetState())
+		require.NotEmpty(t, after.Msg.GetResultsUnavailable())
+		require.EqualValues(t, 1, after.Msg.GetSampledHours())
+		require.Len(t, after.Msg.GetObservations(), 1)
+		require.Equal(t, receipt.Msg.GetDecidedAtUnixMs(), after.Msg.GetObservations()[0].GetUserDecidedAtUnixMs())
+		require.Nil(t, after.Msg.GetBaseline())
+		require.Nil(t, after.Msg.GetAi())
+		require.Nil(t, after.Msg.GetUser())
 	})
 
 }

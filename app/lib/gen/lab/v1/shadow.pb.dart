@@ -1351,6 +1351,7 @@ class GetShadowSnapshotResponse extends $pb.GeneratedMessage {
     $core.int? modelAttempts,
     $core.int? missingModelUsage,
     $core.int? minimumClosedTrades,
+    $core.String? resultsUnavailable,
   }) {
     final result = GetShadowSnapshotResponse._();
     if (deployments != null) result.deployments.addAll(deployments);
@@ -1370,6 +1371,8 @@ class GetShadowSnapshotResponse extends $pb.GeneratedMessage {
     if (missingModelUsage != null) result.missingModelUsage = missingModelUsage;
     if (minimumClosedTrades != null)
       result.minimumClosedTrades = minimumClosedTrades;
+    if (resultsUnavailable != null)
+      result.resultsUnavailable = resultsUnavailable;
     return result;
   }
 
@@ -1408,6 +1411,7 @@ class GetShadowSnapshotResponse extends $pb.GeneratedMessage {
     ..aI(13, _omitFieldNames ? '' : 'modelAttempts')
     ..aI(14, _omitFieldNames ? '' : 'missingModelUsage')
     ..aI(15, _omitFieldNames ? '' : 'minimumClosedTrades')
+    ..aOS(16, _omitFieldNames ? '' : 'resultsUnavailable')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1562,6 +1566,16 @@ class GetShadowSnapshotResponse extends $pb.GeneratedMessage {
   $core.bool hasMinimumClosedTrades() => $_has(14);
   @$pb.TagNumber(15)
   void clearMinimumClosedTrades() => $_clearField(15);
+
+  /// Recorded observations are available even if the simulator is incompatible.
+  @$pb.TagNumber(16)
+  $core.String get resultsUnavailable => $_getSZ(15);
+  @$pb.TagNumber(16)
+  set resultsUnavailable($core.String value) => $_setString(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasResultsUnavailable() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearResultsUnavailable() => $_clearField(16);
 }
 
 class ShadowServiceApi {

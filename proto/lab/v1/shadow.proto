@@ -149,4 +149,6 @@ message GetShadowSnapshotResponse {
   int32 model_attempts = 13;
   int32 missing_model_usage = 14;
   optional int32 minimum_closed_trades = 15;
+  // Recorded observations are available even if the simulator is incompatible.
+  string results_unavailable = 16;
 }

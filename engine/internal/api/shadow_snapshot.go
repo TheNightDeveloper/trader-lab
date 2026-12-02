@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"slices"
 	"time"
 
@@ -66,6 +65,12 @@ func (s *Shadow) GetShadowSnapshot(ctx context.Context, req *connect.Request[lab
 		if err != nil {
 			return err
 		}
+		switch {
+		case selected.EngineBuild != s.Market.Build:
+			res.ResultsUnavailable = "نتیجهٔ شبیه‌سازی به نسخهٔ ثبت‌شدهٔ موتور نیاز دارد"
+		case selected.RuntimePolicy != shadowPolicy || selected.FillModel != sim.FillModel:
+			res.ResultsUnavailable = "سیاست شبیه‌سازی ثبت‌شده در این نسخه در دسترس نیست"
+		}
 		bars, hours, err = readShadowBars(ctx, q, selected.ID)
 		if err != nil {
 			return err
@@ -86,6 +91,9 @@ func (s *Shadow) GetShadowSnapshot(ctx context.Context, req *connect.Request[lab
 			if err != nil {
 				return err
 			}
+		}
+		if res.ResultsUnavailable != "" {
+			return nil
 		}
 		def, err = shadowRule(ctx, q, selected)
 		return err
@@ -136,7 +144,7 @@ func projectShadow(ctx context.Context, res *labv1.GetShadowSnapshotResponse, se
 				if user.Allow {
 					obs.UserDecision = labv1.ShadowUserDecision_SHADOW_USER_DECISION_ALLOW
 				}
-			case shadowUserOpen(selected, row, through):
+			case res.ResultsUnavailable == "" && shadowUserOpen(selected, row, through):
 				obs.UserDecision = labv1.ShadowUserDecision_SHADOW_USER_DECISION_OPEN
 			default:
 				obs.UserDecision = labv1.ShadowUserDecision_SHADOW_USER_DECISION_UNANSWERED
@@ -149,12 +157,9 @@ func projectShadow(ctx context.Context, res *labv1.GetShadowSnapshotResponse, se
 			userAllowed[bar.OpenTime.UTC()] = user.HourID != 0 && user.Allow && user.DecidedAt.Before(row.DecisionAt)
 		}
 	}
-	if res.SampledHours == 0 {
+	if res.SampledHours == 0 || res.ResultsUnavailable != "" {
 		slices.Reverse(res.Observations)
 		return nil
-	}
-	if selected.RuntimePolicy != shadowPolicy || selected.FillModel != sim.FillModel {
-		return fmt.Errorf("shadow %d uses an unavailable simulation policy", selected.ID)
 	}
 	var config sim.Config
 	if err := json.Unmarshal(selected.SimConfig, &config); err != nil {

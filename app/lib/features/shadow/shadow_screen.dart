@@ -166,14 +166,16 @@ class _ShadowScreenState extends ConsumerState<ShadowScreen> {
                 connected: !value.hasError,
                 onRefresh: () => ref.invalidate(provider),
               ),
-            if (data.hasBaseline() && data.hasAi())
+            if (data.resultsUnavailable.isNotEmpty)
+              WarningBanner(data.resultsUnavailable)
+            else if (data.hasBaseline() && data.hasAi())
               ShadowResults(snapshot: data)
             else
               SectionCard(
                 child: Text(
                   d.state == ShadowState.SHADOW_STATE_ACTIVE
                       ? l.shadowAwaiting
-                      : l.shadowCommonHours(0),
+                      : l.shadowCommonHours(data.sampledHours),
                 ),
               ),
             if (data.modelAttempts > 0 || d.hasModelInputPerMillion())

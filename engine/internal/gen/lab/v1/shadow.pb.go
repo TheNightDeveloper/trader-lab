@@ -1112,8 +1112,10 @@ type GetShadowSnapshotResponse struct {
 	ModelAttempts       int32                  `protobuf:"varint,13,opt,name=model_attempts,json=modelAttempts,proto3" json:"model_attempts,omitempty"`
 	MissingModelUsage   int32                  `protobuf:"varint,14,opt,name=missing_model_usage,json=missingModelUsage,proto3" json:"missing_model_usage,omitempty"`
 	MinimumClosedTrades *int32                 `protobuf:"varint,15,opt,name=minimum_closed_trades,json=minimumClosedTrades,proto3,oneof" json:"minimum_closed_trades,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Recorded observations are available even if the simulator is incompatible.
+	ResultsUnavailable string `protobuf:"bytes,16,opt,name=results_unavailable,json=resultsUnavailable,proto3" json:"results_unavailable,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *GetShadowSnapshotResponse) Reset() {
@@ -1251,6 +1253,13 @@ func (x *GetShadowSnapshotResponse) GetMinimumClosedTrades() int32 {
 	return 0
 }
 
+func (x *GetShadowSnapshotResponse) GetResultsUnavailable() string {
+	if x != nil {
+		return x.ResultsUnavailable
+	}
+	return ""
+}
+
 var File_lab_v1_shadow_proto protoreflect.FileDescriptor
 
 const file_lab_v1_shadow_proto_rawDesc = "" +
@@ -1330,7 +1339,7 @@ const file_lab_v1_shadow_proto_rawDesc = "" +
 	"\ametrics\x18\x01 \x03(\v2\x0e.lab.v1.MetricR\ametrics\x12\x18\n" +
 	"\aentries\x18\x02 \x01(\x05R\aentries\x12;\n" +
 	"\vattribution\x18\x03 \x01(\v2\x19.lab.v1.ShadowAttributionR\vattribution\x124\n" +
-	"\aperiods\x18\x04 \x03(\v2\x1a.lab.v1.ShadowPeriodResultR\aperiods\"\xea\x05\n" +
+	"\aperiods\x18\x04 \x03(\v2\x1a.lab.v1.ShadowPeriodResultR\aperiods\"\x9b\x06\n" +
 	"\x19GetShadowSnapshotResponse\x12:\n" +
 	"\vdeployments\x18\x01 \x03(\v2\x18.lab.v1.ShadowDeploymentR\vdeployments\x124\n" +
 	"\bselected\x18\x02 \x01(\v2\x18.lab.v1.ShadowDeploymentR\bselected\x12=\n" +
@@ -1347,7 +1356,8 @@ const file_lab_v1_shadow_proto_rawDesc = "" +
 	"\x14estimated_model_cost\x18\f \x01(\v2\r.lab.v1.MoneyR\x12estimatedModelCost\x12%\n" +
 	"\x0emodel_attempts\x18\r \x01(\x05R\rmodelAttempts\x12.\n" +
 	"\x13missing_model_usage\x18\x0e \x01(\x05R\x11missingModelUsage\x127\n" +
-	"\x15minimum_closed_trades\x18\x0f \x01(\x05H\x00R\x13minimumClosedTrades\x88\x01\x01B\x18\n" +
+	"\x15minimum_closed_trades\x18\x0f \x01(\x05H\x00R\x13minimumClosedTrades\x88\x01\x01\x12/\n" +
+	"\x13results_unavailable\x18\x10 \x01(\tR\x12resultsUnavailableB\x18\n" +
 	"\x16_minimum_closed_trades*\xaf\x01\n" +
 	"\vShadowState\x12\x1c\n" +
 	"\x18SHADOW_STATE_UNSPECIFIED\x10\x00\x12\x17\n" +
