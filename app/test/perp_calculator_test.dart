@@ -8,6 +8,7 @@ import 'package:trading_lab/gen/lab/v1/common.pb.dart';
 import 'package:trading_lab/gen/lab/v1/pnl.pb.dart';
 import 'package:trading_lab/l10n/app_localizations.dart';
 import 'package:trading_lab/l10n/lab_localizations.dart';
+import 'package:trading_lab/main.dart' show breakpoints;
 
 import 'fake_transport.dart';
 
@@ -32,7 +33,7 @@ void main() {
             locale: const Locale('fa'),
             builder: (context, child) => ResponsiveBreakpoints.builder(
               child: child!,
-              breakpoints: const [Breakpoint(start: 0, end: 599, name: MOBILE)],
+              breakpoints: breakpoints,
             ),
             home: const Scaffold(body: PnlScreen()),
           ),

@@ -32,9 +32,12 @@ func (h *Pnl) CalculatePerpetual(_ context.Context, req *connect.Request[labv1.C
 		{"account_equity", m.GetAccountEquity(), &s.Account},
 		{"funding", m.GetFunding(), &s.Funding},
 	} {
-		amount, _, err := usdtIn(field.in, field.name)
+		amount, present, err := usdtIn(field.in, field.name)
 		if err != nil {
 			return nil, invalid(err.Error())
+		}
+		if !present && (field.in != nil || field.name != "funding") {
+			return nil, invalid(field.name + ": units are required")
 		}
 		*field.out = amount.V
 	}
@@ -44,10 +47,14 @@ func (h *Pnl) CalculatePerpetual(_ context.Context, req *connect.Request[labv1.C
 	if err != nil {
 		return nil, invalid("qty: " + err.Error())
 	}
-	s.Fee, _, err = ratioIn(m.GetFee(), "fee")
+	fee, present, err := ratioIn(m.GetFee(), "fee")
 	if err != nil {
 		return nil, invalid(err.Error())
 	}
+	if !present && m.GetFee() != nil {
+		return nil, invalid("fee: units are required")
+	}
+	s.Fee = fee
 	r, err := perp.Calculate(s)
 	if errors.Is(err, perp.ErrInput) {
 		return nil, invalid(err.Error())
