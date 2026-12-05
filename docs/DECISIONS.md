@@ -698,3 +698,21 @@ reports the first breached price on the adverse side at quote scale 8,
 within the schedule's notional coverage. The result is a trigger estimate.
 Execution, liquidation fees and a sequence of market events require a replay
 or execution policy of their own.
+
+## ADR-075 Minute replay for one isolated perpetual position
+
+Replay uses an immutable Last/Mark archive and complete Funding evidence
+for that revision. A reviewed tier schedule supplies the fill-date margin
+rules. Opening and planned reduce-only fills use Last open. At each minute
+open, Mark liquidation precedes a stop gap, which precedes a scheduled
+reduction. Funding uses the source time and settlement Mark. The position
+must already exist at settlement, and a reduction at the minute open changes
+the quantity before that minute's Funding.
+
+Within the minute, an adverse Mark excursion wins if both liquidation
+and stop are touched. The model uses Last at the stop price for a continuous
+Last-triggered stop, Last open for gaps and adverse Last for other Mark-triggered
+exits. Intraminute exits without source timestamps are recorded at minute end.
+An uncovered close loss is recorded separately from free cash. The model
+produces a minute-based estimate because tick order, liquidity and venue
+liquidation execution are outside archive evidence.

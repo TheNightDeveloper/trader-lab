@@ -33,6 +33,22 @@ final $typed_data.Uint8List perpetualSideDescriptor = $convert.base64Decode(
     'Cg1QZXJwZXR1YWxTaWRlEh4KGlBFUlBFVFVBTF9TSURFX1VOU1BFQ0lGSUVEEAASFwoTUEVSUE'
     'VUVUFMX1NJREVfTE9ORxABEhgKFFBFUlBFVFVBTF9TSURFX1NIT1JUEAI=');
 
+@$core.Deprecated('Use perpetualStopBasisDescriptor instead')
+const PerpetualStopBasis$json = {
+  '1': 'PerpetualStopBasis',
+  '2': [
+    {'1': 'PERPETUAL_STOP_BASIS_UNSPECIFIED', '2': 0},
+    {'1': 'PERPETUAL_STOP_BASIS_LAST', '2': 1},
+    {'1': 'PERPETUAL_STOP_BASIS_MARK', '2': 2},
+  ],
+};
+
+/// Descriptor for `PerpetualStopBasis`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List perpetualStopBasisDescriptor = $convert.base64Decode(
+    'ChJQZXJwZXR1YWxTdG9wQmFzaXMSJAogUEVSUEVUVUFMX1NUT1BfQkFTSVNfVU5TUEVDSUZJRU'
+    'QQABIdChlQRVJQRVRVQUxfU1RPUF9CQVNJU19MQVNUEAESHQoZUEVSUEVUVUFMX1NUT1BfQkFT'
+    'SVNfTUFSSxAC');
+
 @$core.Deprecated('Use recalculateRequestDescriptor instead')
 const RecalculateRequest$json = {
   '1': 'RecalculateRequest',
@@ -618,6 +634,233 @@ final $typed_data.Uint8List perpetualMarkAssessmentDescriptor = $convert.base64D
     'YXJrEjUKD2ZyZWVfYWZ0ZXJfb3BlbhgIIAEoCzINLmxhYi52MS5Nb25leVINZnJlZUFmdGVyT3'
     'BlbhItChJ1bmF2YWlsYWJsZV9yZWFzb24YCSABKAlSEXVuYXZhaWxhYmxlUmVhc29u');
 
+@$core.Deprecated('Use replayPerpetualRequestDescriptor instead')
+const ReplayPerpetualRequest$json = {
+  '1': 'ReplayPerpetualRequest',
+  '2': [
+    {'1': 'archive_id', '3': 1, '4': 1, '5': 9, '10': 'archiveId'},
+    {
+      '1': 'funding_evidence_id',
+      '3': 2,
+      '4': 1,
+      '5': 9,
+      '10': 'fundingEvidenceId'
+    },
+    {'1': 'from_unix_ms', '3': 3, '4': 1, '5': 3, '10': 'fromUnixMs'},
+    {'1': 'until_unix_ms', '3': 4, '4': 1, '5': 3, '10': 'untilUnixMs'},
+    {
+      '1': 'side',
+      '3': 5,
+      '4': 1,
+      '5': 14,
+      '6': '.lab.v1.PerpetualSide',
+      '10': 'side'
+    },
+    {'1': 'qty', '3': 6, '4': 1, '5': 11, '6': '.lab.v1.Decimal', '10': 'qty'},
+    {
+      '1': 'account_equity',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'accountEquity'
+    },
+    {'1': 'leverage', '3': 8, '4': 1, '5': 5, '10': 'leverage'},
+    {'1': 'fee', '3': 9, '4': 1, '5': 11, '6': '.lab.v1.Decimal', '10': 'fee'},
+    {'1': 'stop', '3': 10, '4': 1, '5': 11, '6': '.lab.v1.Money', '10': 'stop'},
+    {
+      '1': 'stop_basis',
+      '3': 11,
+      '4': 1,
+      '5': 14,
+      '6': '.lab.v1.PerpetualStopBasis',
+      '10': 'stopBasis'
+    },
+    {
+      '1': 'reduction',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualReduction',
+      '10': 'reduction'
+    },
+  ],
+};
+
+/// Descriptor for `ReplayPerpetualRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List replayPerpetualRequestDescriptor = $convert.base64Decode(
+    'ChZSZXBsYXlQZXJwZXR1YWxSZXF1ZXN0Eh0KCmFyY2hpdmVfaWQYASABKAlSCWFyY2hpdmVJZB'
+    'IuChNmdW5kaW5nX2V2aWRlbmNlX2lkGAIgASgJUhFmdW5kaW5nRXZpZGVuY2VJZBIgCgxmcm9t'
+    'X3VuaXhfbXMYAyABKANSCmZyb21Vbml4TXMSIgoNdW50aWxfdW5peF9tcxgEIAEoA1ILdW50aW'
+    'xVbml4TXMSKQoEc2lkZRgFIAEoDjIVLmxhYi52MS5QZXJwZXR1YWxTaWRlUgRzaWRlEiEKA3F0'
+    'eRgGIAEoCzIPLmxhYi52MS5EZWNpbWFsUgNxdHkSNAoOYWNjb3VudF9lcXVpdHkYByABKAsyDS'
+    '5sYWIudjEuTW9uZXlSDWFjY291bnRFcXVpdHkSGgoIbGV2ZXJhZ2UYCCABKAVSCGxldmVyYWdl'
+    'EiEKA2ZlZRgJIAEoCzIPLmxhYi52MS5EZWNpbWFsUgNmZWUSIQoEc3RvcBgKIAEoCzINLmxhYi'
+    '52MS5Nb25leVIEc3RvcBI5CgpzdG9wX2Jhc2lzGAsgASgOMhoubGFiLnYxLlBlcnBldHVhbFN0'
+    'b3BCYXNpc1IJc3RvcEJhc2lzEjgKCXJlZHVjdGlvbhgMIAEoCzIaLmxhYi52MS5QZXJwZXR1YW'
+    'xSZWR1Y3Rpb25SCXJlZHVjdGlvbg==');
+
+@$core.Deprecated('Use perpetualReductionDescriptor instead')
+const PerpetualReduction$json = {
+  '1': 'PerpetualReduction',
+  '2': [
+    {'1': 'at_unix_ms', '3': 1, '4': 1, '5': 3, '10': 'atUnixMs'},
+    {'1': 'qty', '3': 2, '4': 1, '5': 11, '6': '.lab.v1.Decimal', '10': 'qty'},
+  ],
+};
+
+/// Descriptor for `PerpetualReduction`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualReductionDescriptor = $convert.base64Decode(
+    'ChJQZXJwZXR1YWxSZWR1Y3Rpb24SHAoKYXRfdW5peF9tcxgBIAEoA1IIYXRVbml4TXMSIQoDcX'
+    'R5GAIgASgLMg8ubGFiLnYxLkRlY2ltYWxSA3F0eQ==');
+
+@$core.Deprecated('Use replayPerpetualResponseDescriptor instead')
+const ReplayPerpetualResponse$json = {
+  '1': 'ReplayPerpetualResponse',
+  '2': [
+    {'1': 'archive_id', '3': 1, '4': 1, '5': 9, '10': 'archiveId'},
+    {
+      '1': 'funding_evidence_id',
+      '3': 2,
+      '4': 1,
+      '5': 9,
+      '10': 'fundingEvidenceId'
+    },
+    {
+      '1': 'schedule_revision',
+      '3': 3,
+      '4': 1,
+      '5': 9,
+      '10': 'scheduleRevision'
+    },
+    {'1': 'policy', '3': 4, '4': 1, '5': 9, '10': 'policy'},
+    {
+      '1': 'entry_notional',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'entryNotional'
+    },
+    {
+      '1': 'initial_margin',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'initialMargin'
+    },
+    {
+      '1': 'final_balance',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'finalBalance'
+    },
+    {
+      '1': 'gross',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'gross'
+    },
+    {'1': 'fees', '3': 9, '4': 1, '5': 11, '6': '.lab.v1.Money', '10': 'fees'},
+    {
+      '1': 'funding',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'funding'
+    },
+    {
+      '1': 'deficit',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'deficit'
+    },
+    {
+      '1': 'events',
+      '3': 12,
+      '4': 3,
+      '5': 11,
+      '6': '.lab.v1.PerpetualReplayEvent',
+      '10': 'events'
+    },
+  ],
+};
+
+/// Descriptor for `ReplayPerpetualResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List replayPerpetualResponseDescriptor = $convert.base64Decode(
+    'ChdSZXBsYXlQZXJwZXR1YWxSZXNwb25zZRIdCgphcmNoaXZlX2lkGAEgASgJUglhcmNoaXZlSW'
+    'QSLgoTZnVuZGluZ19ldmlkZW5jZV9pZBgCIAEoCVIRZnVuZGluZ0V2aWRlbmNlSWQSKwoRc2No'
+    'ZWR1bGVfcmV2aXNpb24YAyABKAlSEHNjaGVkdWxlUmV2aXNpb24SFgoGcG9saWN5GAQgASgJUg'
+    'Zwb2xpY3kSNAoOZW50cnlfbm90aW9uYWwYBSABKAsyDS5sYWIudjEuTW9uZXlSDWVudHJ5Tm90'
+    'aW9uYWwSNAoOaW5pdGlhbF9tYXJnaW4YBiABKAsyDS5sYWIudjEuTW9uZXlSDWluaXRpYWxNYX'
+    'JnaW4SMgoNZmluYWxfYmFsYW5jZRgHIAEoCzINLmxhYi52MS5Nb25leVIMZmluYWxCYWxhbmNl'
+    'EiMKBWdyb3NzGAggASgLMg0ubGFiLnYxLk1vbmV5UgVncm9zcxIhCgRmZWVzGAkgASgLMg0ubG'
+    'FiLnYxLk1vbmV5UgRmZWVzEicKB2Z1bmRpbmcYCiABKAsyDS5sYWIudjEuTW9uZXlSB2Z1bmRp'
+    'bmcSJwoHZGVmaWNpdBgLIAEoCzINLmxhYi52MS5Nb25leVIHZGVmaWNpdBI0CgZldmVudHMYDC'
+    'ADKAsyHC5sYWIudjEuUGVycGV0dWFsUmVwbGF5RXZlbnRSBmV2ZW50cw==');
+
+@$core.Deprecated('Use perpetualReplayEventDescriptor instead')
+const PerpetualReplayEvent$json = {
+  '1': 'PerpetualReplayEvent',
+  '2': [
+    {'1': 'at_unix_ms', '3': 1, '4': 1, '5': 3, '10': 'atUnixMs'},
+    {'1': 'kind', '3': 2, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'qty', '3': 3, '4': 1, '5': 11, '6': '.lab.v1.Decimal', '10': 'qty'},
+    {
+      '1': 'price',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'price'
+    },
+    {
+      '1': 'gross',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'gross'
+    },
+    {'1': 'fee', '3': 6, '4': 1, '5': 11, '6': '.lab.v1.Money', '10': 'fee'},
+    {
+      '1': 'funding',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'funding'
+    },
+    {
+      '1': 'deficit',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'deficit'
+    },
+    {'1': 'stop_also_touched', '3': 9, '4': 1, '5': 8, '10': 'stopAlsoTouched'},
+  ],
+};
+
+/// Descriptor for `PerpetualReplayEvent`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualReplayEventDescriptor = $convert.base64Decode(
+    'ChRQZXJwZXR1YWxSZXBsYXlFdmVudBIcCgphdF91bml4X21zGAEgASgDUghhdFVuaXhNcxISCg'
+    'RraW5kGAIgASgJUgRraW5kEiEKA3F0eRgDIAEoCzIPLmxhYi52MS5EZWNpbWFsUgNxdHkSIwoF'
+    'cHJpY2UYBCABKAsyDS5sYWIudjEuTW9uZXlSBXByaWNlEiMKBWdyb3NzGAUgASgLMg0ubGFiLn'
+    'YxLk1vbmV5UgVncm9zcxIfCgNmZWUYBiABKAsyDS5sYWIudjEuTW9uZXlSA2ZlZRInCgdmdW5k'
+    'aW5nGAcgASgLMg0ubGFiLnYxLk1vbmV5UgdmdW5kaW5nEicKB2RlZmljaXQYCCABKAsyDS5sYW'
+    'IudjEuTW9uZXlSB2RlZmljaXQSKgoRc3RvcF9hbHNvX3RvdWNoZWQYCSABKAhSD3N0b3BBbHNv'
+    'VG91Y2hlZA==');
+
 const $core.Map<$core.String, $core.dynamic> PnlServiceBase$json = {
   '1': 'PnlService',
   '2': [
@@ -635,6 +878,11 @@ const $core.Map<$core.String, $core.dynamic> PnlServiceBase$json = {
       '1': 'CalculatePerpetual',
       '2': '.lab.v1.CalculatePerpetualRequest',
       '3': '.lab.v1.CalculatePerpetualResponse'
+    },
+    {
+      '1': 'ReplayPerpetual',
+      '2': '.lab.v1.ReplayPerpetualRequest',
+      '3': '.lab.v1.ReplayPerpetualResponse'
     },
   ],
 };
@@ -657,6 +905,10 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
   '.lab.v1.PerpetualMarkScenario': PerpetualMarkScenario$json,
   '.lab.v1.CalculatePerpetualResponse': CalculatePerpetualResponse$json,
   '.lab.v1.PerpetualMarkAssessment': PerpetualMarkAssessment$json,
+  '.lab.v1.ReplayPerpetualRequest': ReplayPerpetualRequest$json,
+  '.lab.v1.PerpetualReduction': PerpetualReduction$json,
+  '.lab.v1.ReplayPerpetualResponse': ReplayPerpetualResponse$json,
+  '.lab.v1.PerpetualReplayEvent': PerpetualReplayEvent$json,
 };
 
 /// Descriptor for `PnlService`. Decode as a `google.protobuf.ServiceDescriptorProto`.
@@ -665,4 +917,6 @@ final $typed_data.Uint8List pnlServiceDescriptor = $convert.base64Decode(
     'obLmxhYi52MS5SZWNhbGN1bGF0ZVJlc3BvbnNlEk8KDkNhbGN1bGF0ZVRyYWRlEh0ubGFiLnYx'
     'LkNhbGN1bGF0ZVRyYWRlUmVxdWVzdBoeLmxhYi52MS5DYWxjdWxhdGVUcmFkZVJlc3BvbnNlEl'
     'sKEkNhbGN1bGF0ZVBlcnBldHVhbBIhLmxhYi52MS5DYWxjdWxhdGVQZXJwZXR1YWxSZXF1ZXN0'
-    'GiIubGFiLnYxLkNhbGN1bGF0ZVBlcnBldHVhbFJlc3BvbnNl');
+    'GiIubGFiLnYxLkNhbGN1bGF0ZVBlcnBldHVhbFJlc3BvbnNlElIKD1JlcGxheVBlcnBldHVhbB'
+    'IeLmxhYi52MS5SZXBsYXlQZXJwZXR1YWxSZXF1ZXN0Gh8ubGFiLnYxLlJlcGxheVBlcnBldHVh'
+    'bFJlc3BvbnNl');

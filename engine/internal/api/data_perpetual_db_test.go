@@ -88,7 +88,7 @@ func TestPerpetualMonthCatalog(t *testing.T) {
 	require.EqualValues(t, 125, tiers[0].GetMaxInitialLeverage())
 	require.Equal(t, "4000", tiers[0].GetMaintenanceRate().GetUnits())
 	require.Equal(t, "20000000000", tiers[0].GetMarginAtCap().GetUnits())
-	require.Equal(t, "برای بک‌تست دقیق، قیمت Mark در تسویه‌های Funding لازم است", withMargin.Msg.GetReplayRestriction())
+	require.Equal(t, "برای بازپخش، قیمت Mark در تسویه‌های Funding لازم است", withMargin.Msg.GetReplayRestriction())
 
 	_, err = st.InsertPerpetualFundingEvidence(ctx, db.InsertPerpetualFundingEvidenceParams{
 		ID: "january-funding", MonthID: historical.ID, SourceSha: "funding-source-checksum", SettlementCount: historical.FundingCount,
@@ -97,7 +97,7 @@ func TestPerpetualMonthCatalog(t *testing.T) {
 	withEvidence, err := client.GetPerpetualMonth(ctx, req("2024-01"))
 	require.NoError(t, err)
 	require.NotNil(t, withEvidence.Msg.GetFundingEvidence())
-	require.Equal(t, "موتور بک‌تست مشتقات هنوز در دسترس نیست", withEvidence.Msg.GetReplayRestriction())
+	require.Empty(t, withEvidence.Msg.GetReplayRestriction())
 
 	spot, err := client.ListDatasets(ctx, connect.NewRequest(&labv1.ListDatasetsRequest{}))
 	require.NoError(t, err)

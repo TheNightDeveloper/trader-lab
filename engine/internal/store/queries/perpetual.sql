@@ -41,3 +41,13 @@ SELECT * FROM perpetual_funding_evidence WHERE month_id = $1 ORDER BY verified_a
 
 -- name: CopyPerpetualFundingSettlements :copyfrom
 INSERT INTO perpetual_funding_settlements (evidence_id, settled_at, rate, mark) VALUES ($1, $2, $3, $4);
+
+-- name: PerpetualReplayMinutes :many
+SELECT open_time, last_o, last_h, last_l, last_c, mark_o, mark_h, mark_l
+FROM perpetual_minutes
+WHERE month_id = $1 AND open_time >= sqlc.arg('start_at') AND open_time < sqlc.arg('end_at')
+ORDER BY open_time;
+
+-- name: PerpetualReplaySettlements :many
+SELECT settled_at, rate, mark FROM perpetual_funding_settlements
+WHERE evidence_id = $1 ORDER BY settled_at;

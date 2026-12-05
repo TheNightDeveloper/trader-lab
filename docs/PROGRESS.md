@@ -2,6 +2,19 @@
 
 Update at the end of every session.
 
+## P5 Isolated historical replay (2026-12-06)
+
+`PnlService.ReplayPerpetual` replays one Binance USDⓈ-M BTCUSDT position
+with January 2024 margin rules. It requires pinned archive and Funding
+evidence IDs, and fails closed on incomplete coverage. Last fills and Mark
+maintenance checks are separate. The ledger records signed Funding at its
+source Mark, a scheduled reduce-only exit, modeled stops and liquidations,
+and the terminal balance with any uncovered isolated deficit.
+
+The engine uses one-minute candles and the ordering documented in ADR-075.
+The endpoint serves a historical estimate. Portfolio and strategy evaluation,
+live Paper feeds and Paper acceptance remain open.
+
 ## P5 Isolated position at Mark (2026-12-06)
 
 The perpetual calculator can assess one isolated BTCUSDT position at a

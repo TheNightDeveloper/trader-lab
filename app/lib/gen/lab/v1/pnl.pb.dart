@@ -1589,6 +1589,665 @@ class PerpetualMarkAssessment extends $pb.GeneratedMessage {
   void clearUnavailableReason() => $_clearField(9);
 }
 
+class ReplayPerpetualRequest extends $pb.GeneratedMessage {
+  factory ReplayPerpetualRequest({
+    $core.String? archiveId,
+    $core.String? fundingEvidenceId,
+    $fixnum.Int64? fromUnixMs,
+    $fixnum.Int64? untilUnixMs,
+    PerpetualSide? side,
+    $0.Decimal? qty,
+    $0.Money? accountEquity,
+    $core.int? leverage,
+    $0.Decimal? fee,
+    $0.Money? stop,
+    PerpetualStopBasis? stopBasis,
+    PerpetualReduction? reduction,
+  }) {
+    final result = ReplayPerpetualRequest._();
+    if (archiveId != null) result.archiveId = archiveId;
+    if (fundingEvidenceId != null) result.fundingEvidenceId = fundingEvidenceId;
+    if (fromUnixMs != null) result.fromUnixMs = fromUnixMs;
+    if (untilUnixMs != null) result.untilUnixMs = untilUnixMs;
+    if (side != null) result.side = side;
+    if (qty != null) result.qty = qty;
+    if (accountEquity != null) result.accountEquity = accountEquity;
+    if (leverage != null) result.leverage = leverage;
+    if (fee != null) result.fee = fee;
+    if (stop != null) result.stop = stop;
+    if (stopBasis != null) result.stopBasis = stopBasis;
+    if (reduction != null) result.reduction = reduction;
+    return result;
+  }
+
+  ReplayPerpetualRequest._();
+
+  factory ReplayPerpetualRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReplayPerpetualRequest()..mergeFromBuffer(data, registry);
+  factory ReplayPerpetualRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReplayPerpetualRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReplayPerpetualRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: ReplayPerpetualRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'archiveId')
+    ..aOS(2, _omitFieldNames ? '' : 'fundingEvidenceId')
+    ..aInt64(3, _omitFieldNames ? '' : 'fromUnixMs')
+    ..aInt64(4, _omitFieldNames ? '' : 'untilUnixMs')
+    ..aE<PerpetualSide>(5, _omitFieldNames ? '' : 'side',
+        enumValues: PerpetualSide.values)
+    ..aOM<$0.Decimal>(6, _omitFieldNames ? '' : 'qty',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..aOM<$0.Money>(7, _omitFieldNames ? '' : 'accountEquity',
+        subBuilder: $0.Money.$_createMessage)
+    ..aI(8, _omitFieldNames ? '' : 'leverage')
+    ..aOM<$0.Decimal>(9, _omitFieldNames ? '' : 'fee',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..aOM<$0.Money>(10, _omitFieldNames ? '' : 'stop',
+        subBuilder: $0.Money.$_createMessage)
+    ..aE<PerpetualStopBasis>(11, _omitFieldNames ? '' : 'stopBasis',
+        enumValues: PerpetualStopBasis.values)
+    ..aOM<PerpetualReduction>(12, _omitFieldNames ? '' : 'reduction',
+        subBuilder: PerpetualReduction.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReplayPerpetualRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReplayPerpetualRequest copyWith(
+          void Function(ReplayPerpetualRequest) updates) =>
+      super.copyWith((message) => updates(message as ReplayPerpetualRequest))
+          as ReplayPerpetualRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReplayPerpetualRequest() / ReplayPerpetualRequest.new instead')
+  static ReplayPerpetualRequest create() => ReplayPerpetualRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ReplayPerpetualRequest._();
+  @$core.override
+  ReplayPerpetualRequest createEmptyInstance() => ReplayPerpetualRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ReplayPerpetualRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReplayPerpetualRequest>(
+          ReplayPerpetualRequest.$_createMessage);
+  static ReplayPerpetualRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get archiveId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set archiveId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasArchiveId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearArchiveId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get fundingEvidenceId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set fundingEvidenceId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFundingEvidenceId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFundingEvidenceId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get fromUnixMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set fromUnixMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFromUnixMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFromUnixMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get untilUnixMs => $_getI64(3);
+  @$pb.TagNumber(4)
+  set untilUnixMs($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasUntilUnixMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearUntilUnixMs() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  PerpetualSide get side => $_getN(4);
+  @$pb.TagNumber(5)
+  set side(PerpetualSide value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSide() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSide() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $0.Decimal get qty => $_getN(5);
+  @$pb.TagNumber(6)
+  set qty($0.Decimal value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasQty() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearQty() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $0.Decimal ensureQty() => $_ensure(5);
+
+  @$pb.TagNumber(7)
+  $0.Money get accountEquity => $_getN(6);
+  @$pb.TagNumber(7)
+  set accountEquity($0.Money value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasAccountEquity() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearAccountEquity() => $_clearField(7);
+  @$pb.TagNumber(7)
+  $0.Money ensureAccountEquity() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $core.int get leverage => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set leverage($core.int value) => $_setSignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasLeverage() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearLeverage() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $0.Decimal get fee => $_getN(8);
+  @$pb.TagNumber(9)
+  set fee($0.Decimal value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasFee() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearFee() => $_clearField(9);
+  @$pb.TagNumber(9)
+  $0.Decimal ensureFee() => $_ensure(8);
+
+  @$pb.TagNumber(10)
+  $0.Money get stop => $_getN(9);
+  @$pb.TagNumber(10)
+  set stop($0.Money value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasStop() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearStop() => $_clearField(10);
+  @$pb.TagNumber(10)
+  $0.Money ensureStop() => $_ensure(9);
+
+  @$pb.TagNumber(11)
+  PerpetualStopBasis get stopBasis => $_getN(10);
+  @$pb.TagNumber(11)
+  set stopBasis(PerpetualStopBasis value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasStopBasis() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearStopBasis() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  PerpetualReduction get reduction => $_getN(11);
+  @$pb.TagNumber(12)
+  set reduction(PerpetualReduction value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasReduction() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearReduction() => $_clearField(12);
+  @$pb.TagNumber(12)
+  PerpetualReduction ensureReduction() => $_ensure(11);
+}
+
+class PerpetualReduction extends $pb.GeneratedMessage {
+  factory PerpetualReduction({
+    $fixnum.Int64? atUnixMs,
+    $0.Decimal? qty,
+  }) {
+    final result = PerpetualReduction._();
+    if (atUnixMs != null) result.atUnixMs = atUnixMs;
+    if (qty != null) result.qty = qty;
+    return result;
+  }
+
+  PerpetualReduction._();
+
+  factory PerpetualReduction.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualReduction()..mergeFromBuffer(data, registry);
+  factory PerpetualReduction.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualReduction()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualReduction',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualReduction.$_createMessage)
+    ..aInt64(1, _omitFieldNames ? '' : 'atUnixMs')
+    ..aOM<$0.Decimal>(2, _omitFieldNames ? '' : 'qty',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualReduction clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualReduction copyWith(void Function(PerpetualReduction) updates) =>
+      super.copyWith((message) => updates(message as PerpetualReduction))
+          as PerpetualReduction;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PerpetualReduction() / PerpetualReduction.new instead')
+  static PerpetualReduction create() => PerpetualReduction._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualReduction._();
+  @$core.override
+  PerpetualReduction createEmptyInstance() => PerpetualReduction._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualReduction getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PerpetualReduction>(
+          PerpetualReduction.$_createMessage);
+  static PerpetualReduction? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get atUnixMs => $_getI64(0);
+  @$pb.TagNumber(1)
+  set atUnixMs($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAtUnixMs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAtUnixMs() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $0.Decimal get qty => $_getN(1);
+  @$pb.TagNumber(2)
+  set qty($0.Decimal value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasQty() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearQty() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.Decimal ensureQty() => $_ensure(1);
+}
+
+class ReplayPerpetualResponse extends $pb.GeneratedMessage {
+  factory ReplayPerpetualResponse({
+    $core.String? archiveId,
+    $core.String? fundingEvidenceId,
+    $core.String? scheduleRevision,
+    $core.String? policy,
+    $0.Money? entryNotional,
+    $0.Money? initialMargin,
+    $0.Money? finalBalance,
+    $0.Money? gross,
+    $0.Money? fees,
+    $0.Money? funding,
+    $0.Money? deficit,
+    $core.Iterable<PerpetualReplayEvent>? events,
+  }) {
+    final result = ReplayPerpetualResponse._();
+    if (archiveId != null) result.archiveId = archiveId;
+    if (fundingEvidenceId != null) result.fundingEvidenceId = fundingEvidenceId;
+    if (scheduleRevision != null) result.scheduleRevision = scheduleRevision;
+    if (policy != null) result.policy = policy;
+    if (entryNotional != null) result.entryNotional = entryNotional;
+    if (initialMargin != null) result.initialMargin = initialMargin;
+    if (finalBalance != null) result.finalBalance = finalBalance;
+    if (gross != null) result.gross = gross;
+    if (fees != null) result.fees = fees;
+    if (funding != null) result.funding = funding;
+    if (deficit != null) result.deficit = deficit;
+    if (events != null) result.events.addAll(events);
+    return result;
+  }
+
+  ReplayPerpetualResponse._();
+
+  factory ReplayPerpetualResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReplayPerpetualResponse()..mergeFromBuffer(data, registry);
+  factory ReplayPerpetualResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReplayPerpetualResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReplayPerpetualResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: ReplayPerpetualResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'archiveId')
+    ..aOS(2, _omitFieldNames ? '' : 'fundingEvidenceId')
+    ..aOS(3, _omitFieldNames ? '' : 'scheduleRevision')
+    ..aOS(4, _omitFieldNames ? '' : 'policy')
+    ..aOM<$0.Money>(5, _omitFieldNames ? '' : 'entryNotional',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(6, _omitFieldNames ? '' : 'initialMargin',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(7, _omitFieldNames ? '' : 'finalBalance',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(8, _omitFieldNames ? '' : 'gross',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(9, _omitFieldNames ? '' : 'fees',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(10, _omitFieldNames ? '' : 'funding',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(11, _omitFieldNames ? '' : 'deficit',
+        subBuilder: $0.Money.$_createMessage)
+    ..pPM<PerpetualReplayEvent>(12, _omitFieldNames ? '' : 'events',
+        subBuilder: PerpetualReplayEvent.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReplayPerpetualResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReplayPerpetualResponse copyWith(
+          void Function(ReplayPerpetualResponse) updates) =>
+      super.copyWith((message) => updates(message as ReplayPerpetualResponse))
+          as ReplayPerpetualResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReplayPerpetualResponse() / ReplayPerpetualResponse.new instead')
+  static ReplayPerpetualResponse create() => ReplayPerpetualResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ReplayPerpetualResponse._();
+  @$core.override
+  ReplayPerpetualResponse createEmptyInstance() => ReplayPerpetualResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ReplayPerpetualResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReplayPerpetualResponse>(
+          ReplayPerpetualResponse.$_createMessage);
+  static ReplayPerpetualResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get archiveId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set archiveId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasArchiveId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearArchiveId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get fundingEvidenceId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set fundingEvidenceId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFundingEvidenceId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFundingEvidenceId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get scheduleRevision => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set scheduleRevision($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasScheduleRevision() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearScheduleRevision() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get policy => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set policy($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPolicy() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPolicy() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $0.Money get entryNotional => $_getN(4);
+  @$pb.TagNumber(5)
+  set entryNotional($0.Money value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasEntryNotional() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearEntryNotional() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $0.Money ensureEntryNotional() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  $0.Money get initialMargin => $_getN(5);
+  @$pb.TagNumber(6)
+  set initialMargin($0.Money value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasInitialMargin() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearInitialMargin() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $0.Money ensureInitialMargin() => $_ensure(5);
+
+  @$pb.TagNumber(7)
+  $0.Money get finalBalance => $_getN(6);
+  @$pb.TagNumber(7)
+  set finalBalance($0.Money value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasFinalBalance() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearFinalBalance() => $_clearField(7);
+  @$pb.TagNumber(7)
+  $0.Money ensureFinalBalance() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $0.Money get gross => $_getN(7);
+  @$pb.TagNumber(8)
+  set gross($0.Money value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasGross() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearGross() => $_clearField(8);
+  @$pb.TagNumber(8)
+  $0.Money ensureGross() => $_ensure(7);
+
+  @$pb.TagNumber(9)
+  $0.Money get fees => $_getN(8);
+  @$pb.TagNumber(9)
+  set fees($0.Money value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasFees() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearFees() => $_clearField(9);
+  @$pb.TagNumber(9)
+  $0.Money ensureFees() => $_ensure(8);
+
+  @$pb.TagNumber(10)
+  $0.Money get funding => $_getN(9);
+  @$pb.TagNumber(10)
+  set funding($0.Money value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasFunding() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearFunding() => $_clearField(10);
+  @$pb.TagNumber(10)
+  $0.Money ensureFunding() => $_ensure(9);
+
+  @$pb.TagNumber(11)
+  $0.Money get deficit => $_getN(10);
+  @$pb.TagNumber(11)
+  set deficit($0.Money value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasDeficit() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearDeficit() => $_clearField(11);
+  @$pb.TagNumber(11)
+  $0.Money ensureDeficit() => $_ensure(10);
+
+  @$pb.TagNumber(12)
+  $pb.PbList<PerpetualReplayEvent> get events => $_getList(11);
+}
+
+class PerpetualReplayEvent extends $pb.GeneratedMessage {
+  factory PerpetualReplayEvent({
+    $fixnum.Int64? atUnixMs,
+    $core.String? kind,
+    $0.Decimal? qty,
+    $0.Money? price,
+    $0.Money? gross,
+    $0.Money? fee,
+    $0.Money? funding,
+    $0.Money? deficit,
+    $core.bool? stopAlsoTouched,
+  }) {
+    final result = PerpetualReplayEvent._();
+    if (atUnixMs != null) result.atUnixMs = atUnixMs;
+    if (kind != null) result.kind = kind;
+    if (qty != null) result.qty = qty;
+    if (price != null) result.price = price;
+    if (gross != null) result.gross = gross;
+    if (fee != null) result.fee = fee;
+    if (funding != null) result.funding = funding;
+    if (deficit != null) result.deficit = deficit;
+    if (stopAlsoTouched != null) result.stopAlsoTouched = stopAlsoTouched;
+    return result;
+  }
+
+  PerpetualReplayEvent._();
+
+  factory PerpetualReplayEvent.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualReplayEvent()..mergeFromBuffer(data, registry);
+  factory PerpetualReplayEvent.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualReplayEvent()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualReplayEvent',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualReplayEvent.$_createMessage)
+    ..aInt64(1, _omitFieldNames ? '' : 'atUnixMs')
+    ..aOS(2, _omitFieldNames ? '' : 'kind')
+    ..aOM<$0.Decimal>(3, _omitFieldNames ? '' : 'qty',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..aOM<$0.Money>(4, _omitFieldNames ? '' : 'price',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(5, _omitFieldNames ? '' : 'gross',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(6, _omitFieldNames ? '' : 'fee',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(7, _omitFieldNames ? '' : 'funding',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(8, _omitFieldNames ? '' : 'deficit',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOB(9, _omitFieldNames ? '' : 'stopAlsoTouched')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualReplayEvent clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualReplayEvent copyWith(void Function(PerpetualReplayEvent) updates) =>
+      super.copyWith((message) => updates(message as PerpetualReplayEvent))
+          as PerpetualReplayEvent;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PerpetualReplayEvent() / PerpetualReplayEvent.new instead')
+  static PerpetualReplayEvent create() => PerpetualReplayEvent._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualReplayEvent._();
+  @$core.override
+  PerpetualReplayEvent createEmptyInstance() => PerpetualReplayEvent._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualReplayEvent getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PerpetualReplayEvent>(
+          PerpetualReplayEvent.$_createMessage);
+  static PerpetualReplayEvent? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get atUnixMs => $_getI64(0);
+  @$pb.TagNumber(1)
+  set atUnixMs($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAtUnixMs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAtUnixMs() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get kind => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set kind($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasKind() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearKind() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $0.Decimal get qty => $_getN(2);
+  @$pb.TagNumber(3)
+  set qty($0.Decimal value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasQty() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearQty() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.Decimal ensureQty() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $0.Money get price => $_getN(3);
+  @$pb.TagNumber(4)
+  set price($0.Money value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPrice() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPrice() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $0.Money ensurePrice() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  $0.Money get gross => $_getN(4);
+  @$pb.TagNumber(5)
+  set gross($0.Money value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasGross() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearGross() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $0.Money ensureGross() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  $0.Money get fee => $_getN(5);
+  @$pb.TagNumber(6)
+  set fee($0.Money value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasFee() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearFee() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $0.Money ensureFee() => $_ensure(5);
+
+  @$pb.TagNumber(7)
+  $0.Money get funding => $_getN(6);
+  @$pb.TagNumber(7)
+  set funding($0.Money value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasFunding() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearFunding() => $_clearField(7);
+  @$pb.TagNumber(7)
+  $0.Money ensureFunding() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $0.Money get deficit => $_getN(7);
+  @$pb.TagNumber(8)
+  set deficit($0.Money value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasDeficit() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearDeficit() => $_clearField(8);
+  @$pb.TagNumber(8)
+  $0.Money ensureDeficit() => $_ensure(7);
+
+  @$pb.TagNumber(9)
+  $core.bool get stopAlsoTouched => $_getBF(8);
+  @$pb.TagNumber(9)
+  set stopAlsoTouched($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasStopAlsoTouched() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearStopAlsoTouched() => $_clearField(9);
+}
+
 /// PnlService: what-if on a recorded run, and a single-trade calculator. Both use
 /// the simulator math; the UI never computes P&L.
 class PnlServiceApi {
@@ -1608,6 +2267,10 @@ class PnlServiceApi {
           $pb.ClientContext? ctx, CalculatePerpetualRequest request) =>
       _client.invoke<CalculatePerpetualResponse>(ctx, 'PnlService',
           'CalculatePerpetual', request, CalculatePerpetualResponse());
+  $async.Future<ReplayPerpetualResponse> replayPerpetual(
+          $pb.ClientContext? ctx, ReplayPerpetualRequest request) =>
+      _client.invoke<ReplayPerpetualResponse>(ctx, 'PnlService',
+          'ReplayPerpetual', request, ReplayPerpetualResponse());
 }
 
 const $core.bool _omitFieldNames =

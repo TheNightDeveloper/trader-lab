@@ -112,13 +112,11 @@ func (d *Data) perpetualMonthResponse(ctx context.Context, row db.PerpetualMonth
 	}
 	switch {
 	case res.FundingEvidence == nil && res.MarginSchedule == nil:
-		res.ReplayRestriction = "برای بک‌تست دقیق، قیمت Mark در تسویه‌های Funding و تاریخچهٔ طبقات مارجین لازم‌اند"
+		res.ReplayRestriction = "برای بازپخش، قیمت Mark در تسویه‌های Funding و تاریخچهٔ طبقات مارجین لازم‌اند"
 	case res.FundingEvidence == nil:
-		res.ReplayRestriction = "برای بک‌تست دقیق، قیمت Mark در تسویه‌های Funding لازم است"
+		res.ReplayRestriction = "برای بازپخش، قیمت Mark در تسویه‌های Funding لازم است"
 	case res.MarginSchedule == nil:
-		res.ReplayRestriction = "برای بک‌تست دقیق، طبقات مارجین معتبر برای این بازه لازم‌اند"
-	default:
-		res.ReplayRestriction = "موتور بک‌تست مشتقات هنوز در دسترس نیست"
+		res.ReplayRestriction = "برای بازپخش، طبقات مارجین معتبر برای این بازه لازم‌اند"
 	}
 	for _, day := range daily {
 		res.DailyCloses = append(res.DailyCloses, &labv1.PerpetualDailyClose{

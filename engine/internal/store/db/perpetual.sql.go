@@ -224,6 +224,90 @@ func (q *Queries) PerpetualFundingRates(ctx context.Context, monthID string) ([]
 	return items, nil
 }
 
+const perpetualReplayMinutes = `-- name: PerpetualReplayMinutes :many
+SELECT open_time, last_o, last_h, last_l, last_c, mark_o, mark_h, mark_l
+FROM perpetual_minutes
+WHERE month_id = $1 AND open_time >= $2 AND open_time < $3
+ORDER BY open_time
+`
+
+type PerpetualReplayMinutesParams struct {
+	MonthID string
+	StartAt time.Time
+	EndAt   time.Time
+}
+
+type PerpetualReplayMinutesRow struct {
+	OpenTime time.Time
+	LastO    int64
+	LastH    int64
+	LastL    int64
+	LastC    int64
+	MarkO    int64
+	MarkH    int64
+	MarkL    int64
+}
+
+func (q *Queries) PerpetualReplayMinutes(ctx context.Context, arg PerpetualReplayMinutesParams) ([]PerpetualReplayMinutesRow, error) {
+	rows, err := q.db.Query(ctx, perpetualReplayMinutes, arg.MonthID, arg.StartAt, arg.EndAt)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []PerpetualReplayMinutesRow
+	for rows.Next() {
+		var i PerpetualReplayMinutesRow
+		if err := rows.Scan(
+			&i.OpenTime,
+			&i.LastO,
+			&i.LastH,
+			&i.LastL,
+			&i.LastC,
+			&i.MarkO,
+			&i.MarkH,
+			&i.MarkL,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const perpetualReplaySettlements = `-- name: PerpetualReplaySettlements :many
+SELECT settled_at, rate, mark FROM perpetual_funding_settlements
+WHERE evidence_id = $1 ORDER BY settled_at
+`
+
+type PerpetualReplaySettlementsRow struct {
+	SettledAt time.Time
+	Rate      int64
+	Mark      int64
+}
+
+func (q *Queries) PerpetualReplaySettlements(ctx context.Context, evidenceID string) ([]PerpetualReplaySettlementsRow, error) {
+	rows, err := q.db.Query(ctx, perpetualReplaySettlements, evidenceID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []PerpetualReplaySettlementsRow
+	for rows.Next() {
+		var i PerpetualReplaySettlementsRow
+		if err := rows.Scan(&i.SettledAt, &i.Rate, &i.Mark); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const readPerpetualFundingEvidence = `-- name: ReadPerpetualFundingEvidence :one
 SELECT id, month_id, source_sha, settlement_count, verified_at FROM perpetual_funding_evidence WHERE id = $1
 `

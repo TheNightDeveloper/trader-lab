@@ -32,4 +32,11 @@ abstract final class PnlService {
     labv1pnl.CalculatePerpetualRequest.new,
     labv1pnl.CalculatePerpetualResponse.new,
   );
+
+  static const replayPerpetual = connect.Spec(
+    '/$name/ReplayPerpetual',
+    connect.StreamType.unary,
+    labv1pnl.ReplayPerpetualRequest.new,
+    labv1pnl.ReplayPerpetualResponse.new,
+  );
 }

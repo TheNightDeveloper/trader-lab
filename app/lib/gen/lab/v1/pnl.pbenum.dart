@@ -36,5 +36,30 @@ class PerpetualSide extends $pb.ProtobufEnum {
   const PerpetualSide._(super.value, super.name);
 }
 
+class PerpetualStopBasis extends $pb.ProtobufEnum {
+  static const PerpetualStopBasis PERPETUAL_STOP_BASIS_UNSPECIFIED =
+      PerpetualStopBasis._(
+          0, _omitEnumNames ? '' : 'PERPETUAL_STOP_BASIS_UNSPECIFIED');
+  static const PerpetualStopBasis PERPETUAL_STOP_BASIS_LAST =
+      PerpetualStopBasis._(
+          1, _omitEnumNames ? '' : 'PERPETUAL_STOP_BASIS_LAST');
+  static const PerpetualStopBasis PERPETUAL_STOP_BASIS_MARK =
+      PerpetualStopBasis._(
+          2, _omitEnumNames ? '' : 'PERPETUAL_STOP_BASIS_MARK');
+
+  static const $core.List<PerpetualStopBasis> values = <PerpetualStopBasis>[
+    PERPETUAL_STOP_BASIS_UNSPECIFIED,
+    PERPETUAL_STOP_BASIS_LAST,
+    PERPETUAL_STOP_BASIS_MARK,
+  ];
+
+  static final $core.List<PerpetualStopBasis?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static PerpetualStopBasis? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PerpetualStopBasis._(super.value, super.name);
+}
+
 const $core.bool _omitEnumNames =
     $core.bool.fromEnvironment('protobuf.omit_enum_names');

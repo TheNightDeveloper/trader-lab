@@ -11,6 +11,7 @@ service PnlService {
   rpc Recalculate(RecalculateRequest) returns (RecalculateResponse);
   rpc CalculateTrade(CalculateTradeRequest) returns (CalculateTradeResponse);
   rpc CalculatePerpetual(CalculatePerpetualRequest) returns (CalculatePerpetualResponse);
+  rpc ReplayPerpetual(ReplayPerpetualRequest) returns (ReplayPerpetualResponse);
 }
 
 message RecalculateRequest {
@@ -127,4 +128,57 @@ message PerpetualMarkAssessment {
   Money trigger_mark = 7; // absent if there is no crossing in the supported price range
   Money free_after_open = 8;
   string unavailable_reason = 9; // populated instead of an assessment
+}
+
+enum PerpetualStopBasis {
+  PERPETUAL_STOP_BASIS_UNSPECIFIED = 0;
+  PERPETUAL_STOP_BASIS_LAST = 1;
+  PERPETUAL_STOP_BASIS_MARK = 2;
+}
+
+message ReplayPerpetualRequest {
+  string archive_id = 1;
+  string funding_evidence_id = 2;
+  int64 from_unix_ms = 3; // entry at Last open, UTC minute boundary
+  int64 until_unix_ms = 4; // exclusive, UTC minute boundary
+  PerpetualSide side = 5;
+  Decimal qty = 6;
+  Money account_equity = 7;
+  int32 leverage = 8;
+  Decimal fee = 9;
+  Money stop = 10;
+  PerpetualStopBasis stop_basis = 11;
+  PerpetualReduction reduction = 12;
+}
+
+message PerpetualReduction {
+  int64 at_unix_ms = 1; // reduce at Last open if still active
+  Decimal qty = 2;
+}
+
+message ReplayPerpetualResponse {
+  string archive_id = 1;
+  string funding_evidence_id = 2;
+  string schedule_revision = 3;
+  string policy = 4; // minute model, estimate only
+  Money entry_notional = 5;
+  Money initial_margin = 6;
+  Money final_balance = 7;
+  Money gross = 8;
+  Money fees = 9;
+  Money funding = 10;
+  Money deficit = 11; // uncovered isolated loss, never withdrawn from free balance
+  repeated PerpetualReplayEvent events = 12;
+}
+
+message PerpetualReplayEvent {
+  int64 at_unix_ms = 1; // modeled time, exact timestamp only for the source funding event
+  string kind = 2;
+  Decimal qty = 3;
+  Money price = 4; // settlement Mark for funding, simulated Last fill otherwise
+  Money gross = 5;
+  Money fee = 6;
+  Money funding = 7;
+  Money deficit = 8;
+  bool stop_also_touched = 9;
 }
