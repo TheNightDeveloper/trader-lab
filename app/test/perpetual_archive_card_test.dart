@@ -92,7 +92,6 @@ void main() {
     expect(chart.series.map((s) => s.label), ['Last', 'Mark']);
     expect(chart.series.map((s) => s.points.single.$2), [100, 99]);
     expect(chart.series[1].dashed, isTrue);
-    await tester.pump(const Duration(minutes: 4));
     expect(tester.takeException(), isNull);
   });
 }

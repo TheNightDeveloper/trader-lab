@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:connectrpc/connect.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,13 +20,34 @@ final _perpetualMonth = FutureProvider.autoDispose
     .family<GetPerpetualMonthResponse, String>((ref, month) {
       final signal = CancelableSignal();
       ref.onDispose(signal.cancel);
-      return ref
-          .watch(dataClientProvider)
-          .getPerpetualMonth(
-            GetPerpetualMonthRequest(month: month),
-            signal: TimeoutSignal(const Duration(seconds: 8), parent: signal),
-          );
+      final client = ref.watch(dataClientProvider);
+      return _request(
+        signal,
+        const Duration(seconds: 8),
+        () => client.getPerpetualMonth(
+          GetPerpetualMonthRequest(month: month),
+          signal: signal,
+        ),
+      );
     }, retry: apiRetry);
+
+Future<T> _request<T>(
+  CancelableSignal signal,
+  Duration timeout,
+  Future<T> Function() call,
+) async {
+  final timer = Timer(timeout, () {
+    signal.cancel(
+      ConnectException(Code.deadlineExceeded, 'operation timed out'),
+    );
+  });
+  unawaited(signal.future.then((_) => timer.cancel()));
+  try {
+    return await call();
+  } finally {
+    timer.cancel();
+  }
+}
 
 class PerpetualArchiveCard extends ConsumerStatefulWidget {
   const PerpetualArchiveCard({super.key, this.today});
@@ -68,15 +91,15 @@ class _PerpetualArchiveCardState extends ConsumerState<PerpetualArchiveCard> {
       _error = null;
     });
     try {
-      await ref
-          .read(dataClientProvider)
-          .importPerpetualMonth(
-            ImportPerpetualMonthRequest(month: month),
-            signal: TimeoutSignal(
-              const Duration(minutes: 3, seconds: 5),
-              parent: signal,
-            ),
-          );
+      final client = ref.read(dataClientProvider);
+      await _request(
+        signal,
+        const Duration(minutes: 3, seconds: 5),
+        () => client.importPerpetualMonth(
+          ImportPerpetualMonthRequest(month: month),
+          signal: signal,
+        ),
+      );
       if (mounted) ref.invalidate(_perpetualMonth(month));
     } catch (error) {
       if (mounted) setState(() => _error = error);

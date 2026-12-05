@@ -16,6 +16,8 @@ import 'package:trading_lab/gen/lab/v1/health.pb.dart';
 import 'package:trading_lab/l10n/app_localizations.dart';
 import 'package:trading_lab/main.dart' show breakpoints;
 
+import 'fake_transport.dart';
+
 final now = DateTime.utc(2024, 3, 10, 12);
 Int64 ms(DateTime t) => Int64(t.millisecondsSinceEpoch);
 
@@ -69,6 +71,7 @@ final overview = GetOverviewResponse(
 );
 
 List dataOverrides({ListDatasetsResponse? datasets, Object? coverageError}) => [
+  transportProvider.overrideWithValue(FakeTransport({})),
   overviewProvider.overrideWith((ref) async => overview),
   datasetsProvider.overrideWith(
     (ref, offset) async =>
