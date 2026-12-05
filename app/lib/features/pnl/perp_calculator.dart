@@ -15,6 +15,10 @@ class _PerpCalcState extends ConsumerState<_PerpCalc> with _Debounce {
   final _leverage = TextEditingController();
   final _fee = TextEditingController(text: '0');
   final _funding = TextEditingController(text: '0');
+  final _openedOn = TextEditingController();
+  final _mark = TextEditingController();
+  final _isolatedFunding = TextEditingController(text: '0');
+  bool _checkMark = false;
   PerpetualSide _side = PerpetualSide.PERPETUAL_SIDE_LONG;
   CalculatePerpetualResponse? _result;
   Object? _error;
@@ -28,6 +32,14 @@ class _PerpCalcState extends ConsumerState<_PerpCalc> with _Debounce {
   bool _isFunding(String text) =>
       _num.hasMatch(text.trim().replaceFirst(RegExp(r'^-'), ''));
 
+  bool _isDate(String text) => parseDate(text) != null;
+
+  bool get _markReady =>
+      _checkMark &&
+      _isDate(_openedOn.text) &&
+      _isPos(_mark.text) &&
+      _isFunding(_isolatedFunding.text);
+
   @override
   void dispose() {
     for (final controller in [
@@ -38,6 +50,9 @@ class _PerpCalcState extends ConsumerState<_PerpCalc> with _Debounce {
       _leverage,
       _fee,
       _funding,
+      _openedOn,
+      _mark,
+      _isolatedFunding,
     ]) {
       controller.dispose();
     }
@@ -81,6 +96,13 @@ class _PerpCalcState extends ConsumerState<_PerpCalc> with _Debounce {
               leverage: leverage,
               fee: bpsOut(value(_fee)),
               funding: usdtOut(value(_funding)),
+              markScenario: _markReady
+                  ? PerpetualMarkScenario(
+                      openedOnUtc: _openedOn.text.trim(),
+                      mark: usdtOut(value(_mark)),
+                      isolatedFunding: usdtOut(value(_isolatedFunding)),
+                    )
+                  : null,
             ),
             signal: ticket.signal,
           );
@@ -167,6 +189,44 @@ class _PerpCalcState extends ConsumerState<_PerpCalc> with _Debounce {
             suffix: 'USDT',
             help: l.pnlPerpFundingHelp,
           ),
+          Material(
+            type: MaterialType.transparency,
+            child: SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.pnlPerpCheckMark),
+              value: _checkMark,
+              onChanged: (value) {
+                _checkMark = value;
+                _changed();
+              },
+            ),
+          ),
+          if (_checkMark) ...[
+            Text(l.pnlPerpMarkScope, style: AppText.caption),
+            _CalcField(
+              l.pnlPerpOpenedOn,
+              _openedOn,
+              _isDate,
+              l.pnlPerpOpenedOnError,
+              _changed,
+            ),
+            _CalcField(
+              l.pnlPerpMark,
+              _mark,
+              _isPos,
+              l.errPositive,
+              _changed,
+              suffix: 'USDT',
+            ),
+            _CalcField(
+              l.pnlPerpIsolatedFunding,
+              _isolatedFunding,
+              _isFunding,
+              l.pnlPerpFundingError,
+              _changed,
+              suffix: 'USDT',
+            ),
+          ],
         ],
       ),
     );
@@ -180,47 +240,142 @@ class _PerpCalcState extends ConsumerState<_PerpCalc> with _Debounce {
               loading: _loading,
               message: _loading ? l.pnlCalculating : l.pnlCheckInputs,
             )
-          : StatGrid(
-              minWidth: 160,
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpace.md,
               children: [
-                StatCard(label: l.pnlNet, value: moneyNum(r.net, digits: 8)),
-                StatCard(
-                  label: l.pnlPerpNotional,
-                  value: moneyNum(r.entryNotional, signed: false, digits: 8),
+                StatGrid(
+                  minWidth: 160,
+                  children: [
+                    StatCard(
+                      label: l.pnlNet,
+                      value: moneyNum(r.net, digits: 8),
+                    ),
+                    StatCard(
+                      label: l.pnlPerpNotional,
+                      value: moneyNum(
+                        r.entryNotional,
+                        signed: false,
+                        digits: 8,
+                      ),
+                    ),
+                    StatCard(
+                      label: l.pnlPerpMargin,
+                      value: moneyNum(
+                        r.initialMargin,
+                        signed: false,
+                        digits: 8,
+                      ),
+                    ),
+                    StatCard(
+                      label: l.tradeGross,
+                      value: moneyNum(r.gross, digits: 8),
+                    ),
+                    StatCard(
+                      label: l.pnlPerpFees,
+                      value: moneyNum(r.fees, signed: false, digits: 8),
+                    ),
+                    StatCard(
+                      label: l.pnlPerpFunding,
+                      value: moneyNum(r.funding, digits: 8),
+                    ),
+                    StatCard(
+                      label: l.pnlPerpMarginRoi,
+                      value: Num(
+                        fractionToPct(r.marginRoi),
+                        signed: true,
+                        fractionDigits: 2,
+                        unit: '%',
+                      ),
+                    ),
+                    StatCard(
+                      label: l.pnlPerpAccountReturn,
+                      value: Num(
+                        fractionToPct(r.accountReturn),
+                        signed: true,
+                        fractionDigits: 2,
+                        unit: '%',
+                      ),
+                    ),
+                  ],
                 ),
-                StatCard(
-                  label: l.pnlPerpMargin,
-                  value: moneyNum(r.initialMargin, signed: false, digits: 8),
-                ),
-                StatCard(
-                  label: l.tradeGross,
-                  value: moneyNum(r.gross, digits: 8),
-                ),
-                StatCard(
-                  label: l.pnlPerpFees,
-                  value: moneyNum(r.fees, signed: false, digits: 8),
-                ),
-                StatCard(
-                  label: l.pnlPerpFunding,
-                  value: moneyNum(r.funding, digits: 8),
-                ),
-                StatCard(
-                  label: l.pnlPerpMarginRoi,
-                  value: Num(
-                    fractionToPct(r.marginRoi),
-                    signed: true,
-                    fractionDigits: 2,
-                    unit: '%',
+                if (_checkMark)
+                  _PerpMarkResult(
+                    assessment: r.hasMarkAssessment() ? r.markAssessment : null,
+                    ready: _markReady,
                   ),
+              ],
+            ),
+    );
+  }
+}
+
+class _PerpMarkResult extends StatelessWidget {
+  const _PerpMarkResult({required this.assessment, required this.ready});
+
+  final PerpetualMarkAssessment? assessment;
+  final bool ready;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final value = assessment;
+    return SectionCard(
+      title: l.pnlPerpMarkResult,
+      child: value == null
+          ? Text(ready ? l.pnlPerpMarkUnavailable : l.pnlPerpMarkInputs)
+          : value.unavailableReason.isNotEmpty
+          ? WarningBanner(value.unavailableReason)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpace.md,
+              children: [
+                if (value.triggered)
+                  WarningBanner(l.pnlPerpMarkTriggered)
+                else
+                  Text(l.pnlPerpMarkWithinMargin),
+                StatGrid(
+                  minWidth: 160,
+                  children: [
+                    StatCard(
+                      label: l.pnlPerpTriggerMark,
+                      value: value.hasTriggerMark()
+                          ? moneyNum(
+                              value.triggerMark,
+                              signed: false,
+                              digits: 8,
+                            )
+                          : Text(l.pnlPerpNoTriggerMark),
+                    ),
+                    StatCard(
+                      label: l.pnlPerpMarkCollateral,
+                      value: moneyNum(value.collateral, digits: 8),
+                    ),
+                    StatCard(
+                      label: l.pnlPerpMarkEquity,
+                      value: moneyNum(value.equityAtMark, digits: 8),
+                    ),
+                    StatCard(
+                      label: l.perpMarginMaintenanceAtMark,
+                      value: moneyNum(
+                        value.maintenanceMargin,
+                        signed: false,
+                        digits: 8,
+                      ),
+                    ),
+                    StatCard(
+                      label: l.pnlPerpFreeAfterOpen,
+                      value: moneyNum(
+                        value.freeAfterOpen,
+                        signed: false,
+                        digits: 8,
+                      ),
+                    ),
+                  ],
                 ),
-                StatCard(
-                  label: l.pnlPerpAccountReturn,
-                  value: Num(
-                    fractionToPct(r.accountReturn),
-                    signed: true,
-                    fractionDigits: 2,
-                    unit: '%',
-                  ),
+                Tooltip(
+                  message: '${value.policy}\n${value.scheduleRevision}',
+                  child: Mono(shortHash(value.scheduleRevision, prefix: '')),
                 ),
               ],
             ),

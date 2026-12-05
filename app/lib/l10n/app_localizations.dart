@@ -3660,8 +3660,110 @@ abstract class L10n {
   /// No description provided for @pnlPerpNote.
   ///
   /// In fa, this message translates to:
-  /// **'سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله. قیمت‌های ورود و خروج را با احتساب لغزش وارد کنید. امکان لیکوئیدشدن در این محاسبه بررسی نمی‌شود.'**
+  /// **'سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله. قیمت‌های ورود و خروج را با احتساب لغزش وارد کنید.'**
   String get pnlPerpNote;
+
+  /// No description provided for @pnlPerpCheckMark.
+  ///
+  /// In fa, this message translates to:
+  /// **'بررسی لیکوئیدیشن با Mark'**
+  String get pnlPerpCheckMark;
+
+  /// No description provided for @pnlPerpMarkScope.
+  ///
+  /// In fa, this message translates to:
+  /// **'برآورد آستانه با جدول تاریخی ژانویهٔ ۲۰۲۴ برای BTCUSDT.'**
+  String get pnlPerpMarkScope;
+
+  /// No description provided for @pnlPerpOpenedOn.
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخ ورود (UTC)'**
+  String get pnlPerpOpenedOn;
+
+  /// No description provided for @pnlPerpOpenedOnError.
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخ را با قالب YYYY-MM-DD وارد کنید.'**
+  String get pnlPerpOpenedOnError;
+
+  /// No description provided for @pnlPerpMark.
+  ///
+  /// In fa, this message translates to:
+  /// **'قیمت Mark'**
+  String get pnlPerpMark;
+
+  /// No description provided for @pnlPerpIsolatedFunding.
+  ///
+  /// In fa, this message translates to:
+  /// **'Funding اعمال‌شده به وثیقهٔ ایزوله'**
+  String get pnlPerpIsolatedFunding;
+
+  /// No description provided for @pnlPerpMarkResult.
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت مارجین در Mark'**
+  String get pnlPerpMarkResult;
+
+  /// No description provided for @pnlPerpMarkUnavailable.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارزیابی Mark از موتور دریافت نشد.'**
+  String get pnlPerpMarkUnavailable;
+
+  /// No description provided for @pnlPerpMarkInputs.
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخ ورود، قیمت Mark و Funding وثیقه را بررسی کنید.'**
+  String get pnlPerpMarkInputs;
+
+  /// No description provided for @pnlPerpMarkTriggered.
+  ///
+  /// In fa, this message translates to:
+  /// **'با قیمت Mark واردشده، آستانهٔ لیکوئیدیشن فعال است.'**
+  String get pnlPerpMarkTriggered;
+
+  /// No description provided for @pnlPerpMarkWithinMargin.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارزش خالص حساب ایزوله در Mark بالاتر از مارجین نگهداری است.'**
+  String get pnlPerpMarkWithinMargin;
+
+  /// No description provided for @pnlPerpTriggerMark.
+  ///
+  /// In fa, this message translates to:
+  /// **'آستانهٔ Mark برای لیکوئیدیشن'**
+  String get pnlPerpTriggerMark;
+
+  /// No description provided for @pnlPerpNoTriggerMark.
+  ///
+  /// In fa, this message translates to:
+  /// **'خارج از محدودهٔ قیمت مدل'**
+  String get pnlPerpNoTriggerMark;
+
+  /// No description provided for @pnlPerpMarkCollateral.
+  ///
+  /// In fa, this message translates to:
+  /// **'وثیقهٔ ایزوله پس از Funding'**
+  String get pnlPerpMarkCollateral;
+
+  /// No description provided for @pnlPerpMarkEquity.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارزش خالص حساب ایزوله در Mark'**
+  String get pnlPerpMarkEquity;
+
+  /// No description provided for @perpMarginMaintenanceAtMark.
+  ///
+  /// In fa, this message translates to:
+  /// **'مارجین نگهداری در Mark'**
+  String get perpMarginMaintenanceAtMark;
+
+  /// No description provided for @pnlPerpFreeAfterOpen.
+  ///
+  /// In fa, this message translates to:
+  /// **'موجودی آزاد پس از ورود'**
+  String get pnlPerpFreeAfterOpen;
 
   /// No description provided for @pnlPerpLong.
   ///

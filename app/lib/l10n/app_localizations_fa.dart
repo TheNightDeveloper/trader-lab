@@ -1948,7 +1948,62 @@ class L10nFa extends L10n {
 
   @override
   String get pnlPerpNote =>
-      'سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله. قیمت‌های ورود و خروج را با احتساب لغزش وارد کنید. امکان لیکوئیدشدن در این محاسبه بررسی نمی‌شود.';
+      'سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله. قیمت‌های ورود و خروج را با احتساب لغزش وارد کنید.';
+
+  @override
+  String get pnlPerpCheckMark => 'بررسی لیکوئیدیشن با Mark';
+
+  @override
+  String get pnlPerpMarkScope =>
+      'برآورد آستانه با جدول تاریخی ژانویهٔ ۲۰۲۴ برای BTCUSDT.';
+
+  @override
+  String get pnlPerpOpenedOn => 'تاریخ ورود (UTC)';
+
+  @override
+  String get pnlPerpOpenedOnError => 'تاریخ را با قالب YYYY-MM-DD وارد کنید.';
+
+  @override
+  String get pnlPerpMark => 'قیمت Mark';
+
+  @override
+  String get pnlPerpIsolatedFunding => 'Funding اعمال‌شده به وثیقهٔ ایزوله';
+
+  @override
+  String get pnlPerpMarkResult => 'وضعیت مارجین در Mark';
+
+  @override
+  String get pnlPerpMarkUnavailable => 'ارزیابی Mark از موتور دریافت نشد.';
+
+  @override
+  String get pnlPerpMarkInputs =>
+      'تاریخ ورود، قیمت Mark و Funding وثیقه را بررسی کنید.';
+
+  @override
+  String get pnlPerpMarkTriggered =>
+      'با قیمت Mark واردشده، آستانهٔ لیکوئیدیشن فعال است.';
+
+  @override
+  String get pnlPerpMarkWithinMargin =>
+      'ارزش خالص حساب ایزوله در Mark بالاتر از مارجین نگهداری است.';
+
+  @override
+  String get pnlPerpTriggerMark => 'آستانهٔ Mark برای لیکوئیدیشن';
+
+  @override
+  String get pnlPerpNoTriggerMark => 'خارج از محدودهٔ قیمت مدل';
+
+  @override
+  String get pnlPerpMarkCollateral => 'وثیقهٔ ایزوله پس از Funding';
+
+  @override
+  String get pnlPerpMarkEquity => 'ارزش خالص حساب ایزوله در Mark';
+
+  @override
+  String get perpMarginMaintenanceAtMark => 'مارجین نگهداری در Mark';
+
+  @override
+  String get pnlPerpFreeAfterOpen => 'موجودی آزاد پس از ورود';
 
   @override
   String get pnlPerpLong => 'خرید (Long)';

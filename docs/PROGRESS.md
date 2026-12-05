@@ -2,6 +2,19 @@
 
 Update at the end of every session.
 
+## P5 Isolated position at Mark (2026-12-06)
+
+The perpetual calculator can assess one isolated BTCUSDT position at a
+supplied Mark using its January 2024 opening schedule. It keeps free cash
+and position collateral separate, applies signed isolated Funding, and
+displays equity, maintenance and the estimated Mark trigger. The status is
+based on exact arithmetic even when the displayed amounts round.
+
+This assessment is distinct from the multi-event backtest. It uses assumed
+inputs and requires a reviewed opening date. Funding settlement history,
+stop ordering, and the execution effects of liquidation remain separate
+work for replay and Paper.
+
 ## P5 BTCUSDT maintenance margin schedule (2026-12-06)
 
 January 2024 BTCUSDT USD-M archives show the dated margin table, maximum

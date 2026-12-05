@@ -14,14 +14,24 @@ import 'fake_transport.dart';
 
 void main() {
   testWidgets(
-    'short scenario sends exact inputs and clears results on invalid edits',
+    'short scenario keeps exit P&L and optional Mark assessment separate',
     (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(390, 844);
       addTearDown(tester.view.reset);
       final transport = FakeTransport({
-        'CalculatePerpetual': (_) => CalculatePerpetualResponse(
+        'CalculatePerpetual': (req) => CalculatePerpetualResponse(
           net: Money(units: '1081000000', scale: 8, asset: 'USDT'),
+          markAssessment: (req as CalculatePerpetualRequest).hasMarkScenario()
+              ? PerpetualMarkAssessment(
+                  triggered: true,
+                  triggerMark: Money(
+                    units: '14940239044',
+                    scale: 8,
+                    asset: 'USDT',
+                  ),
+                )
+              : null,
         ),
       });
       await tester.pumpWidget(
@@ -65,6 +75,7 @@ void main() {
       expect(request.qty.units, '100000001');
       expect(request.leverage, 2);
       expect(request.funding.units, '100000000');
+      expect(request.hasMarkScenario(), isFalse);
       await tester.ensureVisible(find.text('بازده روی ارزش حساب'));
       expect(find.text('بازده روی مارجین'), findsOneWidget);
       await tester.ensureVisible(fields.at(4));
@@ -72,6 +83,44 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('بازده روی مارجین'), findsNothing);
       expect(transport.calls['CalculatePerpetual'], hasLength(1));
+
+      await tester.enterText(fields.at(4), '2');
+      final toggle = find.widgetWithText(
+        SwitchListTile,
+        'بررسی لیکوئیدیشن با Mark',
+      );
+      await tester.ensureVisible(toggle);
+      await tester.tap(toggle);
+      await tester.pump();
+      for (final (offset, value) in ['2024-01-15', '151.25', '-0.25'].indexed) {
+        await tester.ensureVisible(fields.at(7 + offset));
+        await tester.enterText(fields.at(7 + offset), value);
+      }
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+      final assessed =
+          transport.calls['CalculatePerpetual']!.last
+              as CalculatePerpetualRequest;
+      expect(assessed.funding.units, '100000000');
+      expect(assessed.markScenario.openedOnUtc, '2024-01-15');
+      expect(assessed.markScenario.mark.units, '15125000000');
+      expect(assessed.markScenario.isolatedFunding.units, '-25000000');
+      expect(
+        find.text('با قیمت Mark واردشده، آستانهٔ لیکوئیدیشن فعال است.'),
+        findsOneWidget,
+      );
+      expect(find.text('149.40239044 USDT'), findsOneWidget);
+
+      await tester.ensureVisible(fields.at(8));
+      await tester.enterText(fields.at(8), '0');
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+      final withoutMark =
+          transport.calls['CalculatePerpetual']!.last
+              as CalculatePerpetualRequest;
+      expect(withoutMark.hasMarkScenario(), isFalse);
+      expect(find.text('بازده روی مارجین'), findsOneWidget);
+      expect(find.text('149.40239044 USDT'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );
