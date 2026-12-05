@@ -22,24 +22,25 @@ func (h *Pnl) CalculatePerpetual(_ context.Context, req *connect.Request[labv1.C
 	case labv1.PerpetualSide_PERPETUAL_SIDE_SHORT:
 		s.Side = perp.Short
 	default:
-		return nil, invalid("side must be Long or Short")
+		return nil, invalid("جهت موقعیت باید Long یا Short باشد.")
 	}
 	for _, field := range []struct {
-		name string
-		in   *labv1.Money
-		out  *int64
+		label    string
+		in       *labv1.Money
+		out      *int64
+		optional bool
 	}{
-		{"entry", m.GetEntry(), &s.Entry},
-		{"exit", m.GetExit(), &s.Exit},
-		{"account_equity", m.GetAccountEquity(), &s.Account},
-		{"funding", m.GetFunding(), &s.Funding},
+		{"قیمت ورود", m.GetEntry(), &s.Entry, false},
+		{"قیمت خروج", m.GetExit(), &s.Exit, false},
+		{"موجودی حساب", m.GetAccountEquity(), &s.Account, false},
+		{"Funding خالص", m.GetFunding(), &s.Funding, true},
 	} {
-		amount, present, err := usdtIn(field.in, field.name)
+		amount, present, err := usdtIn(field.in, field.label)
 		if err != nil {
-			return nil, invalid(err.Error())
+			return nil, invalid(field.label + " را به USDT و حداکثر با ۸ رقم اعشار وارد کنید.")
 		}
-		if !present && (field.in != nil || field.name != "funding") {
-			return nil, invalid(field.name + ": units are required")
+		if !present && (field.in != nil || !field.optional) {
+			return nil, invalid(field.label + " را وارد کنید.")
 		}
 		*field.out = amount.V
 	}
@@ -47,19 +48,19 @@ func (h *Pnl) CalculatePerpetual(_ context.Context, req *connect.Request[labv1.C
 	var err error
 	s.Qty, err = scaled(qty.GetUnits(), qty.GetScale(), instrument.Scale)
 	if err != nil {
-		return nil, invalid("qty: " + err.Error())
+		return nil, invalid("مقدار BTC را با حداکثر ۸ رقم اعشار وارد کنید.")
 	}
 	fee, present, err := ratioIn(m.GetFee(), "fee")
 	if err != nil {
-		return nil, invalid(err.Error())
+		return nil, invalid("کارمزد را به‌صورت کسر و با حداکثر ۶ رقم اعشار وارد کنید.")
 	}
 	if !present && m.GetFee() != nil {
-		return nil, invalid("fee: units are required")
+		return nil, invalid("مقدار کارمزد را وارد کنید.")
 	}
 	s.Fee = fee
 	r, err := perp.Calculate(s)
 	if errors.Is(err, perp.ErrInput) {
-		return nil, invalid(err.Error())
+		return nil, invalid("قیمت‌ها، مقدار BTC، اهرم و کارمزد را بررسی کنید. موجودی حساب باید مارجین اولیه و کارمزد ورود را پوشش دهد.")
 	}
 	if err != nil {
 		return nil, reportErr(err)
@@ -82,21 +83,21 @@ func assessPerpetualMark(s perp.Scenario, in *labv1.PerpetualMarkScenario) (*lab
 	date := in.GetOpenedOnUtc()
 	opened, err := time.Parse(time.DateOnly, date)
 	if err != nil || opened.Format(time.DateOnly) != date || opened.Year() < 1 {
-		return nil, invalid("opened_on_utc: want YYYY-MM-DD")
+		return nil, invalid("تاریخ ورود را به شکل YYYY-MM-DD وارد کنید.")
 	}
 	mark, present, err := usdtIn(in.GetMark(), "mark")
 	if err != nil {
-		return nil, invalid(err.Error())
+		return nil, invalid("قیمت Mark را به USDT و حداکثر با ۸ رقم اعشار وارد کنید.")
 	}
 	if !present || mark.V <= 0 {
-		return nil, invalid("mark: positive USDT price is required")
+		return nil, invalid("قیمت Mark باید به USDT و بزرگ‌تر از صفر باشد.")
 	}
 	funding, present, err := usdtIn(in.GetIsolatedFunding(), "isolated_funding")
 	if err != nil {
-		return nil, invalid(err.Error())
+		return nil, invalid("مقدار Funding وثیقه را به USDT و حداکثر با ۸ رقم اعشار وارد کنید.")
 	}
 	if !present && in.GetIsolatedFunding() != nil {
-		return nil, invalid("isolated_funding: units are required")
+		return nil, invalid("مقدار Funding وثیقه را وارد کنید.")
 	}
 
 	unavailable := func(reason string) (*labv1.PerpetualMarkAssessment, error) {
@@ -104,27 +105,27 @@ func assessPerpetualMark(s perp.Scenario, in *labv1.PerpetualMarkScenario) (*lab
 	}
 	schedule, ok := perp.HistoricalMarginSchedule(instrument.BinanceUSDMBTC, opened, opened.AddDate(0, 0, 1))
 	if !ok {
-		return unavailable("جدول تاریخی مارجین برای تاریخ ورود در دسترس نیست")
+		return unavailable("جدول مارجین تاریخی برای این تاریخ ورود در دسترس نیست.")
 	}
 	position, err := perp.OpenIsolatedPosition(s, schedule)
 	switch {
 	case errors.Is(err, perp.ErrTierLeverage):
-		return unavailable("اهرم از سقف طبقهٔ ارزش اسمی ورود بیشتر است")
+		return unavailable("اهرم از سقف مجاز برای این طبقهٔ ارزش اسمی بیشتر است.")
 	case errors.Is(err, perp.ErrMarginNotional):
-		return unavailable("ارزش اسمی ورود خارج از محدودهٔ جدول تاریخی است")
+		return unavailable("ارزش اسمی ورود از محدودهٔ جدول مارجین تاریخی بیشتر است.")
 	case err != nil:
 		return nil, reportErr(err)
 	}
 	position, err = position.WithFunding(funding.V)
 	if errors.Is(err, money.ErrOverflow) {
-		return unavailable("وثیقهٔ ایزوله از محدودهٔ عددی موتور خارج است")
+		return unavailable("وثیقهٔ ایزوله از محدودهٔ عددی محاسبه خارج است.")
 	}
 	if err != nil {
 		return nil, reportErr(err)
 	}
 	atMark, err := position.AssessMark(mark.V)
 	if errors.Is(err, perp.ErrMarginNotional) || errors.Is(err, money.ErrOverflow) {
-		return unavailable("ارزیابی در قیمت Mark واردشده از محدودهٔ محاسبه خارج است")
+		return unavailable("قیمت Mark واردشده از محدودهٔ محاسبه خارج است.")
 	}
 	if err != nil {
 		return nil, reportErr(err)

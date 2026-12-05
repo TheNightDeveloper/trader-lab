@@ -41,9 +41,9 @@ func (d *Data) ImportPerpetualMonth(ctx context.Context, req *connect.Request[la
 	row, err := d.Importer.ImportPerpetualMonth(ctx, month)
 	switch {
 	case errors.Is(err, data.ErrNotPublished):
-		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("آرشیو کامل این ماه در بایننس منتشر نشده است"))
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("بایننس هنوز آرشیو کامل این ماه را منتشر نکرده است."))
 	case errors.Is(err, data.ErrGap), errors.Is(err, data.ErrFundingCoverage):
-		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("پوشش کامل کندل‌ها یا نرخ Funding این ماه تأیید نشد"))
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("پوشش کندل‌های قیمت یا نرخ Funding این ماه کامل نیست."))
 	case errors.Is(err, jobs.ErrMemory), errors.Is(err, data.ErrLimit):
 		return nil, reportErr(err)
 	case err != nil:
@@ -56,7 +56,7 @@ func (d *Data) perpetualMonth(input string) (time.Time, error) {
 	month, err := time.Parse("2006-01", input)
 	if err != nil || month.Format("2006-01") != input || month.Year() < 1 ||
 		month.AddDate(0, 1, 0).After(d.Clock.Now()) {
-		return time.Time{}, invalid("ماه میلادی بسته‌شده را با قالب YYYY-MM وارد کنید")
+		return time.Time{}, invalid("ماه کامل میلادی را با قالب YYYY-MM وارد کنید.")
 	}
 	return month, nil
 }
@@ -64,27 +64,27 @@ func (d *Data) perpetualMonth(input string) (time.Time, error) {
 func (d *Data) VerifyPerpetualFunding(ctx context.Context, req *connect.Request[labv1.VerifyPerpetualFundingRequest]) (*connect.Response[labv1.VerifyPerpetualFundingResponse], error) {
 	id := req.Msg.GetArchiveId()
 	if len(id) != 64 {
-		return nil, invalid("شناسهٔ نسخهٔ آرشیو نامعتبر است")
+		return nil, invalid("شناسهٔ آرشیو معتبر نیست.")
 	}
 	if _, err := hex.DecodeString(id); err != nil {
-		return nil, invalid("شناسهٔ نسخهٔ آرشیو نامعتبر است")
+		return nil, invalid("شناسهٔ آرشیو معتبر نیست.")
 	}
 	ctx, cancel := context.WithTimeout(ctx, 45*time.Second)
 	defer cancel()
 	row, err := d.Importer.VerifyPerpetualFunding(ctx, id)
 	switch {
 	case errors.Is(err, pgx.ErrNoRows):
-		return nil, connect.NewError(connect.CodeNotFound, errors.New("نسخهٔ آرشیو پیدا نشد"))
+		return nil, connect.NewError(connect.CodeNotFound, errors.New("آرشیو پیدا نشد."))
 	case errors.Is(err, data.ErrFundingEvidence):
-		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("زمان، نرخ یا قیمت Mark تسویه‌های Funding با پوشش آرشیو تطبیق نداشت"))
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("زمان، نرخ یا قیمت Mark یکی از تسویه‌های Funding با آرشیو هم‌خوان نیست."))
 	case errors.Is(err, data.ErrLimit):
 		return nil, reportErr(err)
 	case errors.Is(err, context.Canceled):
 		return nil, connect.NewError(connect.CodeCanceled, err)
 	case errors.Is(err, context.DeadlineExceeded):
-		return nil, connect.NewError(connect.CodeDeadlineExceeded, errors.New("دریافت تاریخچهٔ تسویه بیش از مهلت مجاز طول کشید"))
+		return nil, connect.NewError(connect.CodeDeadlineExceeded, errors.New("دریافت تاریخچهٔ تسویه از مهلت مجاز بیشتر طول کشید."))
 	case errors.Is(err, data.ErrFundingHistoryUnavailable):
-		return nil, connect.NewError(connect.CodeUnavailable, errors.New("تاریخچهٔ تسویه بایننس در دسترس نیست"))
+		return nil, connect.NewError(connect.CodeUnavailable, errors.New("تاریخچهٔ تسویه‌های بایننس در دسترس نیست."))
 	case err != nil:
 		return nil, err
 	}
@@ -112,11 +112,11 @@ func (d *Data) perpetualMonthResponse(ctx context.Context, row db.PerpetualMonth
 	}
 	switch {
 	case res.FundingEvidence == nil && res.MarginSchedule == nil:
-		res.ReplayRestriction = "برای بازپخش، قیمت Mark در تسویه‌های Funding و تاریخچهٔ طبقات مارجین لازم‌اند"
+		res.ReplayRestriction = "برای بازپخش، قیمت Mark در تسویه‌های Funding و جدول مارجین این بازه باید تأیید شده باشند."
 	case res.FundingEvidence == nil:
-		res.ReplayRestriction = "برای بازپخش، قیمت Mark در تسویه‌های Funding لازم است"
+		res.ReplayRestriction = "قیمت Mark تسویه‌های Funding برای این آرشیو هنوز تأیید نشده است."
 	case res.MarginSchedule == nil:
-		res.ReplayRestriction = "برای بازپخش، طبقات مارجین معتبر برای این بازه لازم‌اند"
+		res.ReplayRestriction = "جدول مارجین معتبر برای بازهٔ این آرشیو در دسترس نیست."
 	}
 	for _, day := range daily {
 		res.DailyCloses = append(res.DailyCloses, &labv1.PerpetualDailyClose{

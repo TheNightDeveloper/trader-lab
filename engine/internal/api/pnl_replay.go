@@ -21,12 +21,12 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 	m := req.Msg
 	for _, id := range []string{m.GetArchiveId(), m.GetFundingEvidenceId()} {
 		if _, err := hex.DecodeString(id); len(id) != 64 || err != nil {
-			return nil, invalid("شناسهٔ نسخهٔ آرشیو یا شواهد Funding نامعتبر است")
+			return nil, invalid("شناسهٔ آرشیو یا شناسهٔ تأیید Funding معتبر نیست.")
 		}
 	}
 	from, until := time.UnixMilli(m.GetFromUnixMs()).UTC(), time.UnixMilli(m.GetUntilUnixMs()).UTC()
 	if !from.Before(until) || !from.Equal(from.Truncate(time.Minute)) || !until.Equal(until.Truncate(time.Minute)) {
-		return nil, invalid("ابتدا و انتهای بازه باید روی مرز دقیقهٔ UTC و به‌ترتیب باشند")
+		return nil, invalid("زمان شروع باید پیش از زمان پایان باشد و هر دو روی ابتدای یک دقیقهٔ UTC قرار بگیرند.")
 	}
 	spec := perp.ReplaySpec{From: from, Until: until}
 	p := &spec.Position
@@ -36,7 +36,7 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 	case labv1.PerpetualSide_PERPETUAL_SIDE_SHORT:
 		p.Side = perp.Short
 	default:
-		return nil, invalid("side must be Long or Short")
+		return nil, invalid("جهت موقعیت باید Long یا Short باشد.")
 	}
 	switch m.GetStopBasis() {
 	case labv1.PerpetualStopBasis_PERPETUAL_STOP_BASIS_LAST:
@@ -44,55 +44,52 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 	case labv1.PerpetualStopBasis_PERPETUAL_STOP_BASIS_MARK:
 		spec.Basis = perp.MarkStop
 	default:
-		return nil, invalid("stop_basis must be Last or Mark")
+		return nil, invalid("مبنای حد ضرر باید Last یا Mark باشد.")
 	}
 	for _, field := range []struct {
-		name  string
+		label string
 		input *labv1.Money
 		value *int64
 	}{
-		{"account_equity", m.GetAccountEquity(), &p.Account},
-		{"stop", m.GetStop(), &spec.Stop},
+		{"موجودی حساب", m.GetAccountEquity(), &p.Account},
+		{"قیمت حد ضرر", m.GetStop(), &spec.Stop},
 	} {
-		n, present, err := usdtIn(field.input, field.name)
-		if err != nil {
-			return nil, invalid(err.Error())
-		}
-		if !present || n.V <= 0 {
-			return nil, invalid(field.name + ": positive USDT is required")
+		n, present, err := usdtIn(field.input, field.label)
+		if err != nil || !present || n.V <= 0 {
+			return nil, invalid(field.label + " را به USDT و با مقدار مثبت وارد کنید.")
 		}
 		*field.value = n.V
 	}
 	var limits *perp.RiskLimits
 	if risk := m.GetRiskLimits(); risk != nil {
 		if m.GetQty() != nil || spec.Basis != perp.MarkStop {
-			return nil, invalid("risk_limits: use a Mark stop and omit qty")
+			return nil, invalid("برای محاسبهٔ اندازه، Mark را مبنای حد ضرر بگذارید و اندازهٔ موقعیت را خالی بگذارید.")
 		}
 		loss, lossSet, err := usdtIn(risk.GetLossBudget(), "loss_budget")
 		if err != nil || !lossSet || loss.V <= 0 || loss.V > p.Account {
-			return nil, invalid("loss_budget: must be positive and no greater than account equity")
+			return nil, invalid("بودجهٔ زیان باید بیشتر از صفر و حداکثر برابر با موجودی حساب باشد.")
 		}
 		fill, fillSet, err := usdtIn(risk.GetLastFillAtStop(), "last_fill_at_stop")
 		if err != nil || !fillSet || fill.V <= 0 {
-			return nil, invalid("last_fill_at_stop: positive USDT price is required")
+			return nil, invalid("قیمت فرضی خروج بر پایهٔ Last باید به USDT و بزرگ‌تر از صفر باشد.")
 		}
 		buffer, bufferSet, err := ratioIn(risk.GetMarkBuffer(), "mark_buffer")
 		if err != nil || !bufferSet || buffer <= 0 || buffer >= money.RatioOne {
-			return nil, invalid("mark_buffer: must be a fraction in (0, 1)")
+			return nil, invalid("فاصلهٔ ایمنی باید بیشتر از صفر و کمتر از ۱۰٬۰۰۰ bps باشد.")
 		}
 		limits = &perp.RiskLimits{LossBudget: loss.V, LastFillAtStop: fill.V, MarkBuffer: buffer}
 	} else {
 		qty := m.GetQty()
 		size, err := scaled(qty.GetUnits(), qty.GetScale(), instrument.Scale)
 		if err != nil || size <= 0 {
-			return nil, invalid("qty: positive BTC quantity is required")
+			return nil, invalid("اندازهٔ BTC باید مثبت و حداکثر با ۸ رقم اعشار باشد.")
 		}
 		p.Qty = size
 	}
 	p.Leverage = m.GetLeverage()
 	fee, present, err := ratioIn(m.GetFee(), "fee")
 	if err != nil || (!present && m.GetFee() != nil) || fee < 0 || fee >= money.RatioOne {
-		return nil, invalid("fee: expected a fraction in [0, 1)")
+		return nil, invalid("کارمزد هر سمت باید از صفر تا کمتر از ۱۰٬۰۰۰ bps باشد.")
 	}
 	p.Fee = fee
 	if reduction := m.GetReduction(); reduction != nil {
@@ -102,23 +99,23 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 		if err != nil || spec.ReduceQty <= 0 || (limits == nil && spec.ReduceQty >= p.Qty) ||
 			!spec.ReduceAt.After(from) || !spec.ReduceAt.Before(until) ||
 			!spec.ReduceAt.Equal(spec.ReduceAt.Truncate(time.Minute)) {
-			return nil, invalid("reduction: expected a smaller quantity and a UTC minute within the open interval")
+			return nil, invalid("اندازهٔ خروج باید مثبت و از موقعیت کوچک‌تر باشد. زمان خروج باید در بازهٔ بازپخش و روی ابتدای دقیقهٔ UTC باشد.")
 		}
 	}
 	q := h.Svc.Store.Queries
 	archive, err := q.ReadPerpetualMonth(ctx, m.GetArchiveId())
 	if errors.Is(err, pgx.ErrNoRows) {
-		return nil, connect.NewError(connect.CodeNotFound, errors.New("نسخهٔ آرشیو پیدا نشد"))
+		return nil, connect.NewError(connect.CodeNotFound, errors.New("آرشیو پیدا نشد."))
 	}
 	if err != nil {
 		return nil, err
 	}
 	if from.Before(archive.RangeFrom) || until.After(archive.RangeTo) {
-		return nil, invalid("بازهٔ بازپخش باید در همان ماه آرشیو باشد")
+		return nil, invalid("بازهٔ بازپخش باید داخل ماه آرشیو باشد.")
 	}
 	schedule, ok := perp.HistoricalMarginSchedule(archive.Instrument, archive.RangeFrom, archive.RangeTo)
 	if !ok {
-		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("طبقات مارجین معتبر برای ماه آرشیو در دسترس نیست"))
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("جدول مارجین برای تمام ماه این آرشیو تأیید نشده است."))
 	}
 	if h.Limiter != nil {
 		if err := h.Limiter.Acquire(ctx); err != nil {
@@ -144,7 +141,7 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 		return nil, err
 	}
 	if int64(len(rows)) != int64(until.Sub(from)/time.Minute) {
-		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("دادهٔ دقیقه‌ای بازه کامل نیست"))
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("کندل‌های یک‌دقیقه‌ای این بازه کامل نیستند."))
 	}
 	bars := make([]perp.ReplayMinute, len(rows))
 	for i, b := range rows {
@@ -171,10 +168,15 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 	r, err := perp.Replay(spec, schedule, bars, funding)
 	switch {
 	case errors.Is(err, perp.ErrReplayCoverage):
-		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("دادهٔ دقیقه‌ای بازه کامل نیست"))
-	case errors.Is(err, perp.ErrInput), errors.Is(err, perp.ErrTierLeverage),
-		errors.Is(err, perp.ErrMarginNotional), errors.Is(err, money.ErrOverflow):
-		return nil, invalid(err.Error())
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("کندل‌های یک‌دقیقه‌ای این بازه کامل نیستند."))
+	case errors.Is(err, perp.ErrInput):
+		return nil, invalid("شرایط اندازهٔ موقعیت، حد ضرر و خروج جزئی را بررسی کنید.")
+	case errors.Is(err, perp.ErrTierLeverage):
+		return nil, invalid("اهرم واردشده از سقف مجاز برای ارزش اسمی موقعیت بیشتر است.")
+	case errors.Is(err, perp.ErrMarginNotional):
+		return nil, invalid("ارزش اسمی موقعیت از محدودهٔ جدول مارجین تاریخی بیشتر است.")
+	case errors.Is(err, money.ErrOverflow):
+		return nil, connect.NewError(connect.CodeOutOfRange, errors.New("مقدار از محدودهٔ محاسبه خارج است."))
 	case err != nil:
 		return nil, reportErr(err)
 	}
@@ -195,7 +197,7 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 }
 
 func replayFunding(ctx context.Context, q *db.Queries, archive db.PerpetualMonth, evidenceID string, from, until time.Time) ([]perp.Settlement, error) {
-	incomplete := connect.NewError(connect.CodeFailedPrecondition, errors.New("شواهد کامل تسویهٔ Funding برای همین نسخهٔ آرشیو لازم است"))
+	incomplete := connect.NewError(connect.CodeFailedPrecondition, errors.New("تأیید کامل تسویه‌های Funding برای همین نسخهٔ آرشیو لازم است."))
 	evidence, err := q.ReadPerpetualFundingEvidence(ctx, evidenceID)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, incomplete

@@ -103,7 +103,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     final month = find.byType(TextField);
-    final submit = find.widgetWithText(FilledButton, 'واردسازی آرشیو ماه');
+    final submit = find.widgetWithText(FilledButton, 'وارد کردن آرشیو');
     expect(find.text('آرشیوی برای این ماه ذخیره نشده است.'), findsOneWidget);
     expect(
       (transport.calls['GetPerpetualMonth']!.single as GetPerpetualMonthRequest)
@@ -136,20 +136,20 @@ void main() {
 
     final verify = find.widgetWithText(
       OutlinedButton,
-      'تطبیق قیمت تسویهٔ Funding',
+      'تأیید داده‌های تسویهٔ Funding',
     );
     await tester.ensureVisible(verify);
     await tester.tap(verify);
     await tester.pumpAndSettle();
     expect(find.textContaining('تاریخچه در دسترس نیست'), findsOneWidget);
-    expect(find.text('تسویهٔ Funding تأییدشده'), findsNothing);
+    expect(find.text('تسویه‌های Funding تأییدشده'), findsNothing);
     expect(find.byType(EquityChart), findsOneWidget);
 
     final retry = find.text('تلاش دوباره');
     await tester.ensureVisible(retry);
     await tester.tap(retry);
     await tester.pumpAndSettle();
-    expect(find.text('تسویهٔ Funding تأییدشده'), findsOneWidget);
+    expect(find.text('تسویه‌های Funding تأییدشده'), findsOneWidget);
     expect(transport.calls['VerifyPerpetualFunding'], hasLength(2));
     expect(
       transport.calls['VerifyPerpetualFunding']!
@@ -157,7 +157,7 @@ void main() {
           .map((req) => req.archiveId),
       everyElement(archive.archive.id),
     );
-    final margin = find.text('طبقات تاریخی مارجین');
+    final margin = find.text('طبقات مارجین تاریخی');
     expect(margin, findsNothing);
     await tester.ensureVisible(month);
     await tester.enterText(month, '2024-01');
@@ -240,7 +240,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final replay = find.text('بازپخش موقعیت مشتقات');
+    final replay = find.text('بازپخش موقعیت مشتقه');
     await tester.ensureVisible(replay);
     await tester.tap(replay);
     await tester.pumpAndSettle();
@@ -254,10 +254,10 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await enter('مقدار BTC', '0.2');
-    await enter('موجودی · USDT', '1000');
+    await enter('اندازهٔ موقعیت · BTC', '0.2');
+    await enter('موجودی حساب · USDT', '1000');
     await enter('حد ضرر · USDT', '40000');
-    await enter('زمان خروج جزئی اختیاری · UTC', '2024-01-01 01:00');
+    await enter('زمان خروج جزئی (اختیاری) · UTC', '2024-01-01 01:00');
     await enter('مقدار خروج · BTC', '0.3');
     expect(tester.widget<FilledButton>(submit).onPressed, isNull);
     await enter('مقدار خروج · BTC', '0.1');
@@ -274,13 +274,13 @@ void main() {
     expect(req.reduction.qty.units, '10000000');
     expect(find.text('850 USDT'), findsOneWidget);
     expect(find.text('لیکوئیدیشن مدل‌شده'), findsOneWidget);
-    expect(find.textContaining('اولویت لیکوئیدیشن مدل شد'), findsOneWidget);
+    expect(find.textContaining('قاعدهٔ لیکوئیدیشن بسته شد'), findsOneWidget);
 
     await enter('حد ضرر · USDT', '39000');
     expect(find.text('لیکوئیدیشن مدل‌شده'), findsNothing);
     expect(transport.calls['ReplayPerpetual'], hasLength(1));
 
-    final sizing = find.text('محاسبهٔ مقدار از بودجهٔ زیان');
+    final sizing = find.text('محاسبهٔ اندازهٔ موقعیت از بودجهٔ زیان');
     await tester.ensureVisible(sizing);
     await tester.tap(sizing);
     await tester.pumpAndSettle();

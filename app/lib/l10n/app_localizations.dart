@@ -2586,19 +2586,19 @@ abstract class L10n {
   /// No description provided for @strategySpotLong.
   ///
   /// In fa, this message translates to:
-  /// **'اسپات · موقعیت خرید (Long)'**
+  /// **'این استراتژی فقط معاملات Long اسپات را پشتیبانی می‌کند.'**
   String get strategySpotLong;
 
   /// No description provided for @perpRiskSize.
   ///
   /// In fa, this message translates to:
-  /// **'محاسبهٔ مقدار از بودجهٔ زیان'**
+  /// **'محاسبهٔ اندازهٔ موقعیت از بودجهٔ زیان'**
   String get perpRiskSize;
 
   /// No description provided for @perpRiskHelp.
   ///
   /// In fa, this message translates to:
-  /// **'حد ضرر با Mark فعال می‌شود. قیمت فرضی خروج Last و کارمزد در برآورد زیان لحاظ می‌شوند. Funding و شکاف قیمت در بازپخش جداگانه اثر می‌گذارند.'**
+  /// **'حد ضرر بر پایهٔ Mark فعال می‌شود. زیان تا قیمت فرضی خروج بر پایهٔ Last و با احتساب کارمزد برآورد می‌شود. بودجهٔ زیان، Funding و فاصلهٔ قیمت تا خروج هنگام شکاف را پوشش نمی‌دهد. بازپخش Funding تاریخی و قیمت خروج در کندل را در نتیجه لحاظ می‌کند.'**
   String get perpRiskHelp;
 
   /// No description provided for @perpRiskBudget.
@@ -2610,43 +2610,43 @@ abstract class L10n {
   /// No description provided for @perpRiskFill.
   ///
   /// In fa, this message translates to:
-  /// **'خروج فرضی Last · USDT'**
+  /// **'قیمت فرضی خروج بر پایهٔ Last · USDT'**
   String get perpRiskFill;
 
   /// No description provided for @perpRiskBuffer.
   ///
   /// In fa, this message translates to:
-  /// **'فاصلهٔ ایمنی Mark · bps'**
+  /// **'فاصلهٔ ایمنی پس از حد ضرر · bps'**
   String get perpRiskBuffer;
 
   /// No description provided for @perpRiskModeledLoss.
   ///
   /// In fa, this message translates to:
-  /// **'زیان با خروج فرضی'**
+  /// **'زیان برآوردی با کارمزد'**
   String get perpRiskModeledLoss;
 
   /// No description provided for @perpRiskBufferMark.
   ///
   /// In fa, this message translates to:
-  /// **'Mark پس از فاصلهٔ ایمنی'**
+  /// **'آستانهٔ Mark با فاصلهٔ ایمنی'**
   String get perpRiskBufferMark;
 
   /// No description provided for @perpReplayTitle.
   ///
   /// In fa, this message translates to:
-  /// **'بازپخش موقعیت مشتقات'**
+  /// **'بازپخش موقعیت مشتقه'**
   String get perpReplayTitle;
 
   /// No description provided for @perpReplayEstimate.
   ///
   /// In fa, this message translates to:
-  /// **'برآورد تک‌موقعیتی ایزوله با کندل دقیقه‌ای. اگر Mark به آستانهٔ لیکوئیدیشن و قیمت به حد ضرر در یک دقیقه برسند، لیکوئیدیشن در اولویت است. اجرا و قیمت خروج واقعی ممکن است متفاوت باشند.'**
+  /// **'این بازپخش، نتیجهٔ تقریبی یک موقعیت ایزوله را بر پایهٔ کندل‌های یک‌دقیقه‌ای نشان می‌دهد. اگر در یک کندل هم Mark به آستانهٔ لیکوئیدیشن برسد و هم حد ضرر لمس شود، مدل خروج را با لیکوئیدیشن ثبت می‌کند. قیمت اجرای سفارش در بازار ممکن است متفاوت باشد.'**
   String get perpReplayEstimate;
 
   /// No description provided for @perpReplayFrom.
   ///
   /// In fa, this message translates to:
-  /// **'ورود · UTC'**
+  /// **'زمان ورود · UTC'**
   String get perpReplayFrom;
 
   /// No description provided for @perpReplayUntil.
@@ -2658,13 +2658,13 @@ abstract class L10n {
   /// No description provided for @perpReplayQuantity.
   ///
   /// In fa, this message translates to:
-  /// **'مقدار BTC'**
+  /// **'اندازهٔ موقعیت · BTC'**
   String get perpReplayQuantity;
 
   /// No description provided for @perpReplayAccount.
   ///
   /// In fa, this message translates to:
-  /// **'موجودی · USDT'**
+  /// **'موجودی حساب · USDT'**
   String get perpReplayAccount;
 
   /// No description provided for @perpReplayLeverage.
@@ -2694,7 +2694,7 @@ abstract class L10n {
   /// No description provided for @perpReplayReduceAt.
   ///
   /// In fa, this message translates to:
-  /// **'زمان خروج جزئی اختیاری · UTC'**
+  /// **'زمان خروج جزئی (اختیاری) · UTC'**
   String get perpReplayReduceAt;
 
   /// No description provided for @perpReplayReduceQty.
@@ -2706,7 +2706,7 @@ abstract class L10n {
   /// No description provided for @perpReplayInputHint.
   ///
   /// In fa, this message translates to:
-  /// **'ورود و پایان را به‌ترتیب در بازهٔ آرشیو وارد کنید. برای خروج جزئی، هر دو فیلد را پر کنید و مقداری کمتر از موقعیت بدهید.'**
+  /// **'زمان شروع و پایان باید در بازهٔ آرشیو باشند. برای ثبت خروج جزئی، زمان و مقدار را وارد کنید. مقدار خروج باید از اندازهٔ موقعیت کمتر باشد.'**
   String get perpReplayInputHint;
 
   /// No description provided for @perpReplayRun.
@@ -2790,13 +2790,13 @@ abstract class L10n {
   /// No description provided for @perpReplayDeficit.
   ///
   /// In fa, this message translates to:
-  /// **'کسری پوشش‌نیافتهٔ وثیقهٔ ایزوله'**
+  /// **'کسری پس از مصرف وثیقهٔ ایزوله'**
   String get perpReplayDeficit;
 
   /// No description provided for @perpReplayBothTouched.
   ///
   /// In fa, this message translates to:
-  /// **'آستانهٔ لیکوئیدیشن و حد ضرر در یک دقیقه لمس شدند. خروج با قاعدهٔ اولویت لیکوئیدیشن مدل شد.'**
+  /// **'در یک کندل یک‌دقیقه‌ای، Mark به آستانهٔ لیکوئیدیشن رسید و حد ضرر هم فعال شد. در این برآورد، موقعیت با قاعدهٔ لیکوئیدیشن بسته شد.'**
   String get perpReplayBothTouched;
 
   /// No description provided for @perpReplayEvent.
@@ -2808,91 +2808,91 @@ abstract class L10n {
   /// No description provided for @perpReplayEventPrice.
   ///
   /// In fa, this message translates to:
-  /// **'قیمت · USDT'**
+  /// **'قیمت ثبت‌شده (Last یا Mark) · USDT'**
   String get perpReplayEventPrice;
 
   /// No description provided for @perpReplayMore.
   ///
   /// In fa, this message translates to:
-  /// **'رویدادهای بیشتر'**
+  /// **'نمایش رویدادهای بعدی'**
   String get perpReplayMore;
 
   /// No description provided for @perpArchiveTitle.
   ///
   /// In fa, this message translates to:
-  /// **'آرشیو قرارداد دائمی'**
+  /// **'آرشیو داده‌های قرارداد دائمی'**
   String get perpArchiveTitle;
 
   /// No description provided for @perpArchiveMonth.
   ///
   /// In fa, this message translates to:
-  /// **'ماه بسته‌شده (UTC)'**
+  /// **'ماه آرشیو · UTC'**
   String get perpArchiveMonth;
 
   /// No description provided for @perpArchiveMonthError.
   ///
   /// In fa, this message translates to:
-  /// **'ماه بسته‌شده را با قالب YYYY-MM وارد کنید.'**
+  /// **'ماه کامل را با قالب YYYY-MM وارد کنید.'**
   String get perpArchiveMonthError;
 
   /// No description provided for @perpArchiveImport.
   ///
   /// In fa, this message translates to:
-  /// **'واردسازی آرشیو ماه'**
+  /// **'وارد کردن آرشیو'**
   String get perpArchiveImport;
 
   /// No description provided for @perpArchiveImporting.
   ///
   /// In fa, this message translates to:
-  /// **'در حال دریافت و بررسی آرشیو…'**
+  /// **'آرشیو در حال دریافت و بررسی است…'**
   String get perpArchiveImporting;
 
   /// No description provided for @perpArchiveEmpty.
   ///
   /// In fa, this message translates to:
-  /// **'آرشیوی برای این ماه ذخیره نشده است.'**
+  /// **'برای این ماه آرشیوی ثبت نشده است.'**
   String get perpArchiveEmpty;
 
   /// No description provided for @perpArchiveLoading.
   ///
   /// In fa, this message translates to:
-  /// **'در حال خواندن پوشش ماه…'**
+  /// **'اطلاعات پوشش ماه در حال بارگیری است…'**
   String get perpArchiveLoading;
 
   /// No description provided for @perpArchiveMinutes.
   ///
   /// In fa, this message translates to:
-  /// **'کندل یک‌دقیقه‌ای در هر سری'**
+  /// **'کندل یک‌دقیقه‌ای برای هر سری'**
   String get perpArchiveMinutes;
 
   /// No description provided for @perpArchiveFundingRates.
   ///
   /// In fa, this message translates to:
-  /// **'رکورد نرخ Funding'**
+  /// **'تعداد نرخ‌های Funding'**
   String get perpArchiveFundingRates;
 
   /// No description provided for @perpFundingVerify.
   ///
   /// In fa, this message translates to:
-  /// **'تطبیق قیمت تسویهٔ Funding'**
+  /// **'تأیید داده‌های تسویهٔ Funding'**
   String get perpFundingVerify;
 
   /// No description provided for @perpFundingVerifying.
   ///
   /// In fa, this message translates to:
-  /// **'در حال تطبیق قیمت‌های تسویه…'**
+  /// **'تسویه‌های Funding در حال بررسی‌اند…'**
   String get perpFundingVerifying;
 
   /// No description provided for @perpFundingVerifiedCount.
   ///
   /// In fa, this message translates to:
-  /// **'تسویهٔ Funding تأییدشده'**
+  /// **'تسویه‌های Funding تأییدشده'**
   String get perpFundingVerifiedCount;
 
   /// No description provided for @perpArchiveDailyCloses.
   ///
   /// In fa, this message translates to:
-  /// **'قیمت بسته‌شدن هر روز (USDT، UTC)'**
+  /// **'قیمت پایانی روزانه · USDT · UTC'**
   String get perpArchiveDailyCloses;
 
   /// No description provided for @perpArchiveLast.
@@ -2910,19 +2910,19 @@ abstract class L10n {
   /// No description provided for @perpMarginSchedule.
   ///
   /// In fa, this message translates to:
-  /// **'طبقات تاریخی مارجین'**
+  /// **'طبقات مارجین تاریخی'**
   String get perpMarginSchedule;
 
   /// No description provided for @perpMarginNotionalCap.
   ///
   /// In fa, this message translates to:
-  /// **'سقف ارزش اسمی'**
+  /// **'حد بالای ارزش اسمی'**
   String get perpMarginNotionalCap;
 
   /// No description provided for @perpMarginMaxLeverage.
   ///
   /// In fa, this message translates to:
-  /// **'حداکثر اهرم اولیه'**
+  /// **'سقف اهرم اولیه'**
   String get perpMarginMaxLeverage;
 
   /// No description provided for @perpMarginMaintenanceRate.
@@ -2934,7 +2934,7 @@ abstract class L10n {
   /// No description provided for @perpMarginMaintenanceAtCap.
   ///
   /// In fa, this message translates to:
-  /// **'مارجین نگهداری در سقف'**
+  /// **'مارجین نگهداری در سقف طبقه'**
   String get perpMarginMaintenanceAtCap;
 
   /// No description provided for @dataImport.
@@ -3876,13 +3876,13 @@ abstract class L10n {
   /// No description provided for @pnlTabRun.
   ///
   /// In fa, this message translates to:
-  /// **'نتیجه یک الگوریتم (از اجرای ثبت‌شده)'**
+  /// **'اجرای ثبت‌شده'**
   String get pnlTabRun;
 
   /// No description provided for @pnlTabTrade.
   ///
   /// In fa, this message translates to:
-  /// **'معامله اسپات'**
+  /// **'یک معاملهٔ اسپات'**
   String get pnlTabTrade;
 
   /// No description provided for @pnlTabPerp.
@@ -3894,97 +3894,97 @@ abstract class L10n {
   /// No description provided for @pnlPerpNote.
   ///
   /// In fa, this message translates to:
-  /// **'سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله. قیمت‌های ورود و خروج را با احتساب لغزش وارد کنید.'**
+  /// **'این بخش سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله را محاسبه می‌کند. قیمت ورود و خروج را با احتساب لغزش وارد کنید.'**
   String get pnlPerpNote;
 
   /// No description provided for @pnlPerpCheckMark.
   ///
   /// In fa, this message translates to:
-  /// **'بررسی لیکوئیدیشن با Mark'**
+  /// **'ارزیابی مارجین با Mark'**
   String get pnlPerpCheckMark;
 
   /// No description provided for @pnlPerpMarkScope.
   ///
   /// In fa, this message translates to:
-  /// **'برآورد آستانه با جدول تاریخی ژانویهٔ ۲۰۲۴ برای BTCUSDT.'**
+  /// **'آستانه با جدول مارجین تاریخی BTCUSDT برای ژانویهٔ ۲۰۲۴ برآورد می‌شود.'**
   String get pnlPerpMarkScope;
 
   /// No description provided for @pnlPerpOpenedOn.
   ///
   /// In fa, this message translates to:
-  /// **'تاریخ ورود (UTC)'**
+  /// **'تاریخ ورود · UTC'**
   String get pnlPerpOpenedOn;
 
   /// No description provided for @pnlPerpOpenedOnError.
   ///
   /// In fa, this message translates to:
-  /// **'تاریخ را با قالب YYYY-MM-DD وارد کنید.'**
+  /// **'تاریخ را به شکل YYYY-MM-DD وارد کنید.'**
   String get pnlPerpOpenedOnError;
 
   /// No description provided for @pnlPerpMark.
   ///
   /// In fa, this message translates to:
-  /// **'قیمت Mark'**
+  /// **'قیمت Mark · USDT'**
   String get pnlPerpMark;
 
   /// No description provided for @pnlPerpIsolatedFunding.
   ///
   /// In fa, this message translates to:
-  /// **'Funding اعمال‌شده به وثیقهٔ ایزوله'**
+  /// **'مقدار Funding اعمال‌شده به وثیقهٔ ایزوله · USDT'**
   String get pnlPerpIsolatedFunding;
 
   /// No description provided for @pnlPerpMarkResult.
   ///
   /// In fa, this message translates to:
-  /// **'وضعیت مارجین در Mark'**
+  /// **'ارزیابی مارجین در Mark'**
   String get pnlPerpMarkResult;
 
   /// No description provided for @pnlPerpMarkUnavailable.
   ///
   /// In fa, this message translates to:
-  /// **'ارزیابی Mark از موتور دریافت نشد.'**
+  /// **'ارزیابی مارجین با این ورودی‌ها در دسترس نیست.'**
   String get pnlPerpMarkUnavailable;
 
   /// No description provided for @pnlPerpMarkInputs.
   ///
   /// In fa, this message translates to:
-  /// **'تاریخ ورود، قیمت Mark و Funding وثیقه را بررسی کنید.'**
+  /// **'تاریخ ورود، قیمت Mark و Funding اعمال‌شده را بررسی کنید.'**
   String get pnlPerpMarkInputs;
 
   /// No description provided for @pnlPerpMarkTriggered.
   ///
   /// In fa, this message translates to:
-  /// **'با قیمت Mark واردشده، آستانهٔ لیکوئیدیشن فعال است.'**
+  /// **'در Mark واردشده، ارزش خالص موقعیت به مارجین نگهداری رسیده یا از آن کمتر است.'**
   String get pnlPerpMarkTriggered;
 
   /// No description provided for @pnlPerpMarkWithinMargin.
   ///
   /// In fa, this message translates to:
-  /// **'ارزش خالص حساب ایزوله در Mark بالاتر از مارجین نگهداری است.'**
+  /// **'ارزش خالص موقعیت در Mark از مارجین نگهداری بیشتر است.'**
   String get pnlPerpMarkWithinMargin;
 
   /// No description provided for @pnlPerpTriggerMark.
   ///
   /// In fa, this message translates to:
-  /// **'آستانهٔ Mark برای لیکوئیدیشن'**
+  /// **'قیمت Mark در آستانهٔ لیکوئیدیشن'**
   String get pnlPerpTriggerMark;
 
   /// No description provided for @pnlPerpNoTriggerMark.
   ///
   /// In fa, this message translates to:
-  /// **'خارج از محدودهٔ قیمت مدل'**
+  /// **'آستانه‌ای در محدودهٔ قیمت پشتیبانی‌شده پیدا نشد.'**
   String get pnlPerpNoTriggerMark;
 
   /// No description provided for @pnlPerpMarkCollateral.
   ///
   /// In fa, this message translates to:
-  /// **'وثیقهٔ ایزوله پس از Funding'**
+  /// **'وثیقهٔ ایزوله پس از اعمال Funding'**
   String get pnlPerpMarkCollateral;
 
   /// No description provided for @pnlPerpMarkEquity.
   ///
   /// In fa, this message translates to:
-  /// **'ارزش خالص حساب ایزوله در Mark'**
+  /// **'ارزش خالص موقعیت در Mark'**
   String get pnlPerpMarkEquity;
 
   /// No description provided for @perpMarginMaintenanceAtMark.
@@ -3996,7 +3996,7 @@ abstract class L10n {
   /// No description provided for @pnlPerpFreeAfterOpen.
   ///
   /// In fa, this message translates to:
-  /// **'موجودی آزاد پس از ورود'**
+  /// **'موجودی آزاد پس از بازکردن موقعیت'**
   String get pnlPerpFreeAfterOpen;
 
   /// No description provided for @pnlPerpLong.
@@ -4014,13 +4014,13 @@ abstract class L10n {
   /// No description provided for @pnlPerpQty.
   ///
   /// In fa, this message translates to:
-  /// **'مقدار دارایی پایه'**
+  /// **'مقدار BTC'**
   String get pnlPerpQty;
 
   /// No description provided for @pnlPerpAccount.
   ///
   /// In fa, this message translates to:
-  /// **'ارزش حساب پیش از ورود'**
+  /// **'موجودی حساب پیش از ورود · USDT'**
   String get pnlPerpAccount;
 
   /// No description provided for @pnlPerpLeverage.
@@ -4032,31 +4032,31 @@ abstract class L10n {
   /// No description provided for @pnlPerpLeverageError.
   ///
   /// In fa, this message translates to:
-  /// **'یک اهرم صحیح و مثبت وارد کنید.'**
+  /// **'اهرم را به‌شکل عدد صحیح و بزرگ‌تر از صفر وارد کنید.'**
   String get pnlPerpLeverageError;
 
   /// No description provided for @pnlPerpFunding.
   ///
   /// In fa, this message translates to:
-  /// **'خالص پرداخت‌های Funding'**
+  /// **'خالص Funding'**
   String get pnlPerpFunding;
 
   /// No description provided for @pnlPerpFundingError.
   ///
   /// In fa, this message translates to:
-  /// **'یک مبلغ با حداکثر ۸ رقم اعشار وارد کنید.'**
+  /// **'مبلغ Funding را با حداکثر ۸ رقم اعشار وارد کنید.'**
   String get pnlPerpFundingError;
 
   /// No description provided for @pnlPerpFundingHelp.
   ///
   /// In fa, this message translates to:
-  /// **'مبلغ دریافتی مثبت و مبلغ پرداختی منفی است.'**
+  /// **'مقدار دریافتی را مثبت و مقدار پرداختی را منفی وارد کنید.'**
   String get pnlPerpFundingHelp;
 
   /// No description provided for @pnlPerpNotional.
   ///
   /// In fa, this message translates to:
-  /// **'ارزش اسمی ورود'**
+  /// **'ارزش اسمی موقعیت'**
   String get pnlPerpNotional;
 
   /// No description provided for @pnlPerpMargin.
@@ -4068,19 +4068,19 @@ abstract class L10n {
   /// No description provided for @pnlPerpFees.
   ///
   /// In fa, this message translates to:
-  /// **'مجموع کارمزدها'**
+  /// **'مجموع کارمزد ورود و خروج'**
   String get pnlPerpFees;
 
   /// No description provided for @pnlPerpMarginRoi.
   ///
   /// In fa, this message translates to:
-  /// **'بازده روی مارجین'**
+  /// **'بازده نسبت به مارجین اولیه'**
   String get pnlPerpMarginRoi;
 
   /// No description provided for @pnlPerpAccountReturn.
   ///
   /// In fa, this message translates to:
-  /// **'بازده روی ارزش حساب'**
+  /// **'بازده نسبت به موجودی حساب'**
   String get pnlPerpAccountReturn;
 
   /// No description provided for @pnlInputs.

@@ -77,17 +77,17 @@ void main() {
       expect(request.funding.units, '100000000');
       expect(request.hasMarkScenario(), isFalse);
       await tester.ensureVisible(find.text('بازده روی ارزش حساب'));
-      expect(find.text('بازده روی مارجین'), findsOneWidget);
+      expect(find.text('بازده نسبت به مارجین اولیه'), findsOneWidget);
       await tester.ensureVisible(fields.at(4));
       await tester.enterText(fields.at(4), '0');
       await tester.pumpAndSettle();
-      expect(find.text('بازده روی مارجین'), findsNothing);
+      expect(find.text('بازده نسبت به مارجین اولیه'), findsNothing);
       expect(transport.calls['CalculatePerpetual'], hasLength(1));
 
       await tester.enterText(fields.at(4), '2');
       final toggle = find.widgetWithText(
         SwitchListTile,
-        'بررسی لیکوئیدیشن با Mark',
+        'ارزیابی مارجین با Mark',
       );
       await tester.ensureVisible(toggle);
       await tester.tap(toggle);
@@ -106,7 +106,9 @@ void main() {
       expect(assessed.markScenario.mark.units, '15125000000');
       expect(assessed.markScenario.isolatedFunding.units, '-25000000');
       expect(
-        find.text('با قیمت Mark واردشده، آستانهٔ لیکوئیدیشن فعال است.'),
+        find.text(
+          'در Mark واردشده، ارزش خالص موقعیت به مارجین نگهداری رسیده یا از آن کمتر است.',
+        ),
         findsOneWidget,
       );
       expect(find.text('149.40239044 USDT'), findsOneWidget);
@@ -119,7 +121,7 @@ void main() {
           transport.calls['CalculatePerpetual']!.last
               as CalculatePerpetualRequest;
       expect(withoutMark.hasMarkScenario(), isFalse);
-      expect(find.text('بازده روی مارجین'), findsOneWidget);
+      expect(find.text('بازده نسبت به مارجین اولیه'), findsOneWidget);
       expect(find.text('149.40239044 USDT'), findsNothing);
       expect(tester.takeException(), isNull);
     },

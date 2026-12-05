@@ -1372,48 +1372,49 @@ class L10nFa extends L10n {
   String get issueOutage => 'قطعی';
 
   @override
-  String get strategySpotLong => 'اسپات · موقعیت خرید (Long)';
+  String get strategySpotLong =>
+      'این استراتژی فقط معاملات Long اسپات را پشتیبانی می‌کند.';
 
   @override
-  String get perpRiskSize => 'محاسبهٔ مقدار از بودجهٔ زیان';
+  String get perpRiskSize => 'محاسبهٔ اندازهٔ موقعیت از بودجهٔ زیان';
 
   @override
   String get perpRiskHelp =>
-      'حد ضرر با Mark فعال می‌شود. قیمت فرضی خروج Last و کارمزد در برآورد زیان لحاظ می‌شوند. Funding و شکاف قیمت در بازپخش جداگانه اثر می‌گذارند.';
+      'حد ضرر بر پایهٔ Mark فعال می‌شود. زیان تا قیمت فرضی خروج بر پایهٔ Last و با احتساب کارمزد برآورد می‌شود. بودجهٔ زیان، Funding و فاصلهٔ قیمت تا خروج هنگام شکاف را پوشش نمی‌دهد. بازپخش Funding تاریخی و قیمت خروج در کندل را در نتیجه لحاظ می‌کند.';
 
   @override
   String get perpRiskBudget => 'بودجهٔ زیان · USDT';
 
   @override
-  String get perpRiskFill => 'خروج فرضی Last · USDT';
+  String get perpRiskFill => 'قیمت فرضی خروج بر پایهٔ Last · USDT';
 
   @override
-  String get perpRiskBuffer => 'فاصلهٔ ایمنی Mark · bps';
+  String get perpRiskBuffer => 'فاصلهٔ ایمنی پس از حد ضرر · bps';
 
   @override
-  String get perpRiskModeledLoss => 'زیان با خروج فرضی';
+  String get perpRiskModeledLoss => 'زیان برآوردی با کارمزد';
 
   @override
-  String get perpRiskBufferMark => 'Mark پس از فاصلهٔ ایمنی';
+  String get perpRiskBufferMark => 'آستانهٔ Mark با فاصلهٔ ایمنی';
 
   @override
-  String get perpReplayTitle => 'بازپخش موقعیت مشتقات';
+  String get perpReplayTitle => 'بازپخش موقعیت مشتقه';
 
   @override
   String get perpReplayEstimate =>
-      'برآورد تک‌موقعیتی ایزوله با کندل دقیقه‌ای. اگر Mark به آستانهٔ لیکوئیدیشن و قیمت به حد ضرر در یک دقیقه برسند، لیکوئیدیشن در اولویت است. اجرا و قیمت خروج واقعی ممکن است متفاوت باشند.';
+      'این بازپخش، نتیجهٔ تقریبی یک موقعیت ایزوله را بر پایهٔ کندل‌های یک‌دقیقه‌ای نشان می‌دهد. اگر در یک کندل هم Mark به آستانهٔ لیکوئیدیشن برسد و هم حد ضرر لمس شود، مدل خروج را با لیکوئیدیشن ثبت می‌کند. قیمت اجرای سفارش در بازار ممکن است متفاوت باشد.';
 
   @override
-  String get perpReplayFrom => 'ورود · UTC';
+  String get perpReplayFrom => 'زمان ورود · UTC';
 
   @override
   String get perpReplayUntil => 'پایان بازه · UTC';
 
   @override
-  String get perpReplayQuantity => 'مقدار BTC';
+  String get perpReplayQuantity => 'اندازهٔ موقعیت · BTC';
 
   @override
-  String get perpReplayAccount => 'موجودی · USDT';
+  String get perpReplayAccount => 'موجودی حساب · USDT';
 
   @override
   String get perpReplayLeverage => 'اهرم';
@@ -1428,14 +1429,14 @@ class L10nFa extends L10n {
   String get perpReplayBasis => 'مبنای فعال شدن حد ضرر';
 
   @override
-  String get perpReplayReduceAt => 'زمان خروج جزئی اختیاری · UTC';
+  String get perpReplayReduceAt => 'زمان خروج جزئی (اختیاری) · UTC';
 
   @override
   String get perpReplayReduceQty => 'مقدار خروج · BTC';
 
   @override
   String get perpReplayInputHint =>
-      'ورود و پایان را به‌ترتیب در بازهٔ آرشیو وارد کنید. برای خروج جزئی، هر دو فیلد را پر کنید و مقداری کمتر از موقعیت بدهید.';
+      'زمان شروع و پایان باید در بازهٔ آرشیو باشند. برای ثبت خروج جزئی، زمان و مقدار را وارد کنید. مقدار خروج باید از اندازهٔ موقعیت کمتر باشد.';
 
   @override
   String get perpReplayRun => 'اجرای بازپخش';
@@ -1477,60 +1478,59 @@ class L10nFa extends L10n {
   String get perpReplayNetFunding => 'Funding خالص';
 
   @override
-  String get perpReplayDeficit => 'کسری پوشش‌نیافتهٔ وثیقهٔ ایزوله';
+  String get perpReplayDeficit => 'کسری پس از مصرف وثیقهٔ ایزوله';
 
   @override
   String get perpReplayBothTouched =>
-      'آستانهٔ لیکوئیدیشن و حد ضرر در یک دقیقه لمس شدند. خروج با قاعدهٔ اولویت لیکوئیدیشن مدل شد.';
+      'در یک کندل یک‌دقیقه‌ای، Mark به آستانهٔ لیکوئیدیشن رسید و حد ضرر هم فعال شد. در این برآورد، موقعیت با قاعدهٔ لیکوئیدیشن بسته شد.';
 
   @override
   String get perpReplayEvent => 'رویداد';
 
   @override
-  String get perpReplayEventPrice => 'قیمت · USDT';
+  String get perpReplayEventPrice => 'قیمت ثبت‌شده (Last یا Mark) · USDT';
 
   @override
-  String get perpReplayMore => 'رویدادهای بیشتر';
+  String get perpReplayMore => 'نمایش رویدادهای بعدی';
 
   @override
-  String get perpArchiveTitle => 'آرشیو قرارداد دائمی';
+  String get perpArchiveTitle => 'آرشیو داده‌های قرارداد دائمی';
 
   @override
-  String get perpArchiveMonth => 'ماه بسته‌شده (UTC)';
+  String get perpArchiveMonth => 'ماه آرشیو · UTC';
 
   @override
-  String get perpArchiveMonthError =>
-      'ماه بسته‌شده را با قالب YYYY-MM وارد کنید.';
+  String get perpArchiveMonthError => 'ماه کامل را با قالب YYYY-MM وارد کنید.';
 
   @override
-  String get perpArchiveImport => 'واردسازی آرشیو ماه';
+  String get perpArchiveImport => 'وارد کردن آرشیو';
 
   @override
-  String get perpArchiveImporting => 'در حال دریافت و بررسی آرشیو…';
+  String get perpArchiveImporting => 'آرشیو در حال دریافت و بررسی است…';
 
   @override
-  String get perpArchiveEmpty => 'آرشیوی برای این ماه ذخیره نشده است.';
+  String get perpArchiveEmpty => 'برای این ماه آرشیوی ثبت نشده است.';
 
   @override
-  String get perpArchiveLoading => 'در حال خواندن پوشش ماه…';
+  String get perpArchiveLoading => 'اطلاعات پوشش ماه در حال بارگیری است…';
 
   @override
-  String get perpArchiveMinutes => 'کندل یک‌دقیقه‌ای در هر سری';
+  String get perpArchiveMinutes => 'کندل یک‌دقیقه‌ای برای هر سری';
 
   @override
-  String get perpArchiveFundingRates => 'رکورد نرخ Funding';
+  String get perpArchiveFundingRates => 'تعداد نرخ‌های Funding';
 
   @override
-  String get perpFundingVerify => 'تطبیق قیمت تسویهٔ Funding';
+  String get perpFundingVerify => 'تأیید داده‌های تسویهٔ Funding';
 
   @override
-  String get perpFundingVerifying => 'در حال تطبیق قیمت‌های تسویه…';
+  String get perpFundingVerifying => 'تسویه‌های Funding در حال بررسی‌اند…';
 
   @override
-  String get perpFundingVerifiedCount => 'تسویهٔ Funding تأییدشده';
+  String get perpFundingVerifiedCount => 'تسویه‌های Funding تأییدشده';
 
   @override
-  String get perpArchiveDailyCloses => 'قیمت بسته‌شدن هر روز (USDT، UTC)';
+  String get perpArchiveDailyCloses => 'قیمت پایانی روزانه · USDT · UTC';
 
   @override
   String get perpArchiveLast => 'Last';
@@ -1539,19 +1539,19 @@ class L10nFa extends L10n {
   String get perpArchiveMark => 'Mark';
 
   @override
-  String get perpMarginSchedule => 'طبقات تاریخی مارجین';
+  String get perpMarginSchedule => 'طبقات مارجین تاریخی';
 
   @override
-  String get perpMarginNotionalCap => 'سقف ارزش اسمی';
+  String get perpMarginNotionalCap => 'حد بالای ارزش اسمی';
 
   @override
-  String get perpMarginMaxLeverage => 'حداکثر اهرم اولیه';
+  String get perpMarginMaxLeverage => 'سقف اهرم اولیه';
 
   @override
   String get perpMarginMaintenanceRate => 'نرخ مارجین نگهداری';
 
   @override
-  String get perpMarginMaintenanceAtCap => 'مارجین نگهداری در سقف';
+  String get perpMarginMaintenanceAtCap => 'مارجین نگهداری در سقف طبقه';
 
   @override
   String get dataImport => 'واردسازی تاریخچه';
@@ -2059,72 +2059,75 @@ class L10nFa extends L10n {
       'سود و زیان اجرای ثبت‌شده یا سناریوی یک معامله را بررسی کنید.';
 
   @override
-  String get pnlTabRun => 'نتیجه یک الگوریتم (از اجرای ثبت‌شده)';
+  String get pnlTabRun => 'اجرای ثبت‌شده';
 
   @override
-  String get pnlTabTrade => 'معامله اسپات';
+  String get pnlTabTrade => 'یک معاملهٔ اسپات';
 
   @override
   String get pnlTabPerp => 'قرارداد دائمی';
 
   @override
   String get pnlPerpNote =>
-      'سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله. قیمت‌های ورود و خروج را با احتساب لغزش وارد کنید.';
+      'این بخش سناریوی فرضی قرارداد خطی USDT با مارجین ایزوله را محاسبه می‌کند. قیمت ورود و خروج را با احتساب لغزش وارد کنید.';
 
   @override
-  String get pnlPerpCheckMark => 'بررسی لیکوئیدیشن با Mark';
+  String get pnlPerpCheckMark => 'ارزیابی مارجین با Mark';
 
   @override
   String get pnlPerpMarkScope =>
-      'برآورد آستانه با جدول تاریخی ژانویهٔ ۲۰۲۴ برای BTCUSDT.';
+      'آستانه با جدول مارجین تاریخی BTCUSDT برای ژانویهٔ ۲۰۲۴ برآورد می‌شود.';
 
   @override
-  String get pnlPerpOpenedOn => 'تاریخ ورود (UTC)';
+  String get pnlPerpOpenedOn => 'تاریخ ورود · UTC';
 
   @override
-  String get pnlPerpOpenedOnError => 'تاریخ را با قالب YYYY-MM-DD وارد کنید.';
+  String get pnlPerpOpenedOnError => 'تاریخ را به شکل YYYY-MM-DD وارد کنید.';
 
   @override
-  String get pnlPerpMark => 'قیمت Mark';
+  String get pnlPerpMark => 'قیمت Mark · USDT';
 
   @override
-  String get pnlPerpIsolatedFunding => 'Funding اعمال‌شده به وثیقهٔ ایزوله';
+  String get pnlPerpIsolatedFunding =>
+      'مقدار Funding اعمال‌شده به وثیقهٔ ایزوله · USDT';
 
   @override
-  String get pnlPerpMarkResult => 'وضعیت مارجین در Mark';
+  String get pnlPerpMarkResult => 'ارزیابی مارجین در Mark';
 
   @override
-  String get pnlPerpMarkUnavailable => 'ارزیابی Mark از موتور دریافت نشد.';
+  String get pnlPerpMarkUnavailable =>
+      'ارزیابی مارجین با این ورودی‌ها در دسترس نیست.';
 
   @override
   String get pnlPerpMarkInputs =>
-      'تاریخ ورود، قیمت Mark و Funding وثیقه را بررسی کنید.';
+      'تاریخ ورود، قیمت Mark و Funding اعمال‌شده را بررسی کنید.';
 
   @override
   String get pnlPerpMarkTriggered =>
-      'با قیمت Mark واردشده، آستانهٔ لیکوئیدیشن فعال است.';
+      'در Mark واردشده، ارزش خالص موقعیت به مارجین نگهداری رسیده یا از آن کمتر است.';
 
   @override
   String get pnlPerpMarkWithinMargin =>
-      'ارزش خالص حساب ایزوله در Mark بالاتر از مارجین نگهداری است.';
+      'ارزش خالص موقعیت در Mark از مارجین نگهداری بیشتر است.';
 
   @override
-  String get pnlPerpTriggerMark => 'آستانهٔ Mark برای لیکوئیدیشن';
+  String get pnlPerpTriggerMark => 'قیمت Mark در آستانهٔ لیکوئیدیشن';
 
   @override
-  String get pnlPerpNoTriggerMark => 'خارج از محدودهٔ قیمت مدل';
+  String get pnlPerpNoTriggerMark =>
+      'آستانه‌ای در محدودهٔ قیمت پشتیبانی‌شده پیدا نشد.';
 
   @override
-  String get pnlPerpMarkCollateral => 'وثیقهٔ ایزوله پس از Funding';
+  String get pnlPerpMarkCollateral => 'وثیقهٔ ایزوله پس از اعمال Funding';
 
   @override
-  String get pnlPerpMarkEquity => 'ارزش خالص حساب ایزوله در Mark';
+  String get pnlPerpMarkEquity => 'ارزش خالص موقعیت در Mark';
 
   @override
   String get perpMarginMaintenanceAtMark => 'مارجین نگهداری در Mark';
 
   @override
-  String get pnlPerpFreeAfterOpen => 'موجودی آزاد پس از ورود';
+  String get pnlPerpFreeAfterOpen => 'موجودی آزاد پس از بازکردن موقعیت';
 
   @override
   String get pnlPerpLong => 'خرید (Long)';
@@ -2133,40 +2136,43 @@ class L10nFa extends L10n {
   String get pnlPerpShort => 'فروش (Short)';
 
   @override
-  String get pnlPerpQty => 'مقدار دارایی پایه';
+  String get pnlPerpQty => 'مقدار BTC';
 
   @override
-  String get pnlPerpAccount => 'ارزش حساب پیش از ورود';
+  String get pnlPerpAccount => 'موجودی حساب پیش از ورود · USDT';
 
   @override
   String get pnlPerpLeverage => 'اهرم';
 
   @override
-  String get pnlPerpLeverageError => 'یک اهرم صحیح و مثبت وارد کنید.';
+  String get pnlPerpLeverageError =>
+      'اهرم را به‌شکل عدد صحیح و بزرگ‌تر از صفر وارد کنید.';
 
   @override
-  String get pnlPerpFunding => 'خالص پرداخت‌های Funding';
+  String get pnlPerpFunding => 'خالص Funding';
 
   @override
-  String get pnlPerpFundingError => 'یک مبلغ با حداکثر ۸ رقم اعشار وارد کنید.';
+  String get pnlPerpFundingError =>
+      'مبلغ Funding را با حداکثر ۸ رقم اعشار وارد کنید.';
 
   @override
-  String get pnlPerpFundingHelp => 'مبلغ دریافتی مثبت و مبلغ پرداختی منفی است.';
+  String get pnlPerpFundingHelp =>
+      'مقدار دریافتی را مثبت و مقدار پرداختی را منفی وارد کنید.';
 
   @override
-  String get pnlPerpNotional => 'ارزش اسمی ورود';
+  String get pnlPerpNotional => 'ارزش اسمی موقعیت';
 
   @override
   String get pnlPerpMargin => 'مارجین اولیه';
 
   @override
-  String get pnlPerpFees => 'مجموع کارمزدها';
+  String get pnlPerpFees => 'مجموع کارمزد ورود و خروج';
 
   @override
-  String get pnlPerpMarginRoi => 'بازده روی مارجین';
+  String get pnlPerpMarginRoi => 'بازده نسبت به مارجین اولیه';
 
   @override
-  String get pnlPerpAccountReturn => 'بازده روی ارزش حساب';
+  String get pnlPerpAccountReturn => 'بازده نسبت به موجودی حساب';
 
   @override
   String get pnlInputs => 'ورودی‌ها';

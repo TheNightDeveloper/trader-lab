@@ -88,7 +88,7 @@ func TestPerpetualMonthCatalog(t *testing.T) {
 	require.EqualValues(t, 125, tiers[0].GetMaxInitialLeverage())
 	require.Equal(t, "4000", tiers[0].GetMaintenanceRate().GetUnits())
 	require.Equal(t, "20000000000", tiers[0].GetMarginAtCap().GetUnits())
-	require.Equal(t, "برای بازپخش، قیمت Mark در تسویه‌های Funding لازم است", withMargin.Msg.GetReplayRestriction())
+	require.Equal(t, "قیمت Mark تسویه‌های Funding برای این آرشیو هنوز تأیید نشده است.", withMargin.Msg.GetReplayRestriction())
 
 	_, err = st.InsertPerpetualFundingEvidence(ctx, db.InsertPerpetualFundingEvidenceParams{
 		ID: "january-funding", MonthID: historical.ID, SourceSha: "funding-source-checksum", SettlementCount: historical.FundingCount,
