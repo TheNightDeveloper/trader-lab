@@ -684,6 +684,14 @@ const ReplayPerpetualRequest$json = {
       '6': '.lab.v1.PerpetualReduction',
       '10': 'reduction'
     },
+    {
+      '1': 'risk_limits',
+      '3': 13,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualRiskLimits',
+      '10': 'riskLimits'
+    },
   ],
 };
 
@@ -698,7 +706,76 @@ final $typed_data.Uint8List replayPerpetualRequestDescriptor = $convert.base64De
     'EiEKA2ZlZRgJIAEoCzIPLmxhYi52MS5EZWNpbWFsUgNmZWUSIQoEc3RvcBgKIAEoCzINLmxhYi'
     '52MS5Nb25leVIEc3RvcBI5CgpzdG9wX2Jhc2lzGAsgASgOMhoubGFiLnYxLlBlcnBldHVhbFN0'
     'b3BCYXNpc1IJc3RvcEJhc2lzEjgKCXJlZHVjdGlvbhgMIAEoCzIaLmxhYi52MS5QZXJwZXR1YW'
-    'xSZWR1Y3Rpb25SCXJlZHVjdGlvbg==');
+    'xSZWR1Y3Rpb25SCXJlZHVjdGlvbhI8CgtyaXNrX2xpbWl0cxgNIAEoCzIbLmxhYi52MS5QZXJw'
+    'ZXR1YWxSaXNrTGltaXRzUgpyaXNrTGltaXRz');
+
+@$core.Deprecated('Use perpetualRiskLimitsDescriptor instead')
+const PerpetualRiskLimits$json = {
+  '1': 'PerpetualRiskLimits',
+  '2': [
+    {
+      '1': 'loss_budget',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'lossBudget'
+    },
+    {
+      '1': 'last_fill_at_stop',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'lastFillAtStop'
+    },
+    {
+      '1': 'mark_buffer',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Decimal',
+      '10': 'markBuffer'
+    },
+  ],
+};
+
+/// Descriptor for `PerpetualRiskLimits`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualRiskLimitsDescriptor = $convert.base64Decode(
+    'ChNQZXJwZXR1YWxSaXNrTGltaXRzEi4KC2xvc3NfYnVkZ2V0GAEgASgLMg0ubGFiLnYxLk1vbm'
+    'V5Ugpsb3NzQnVkZ2V0EjgKEWxhc3RfZmlsbF9hdF9zdG9wGAIgASgLMg0ubGFiLnYxLk1vbmV5'
+    'Ug5sYXN0RmlsbEF0U3RvcBIwCgttYXJrX2J1ZmZlchgDIAEoCzIPLmxhYi52MS5EZWNpbWFsUg'
+    'ptYXJrQnVmZmVy');
+
+@$core.Deprecated('Use perpetualRiskSizeDescriptor instead')
+const PerpetualRiskSize$json = {
+  '1': 'PerpetualRiskSize',
+  '2': [
+    {'1': 'qty', '3': 1, '4': 1, '5': 11, '6': '.lab.v1.Decimal', '10': 'qty'},
+    {
+      '1': 'modeled_loss',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'modeledLoss'
+    },
+    {
+      '1': 'buffer_mark',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'bufferMark'
+    },
+  ],
+};
+
+/// Descriptor for `PerpetualRiskSize`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualRiskSizeDescriptor = $convert.base64Decode(
+    'ChFQZXJwZXR1YWxSaXNrU2l6ZRIhCgNxdHkYASABKAsyDy5sYWIudjEuRGVjaW1hbFIDcXR5Ej'
+    'AKDG1vZGVsZWRfbG9zcxgCIAEoCzINLmxhYi52MS5Nb25leVILbW9kZWxlZExvc3MSLgoLYnVm'
+    'ZmVyX21hcmsYAyABKAsyDS5sYWIudjEuTW9uZXlSCmJ1ZmZlck1hcms=');
 
 @$core.Deprecated('Use perpetualReductionDescriptor instead')
 const PerpetualReduction$json = {
@@ -791,6 +868,14 @@ const ReplayPerpetualResponse$json = {
       '6': '.lab.v1.PerpetualReplayEvent',
       '10': 'events'
     },
+    {
+      '1': 'risk_size',
+      '3': 13,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualRiskSize',
+      '10': 'riskSize'
+    },
   ],
 };
 
@@ -805,7 +890,8 @@ final $typed_data.Uint8List replayPerpetualResponseDescriptor = $convert.base64D
     'EiMKBWdyb3NzGAggASgLMg0ubGFiLnYxLk1vbmV5UgVncm9zcxIhCgRmZWVzGAkgASgLMg0ubG'
     'FiLnYxLk1vbmV5UgRmZWVzEicKB2Z1bmRpbmcYCiABKAsyDS5sYWIudjEuTW9uZXlSB2Z1bmRp'
     'bmcSJwoHZGVmaWNpdBgLIAEoCzINLmxhYi52MS5Nb25leVIHZGVmaWNpdBI0CgZldmVudHMYDC'
-    'ADKAsyHC5sYWIudjEuUGVycGV0dWFsUmVwbGF5RXZlbnRSBmV2ZW50cw==');
+    'ADKAsyHC5sYWIudjEuUGVycGV0dWFsUmVwbGF5RXZlbnRSBmV2ZW50cxI2CglyaXNrX3NpemUY'
+    'DSABKAsyGS5sYWIudjEuUGVycGV0dWFsUmlza1NpemVSCHJpc2tTaXpl');
 
 @$core.Deprecated('Use perpetualReplayEventDescriptor instead')
 const PerpetualReplayEvent$json = {
@@ -907,8 +993,10 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
   '.lab.v1.PerpetualMarkAssessment': PerpetualMarkAssessment$json,
   '.lab.v1.ReplayPerpetualRequest': ReplayPerpetualRequest$json,
   '.lab.v1.PerpetualReduction': PerpetualReduction$json,
+  '.lab.v1.PerpetualRiskLimits': PerpetualRiskLimits$json,
   '.lab.v1.ReplayPerpetualResponse': ReplayPerpetualResponse$json,
   '.lab.v1.PerpetualReplayEvent': PerpetualReplayEvent$json,
+  '.lab.v1.PerpetualRiskSize': PerpetualRiskSize$json,
 };
 
 /// Descriptor for `PnlService`. Decode as a `google.protobuf.ServiceDescriptorProto`.

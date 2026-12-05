@@ -235,15 +235,7 @@ func (p *IsolatedPosition) reduce(qty, price int64, rate money.Ratio) (ReplayEve
 	if qty <= 0 || qty > p.qty || price <= 0 {
 		return ReplayEvent{}, 0, ErrInput
 	}
-	notional, err := quote(price, qty, money.Ceil)
-	if err != nil {
-		return ReplayEvent{}, 0, err
-	}
-	fee, err := rate.Apply(notional, money.Ceil)
-	if err != nil {
-		return ReplayEvent{}, 0, err
-	}
-	gross, err := quote(int64(p.side)*(price-p.entry), qty, money.HalfEven)
+	gross, fee, err := closingLeg(p.side, p.entry, price, qty, rate)
 	if err != nil {
 		return ReplayEvent{}, 0, err
 	}

@@ -99,4 +99,20 @@ func TestReplayPerpetualArchiveContract(t *testing.T) {
 	require.Equal(t, "funding", got.GetKind())
 	require.Equal(t, funding[1].SettledAt.UnixMilli(), got.GetAtUnixMs())
 	require.Equal(t, "9000000000", got.GetPrice().GetUnits())
+
+	req.RiskLimits = &labv1.PerpetualRiskLimits{
+		LossBudget: usdtP(10 * unit), LastFillAtStop: usdtP(95 * unit), MarkBuffer: ratioP(10_000),
+	}
+	_, err = client.ReplayPerpetual(ctx, connect.NewRequest(req))
+	require.Equal(t, connect.CodeInvalidArgument, code(err), "cannot combine a manual quantity with sizing")
+	req.Qty = nil
+	_, err = client.ReplayPerpetual(ctx, connect.NewRequest(req))
+	require.Equal(t, connect.CodeInvalidArgument, code(err), "a Last stop does not establish a Mark buffer")
+	req.StopBasis = labv1.PerpetualStopBasis_PERPETUAL_STOP_BASIS_MARK
+	sized, err := client.ReplayPerpetual(ctx, connect.NewRequest(req))
+	require.NoError(t, err)
+	require.Equal(t, "200000000", sized.Msg.GetRiskSize().GetQty().GetUnits())
+	require.Equal(t, "1000000000", sized.Msg.GetRiskSize().GetModeledLoss().GetUnits())
+	require.Equal(t, "9405000000", sized.Msg.GetRiskSize().GetBufferMark().GetUnits())
+	require.Equal(t, "200000000", sized.Msg.GetEvents()[0].GetQty().GetUnits())
 }

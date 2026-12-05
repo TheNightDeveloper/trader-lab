@@ -63,11 +63,31 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 		}
 		*field.value = n.V
 	}
-	qty := m.GetQty()
-	var err error
-	p.Qty, err = scaled(qty.GetUnits(), qty.GetScale(), instrument.Scale)
-	if err != nil || p.Qty <= 0 {
-		return nil, invalid("qty: positive BTC quantity is required")
+	var limits *perp.RiskLimits
+	if risk := m.GetRiskLimits(); risk != nil {
+		if m.GetQty() != nil || spec.Basis != perp.MarkStop {
+			return nil, invalid("risk_limits: use a Mark stop and omit qty")
+		}
+		loss, lossSet, err := usdtIn(risk.GetLossBudget(), "loss_budget")
+		if err != nil || !lossSet || loss.V <= 0 || loss.V > p.Account {
+			return nil, invalid("loss_budget: must be positive and no greater than account equity")
+		}
+		fill, fillSet, err := usdtIn(risk.GetLastFillAtStop(), "last_fill_at_stop")
+		if err != nil || !fillSet || fill.V <= 0 {
+			return nil, invalid("last_fill_at_stop: positive USDT price is required")
+		}
+		buffer, bufferSet, err := ratioIn(risk.GetMarkBuffer(), "mark_buffer")
+		if err != nil || !bufferSet || buffer <= 0 || buffer >= money.RatioOne {
+			return nil, invalid("mark_buffer: must be a fraction in (0, 1)")
+		}
+		limits = &perp.RiskLimits{LossBudget: loss.V, LastFillAtStop: fill.V, MarkBuffer: buffer}
+	} else {
+		qty := m.GetQty()
+		size, err := scaled(qty.GetUnits(), qty.GetScale(), instrument.Scale)
+		if err != nil || size <= 0 {
+			return nil, invalid("qty: positive BTC quantity is required")
+		}
+		p.Qty = size
 	}
 	p.Leverage = m.GetLeverage()
 	fee, present, err := ratioIn(m.GetFee(), "fee")
@@ -79,7 +99,7 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 		spec.ReduceAt = time.UnixMilli(reduction.GetAtUnixMs()).UTC()
 		q := reduction.GetQty()
 		spec.ReduceQty, err = scaled(q.GetUnits(), q.GetScale(), instrument.Scale)
-		if err != nil || spec.ReduceQty <= 0 || spec.ReduceQty >= p.Qty ||
+		if err != nil || spec.ReduceQty <= 0 || (limits == nil && spec.ReduceQty >= p.Qty) ||
 			!spec.ReduceAt.After(from) || !spec.ReduceAt.Before(until) ||
 			!spec.ReduceAt.Equal(spec.ReduceAt.Truncate(time.Minute)) {
 			return nil, invalid("reduction: expected a smaller quantity and a UTC minute within the open interval")
@@ -123,11 +143,29 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 	if err != nil {
 		return nil, err
 	}
+	if int64(len(rows)) != int64(until.Sub(from)/time.Minute) {
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("دادهٔ دقیقه‌ای بازه کامل نیست"))
+	}
 	bars := make([]perp.ReplayMinute, len(rows))
 	for i, b := range rows {
 		bars[i] = perp.ReplayMinute{
 			At: b.OpenTime, LastOpen: b.LastO, LastHigh: b.LastH, LastLow: b.LastL, LastClose: b.LastC,
 			MarkOpen: b.MarkO, MarkHigh: b.MarkH, MarkLow: b.MarkL,
+		}
+	}
+	var sizing *labv1.PerpetualRiskSize
+	if limits != nil {
+		p.Entry = bars[0].LastOpen
+		size, err := perp.SizeForStop(*p, bars[0].MarkOpen, spec.Stop, *limits, schedule)
+		if errors.Is(err, perp.ErrInput) || errors.Is(err, money.ErrOverflow) {
+			return nil, invalid(err.Error())
+		}
+		if err != nil {
+			return nil, reportErr(err)
+		}
+		p.Qty = size.Qty
+		sizing = &labv1.PerpetualRiskSize{
+			Qty: decP(size.Qty, instrument.Scale), ModeledLoss: usdtP(size.ModeledLoss), BufferMark: usdtP(size.BufferMark),
 		}
 	}
 	r, err := perp.Replay(spec, schedule, bars, funding)
@@ -142,7 +180,7 @@ func (h *Pnl) ReplayPerpetual(ctx context.Context, req *connect.Request[labv1.Re
 	}
 	out := &labv1.ReplayPerpetualResponse{
 		ArchiveId: archive.ID, FundingEvidenceId: m.GetFundingEvidenceId(),
-		ScheduleRevision: schedule.Revision(), Policy: perp.ReplayPolicy,
+		ScheduleRevision: schedule.Revision(), Policy: perp.ReplayPolicy, RiskSize: sizing,
 		EntryNotional: usdtP(r.EntryNotional), InitialMargin: usdtP(r.InitialMargin), FinalBalance: usdtP(r.FinalBalance),
 		Gross: usdtP(r.Gross), Fees: usdtP(r.Fees), Funding: usdtP(r.Funding), Deficit: usdtP(r.Deficit),
 	}

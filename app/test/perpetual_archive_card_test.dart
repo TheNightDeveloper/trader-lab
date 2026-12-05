@@ -195,10 +195,25 @@ void main() {
           untilUnixMs: end,
         ),
       ),
-      'ReplayPerpetual': (_) => ReplayPerpetualResponse(
+      'ReplayPerpetual': (input) => ReplayPerpetualResponse(
         scheduleRevision: 'margin-revision',
         policy: 'binance-usdm-isolated-minute/v1',
         finalBalance: Money(asset: 'USDT', units: '85000000000', scale: 8),
+        riskSize: (input as ReplayPerpetualRequest).hasRiskLimits()
+            ? PerpetualRiskSize(
+                qty: Decimal(units: '20000000', scale: 8),
+                modeledLoss: Money(
+                  asset: 'USDT',
+                  units: '1800000000',
+                  scale: 8,
+                ),
+                bufferMark: Money(
+                  asset: 'USDT',
+                  units: '3900000000000',
+                  scale: 8,
+                ),
+              )
+            : null,
         events: [
           PerpetualReplayEvent(
             kind: 'liquidation',
@@ -263,6 +278,25 @@ void main() {
     await enter('حد ضرر · USDT', '39000');
     expect(find.text('لیکوئیدیشن مدل‌شده'), findsNothing);
     expect(transport.calls['ReplayPerpetual'], hasLength(1));
+
+    final sizing = find.text('محاسبهٔ مقدار از بودجهٔ زیان');
+    await tester.ensureVisible(sizing);
+    await tester.tap(sizing);
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(submit).onPressed, isNull);
+    await enter('بودجهٔ زیان · USDT', '20');
+    await enter('خروج فرضی Last · USDT', '38800');
+    await tester.ensureVisible(submit);
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+    final sized =
+        transport.calls['ReplayPerpetual']!.last as ReplayPerpetualRequest;
+    expect(sized.hasQty(), isFalse);
+    expect(sized.stopBasis, PerpetualStopBasis.PERPETUAL_STOP_BASIS_MARK);
+    expect(sized.riskLimits.lossBudget.units, '2000000000');
+    expect(sized.riskLimits.markBuffer.units, '10000');
+    expect(find.text('زیان با خروج فرضی'), findsOneWidget);
+    expect(find.text('0.2 BTC'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

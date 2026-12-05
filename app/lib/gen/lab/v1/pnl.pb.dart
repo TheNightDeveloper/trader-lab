@@ -1603,6 +1603,7 @@ class ReplayPerpetualRequest extends $pb.GeneratedMessage {
     $0.Money? stop,
     PerpetualStopBasis? stopBasis,
     PerpetualReduction? reduction,
+    PerpetualRiskLimits? riskLimits,
   }) {
     final result = ReplayPerpetualRequest._();
     if (archiveId != null) result.archiveId = archiveId;
@@ -1617,6 +1618,7 @@ class ReplayPerpetualRequest extends $pb.GeneratedMessage {
     if (stop != null) result.stop = stop;
     if (stopBasis != null) result.stopBasis = stopBasis;
     if (reduction != null) result.reduction = reduction;
+    if (riskLimits != null) result.riskLimits = riskLimits;
     return result;
   }
 
@@ -1652,6 +1654,8 @@ class ReplayPerpetualRequest extends $pb.GeneratedMessage {
         enumValues: PerpetualStopBasis.values)
     ..aOM<PerpetualReduction>(12, _omitFieldNames ? '' : 'reduction',
         subBuilder: PerpetualReduction.$_createMessage)
+    ..aOM<PerpetualRiskLimits>(13, _omitFieldNames ? '' : 'riskLimits',
+        subBuilder: PerpetualRiskLimits.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1795,6 +1799,198 @@ class ReplayPerpetualRequest extends $pb.GeneratedMessage {
   void clearReduction() => $_clearField(12);
   @$pb.TagNumber(12)
   PerpetualReduction ensureReduction() => $_ensure(11);
+
+  @$pb.TagNumber(13)
+  PerpetualRiskLimits get riskLimits => $_getN(12);
+  @$pb.TagNumber(13)
+  set riskLimits(PerpetualRiskLimits value) => $_setField(13, value);
+  @$pb.TagNumber(13)
+  $core.bool hasRiskLimits() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearRiskLimits() => $_clearField(13);
+  @$pb.TagNumber(13)
+  PerpetualRiskLimits ensureRiskLimits() => $_ensure(12);
+}
+
+class PerpetualRiskLimits extends $pb.GeneratedMessage {
+  factory PerpetualRiskLimits({
+    $0.Money? lossBudget,
+    $0.Money? lastFillAtStop,
+    $0.Decimal? markBuffer,
+  }) {
+    final result = PerpetualRiskLimits._();
+    if (lossBudget != null) result.lossBudget = lossBudget;
+    if (lastFillAtStop != null) result.lastFillAtStop = lastFillAtStop;
+    if (markBuffer != null) result.markBuffer = markBuffer;
+    return result;
+  }
+
+  PerpetualRiskLimits._();
+
+  factory PerpetualRiskLimits.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualRiskLimits()..mergeFromBuffer(data, registry);
+  factory PerpetualRiskLimits.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualRiskLimits()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualRiskLimits',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualRiskLimits.$_createMessage)
+    ..aOM<$0.Money>(1, _omitFieldNames ? '' : 'lossBudget',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(2, _omitFieldNames ? '' : 'lastFillAtStop',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Decimal>(3, _omitFieldNames ? '' : 'markBuffer',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualRiskLimits clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualRiskLimits copyWith(void Function(PerpetualRiskLimits) updates) =>
+      super.copyWith((message) => updates(message as PerpetualRiskLimits))
+          as PerpetualRiskLimits;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use PerpetualRiskLimits() / PerpetualRiskLimits.new instead')
+  static PerpetualRiskLimits create() => PerpetualRiskLimits._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualRiskLimits._();
+  @$core.override
+  PerpetualRiskLimits createEmptyInstance() => PerpetualRiskLimits._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualRiskLimits getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PerpetualRiskLimits>(
+          PerpetualRiskLimits.$_createMessage);
+  static PerpetualRiskLimits? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.Money get lossBudget => $_getN(0);
+  @$pb.TagNumber(1)
+  set lossBudget($0.Money value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasLossBudget() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearLossBudget() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.Money ensureLossBudget() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $0.Money get lastFillAtStop => $_getN(1);
+  @$pb.TagNumber(2)
+  set lastFillAtStop($0.Money value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLastFillAtStop() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLastFillAtStop() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.Money ensureLastFillAtStop() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $0.Decimal get markBuffer => $_getN(2);
+  @$pb.TagNumber(3)
+  set markBuffer($0.Decimal value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMarkBuffer() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMarkBuffer() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.Decimal ensureMarkBuffer() => $_ensure(2);
+}
+
+class PerpetualRiskSize extends $pb.GeneratedMessage {
+  factory PerpetualRiskSize({
+    $0.Decimal? qty,
+    $0.Money? modeledLoss,
+    $0.Money? bufferMark,
+  }) {
+    final result = PerpetualRiskSize._();
+    if (qty != null) result.qty = qty;
+    if (modeledLoss != null) result.modeledLoss = modeledLoss;
+    if (bufferMark != null) result.bufferMark = bufferMark;
+    return result;
+  }
+
+  PerpetualRiskSize._();
+
+  factory PerpetualRiskSize.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualRiskSize()..mergeFromBuffer(data, registry);
+  factory PerpetualRiskSize.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualRiskSize()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualRiskSize',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualRiskSize.$_createMessage)
+    ..aOM<$0.Decimal>(1, _omitFieldNames ? '' : 'qty',
+        subBuilder: $0.Decimal.$_createMessage)
+    ..aOM<$0.Money>(2, _omitFieldNames ? '' : 'modeledLoss',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(3, _omitFieldNames ? '' : 'bufferMark',
+        subBuilder: $0.Money.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualRiskSize clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualRiskSize copyWith(void Function(PerpetualRiskSize) updates) =>
+      super.copyWith((message) => updates(message as PerpetualRiskSize))
+          as PerpetualRiskSize;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PerpetualRiskSize() / PerpetualRiskSize.new instead')
+  static PerpetualRiskSize create() => PerpetualRiskSize._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualRiskSize._();
+  @$core.override
+  PerpetualRiskSize createEmptyInstance() => PerpetualRiskSize._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualRiskSize getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PerpetualRiskSize>(
+          PerpetualRiskSize.$_createMessage);
+  static PerpetualRiskSize? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.Decimal get qty => $_getN(0);
+  @$pb.TagNumber(1)
+  set qty($0.Decimal value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasQty() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearQty() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.Decimal ensureQty() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $0.Money get modeledLoss => $_getN(1);
+  @$pb.TagNumber(2)
+  set modeledLoss($0.Money value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasModeledLoss() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearModeledLoss() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.Money ensureModeledLoss() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $0.Money get bufferMark => $_getN(2);
+  @$pb.TagNumber(3)
+  set bufferMark($0.Money value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasBufferMark() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearBufferMark() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.Money ensureBufferMark() => $_ensure(2);
 }
 
 class PerpetualReduction extends $pb.GeneratedMessage {
@@ -1883,6 +2079,7 @@ class ReplayPerpetualResponse extends $pb.GeneratedMessage {
     $0.Money? funding,
     $0.Money? deficit,
     $core.Iterable<PerpetualReplayEvent>? events,
+    PerpetualRiskSize? riskSize,
   }) {
     final result = ReplayPerpetualResponse._();
     if (archiveId != null) result.archiveId = archiveId;
@@ -1897,6 +2094,7 @@ class ReplayPerpetualResponse extends $pb.GeneratedMessage {
     if (funding != null) result.funding = funding;
     if (deficit != null) result.deficit = deficit;
     if (events != null) result.events.addAll(events);
+    if (riskSize != null) result.riskSize = riskSize;
     return result;
   }
 
@@ -1933,6 +2131,8 @@ class ReplayPerpetualResponse extends $pb.GeneratedMessage {
         subBuilder: $0.Money.$_createMessage)
     ..pPM<PerpetualReplayEvent>(12, _omitFieldNames ? '' : 'events',
         subBuilder: PerpetualReplayEvent.$_createMessage)
+    ..aOM<PerpetualRiskSize>(13, _omitFieldNames ? '' : 'riskSize',
+        subBuilder: PerpetualRiskSize.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2074,6 +2274,17 @@ class ReplayPerpetualResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(12)
   $pb.PbList<PerpetualReplayEvent> get events => $_getList(11);
+
+  @$pb.TagNumber(13)
+  PerpetualRiskSize get riskSize => $_getN(12);
+  @$pb.TagNumber(13)
+  set riskSize(PerpetualRiskSize value) => $_setField(13, value);
+  @$pb.TagNumber(13)
+  $core.bool hasRiskSize() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearRiskSize() => $_clearField(13);
+  @$pb.TagNumber(13)
+  PerpetualRiskSize ensureRiskSize() => $_ensure(12);
 }
 
 class PerpetualReplayEvent extends $pb.GeneratedMessage {

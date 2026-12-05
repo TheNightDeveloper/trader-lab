@@ -1372,6 +1372,28 @@ class L10nFa extends L10n {
   String get issueOutage => 'قطعی';
 
   @override
+  String get perpRiskSize => 'محاسبهٔ مقدار از بودجهٔ زیان';
+
+  @override
+  String get perpRiskHelp =>
+      'حد ضرر با Mark فعال می‌شود. قیمت فرضی خروج Last و کارمزد در برآورد زیان لحاظ می‌شوند. Funding و شکاف قیمت در بازپخش جداگانه اثر می‌گذارند.';
+
+  @override
+  String get perpRiskBudget => 'بودجهٔ زیان · USDT';
+
+  @override
+  String get perpRiskFill => 'خروج فرضی Last · USDT';
+
+  @override
+  String get perpRiskBuffer => 'فاصلهٔ ایمنی Mark · bps';
+
+  @override
+  String get perpRiskModeledLoss => 'زیان با خروج فرضی';
+
+  @override
+  String get perpRiskBufferMark => 'Mark پس از فاصلهٔ ایمنی';
+
+  @override
   String get perpReplayTitle => 'بازپخش موقعیت مشتقات';
 
   @override

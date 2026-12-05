@@ -716,3 +716,11 @@ exits. Intraminute exits without source timestamps are recorded at minute end.
 An uncovered close loss is recorded separately from free cash. The model
 produces a minute-based estimate because tick order, liquidity and venue
 liquidation execution are outside archive evidence.
+
+## ADR-076 Loss and liquidation buffer for perpetual replay sizing
+
+The hypothetical loss uses the user-specified adverse Last fill and both
+fees. A Mark stop and a separate adverse Mark buffer control liquidation
+distance. Use exact initial collateral in the buffer comparison to avoid
+accepting an oversized position through rounding. Actual replay cash flows
+use rounded margin, historical Funding and modeled fill prices.

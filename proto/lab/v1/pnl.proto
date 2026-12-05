@@ -149,6 +149,19 @@ message ReplayPerpetualRequest {
   Money stop = 10;
   PerpetualStopBasis stop_basis = 11;
   PerpetualReduction reduction = 12;
+  PerpetualRiskLimits risk_limits = 13; // alternative to qty; requires a Mark stop
+}
+
+message PerpetualRiskLimits {
+  Money loss_budget = 1;
+  Money last_fill_at_stop = 2;
+  Decimal mark_buffer = 3; // extra adverse price distance as a fraction of stop
+}
+
+message PerpetualRiskSize {
+  Decimal qty = 1;
+  Money modeled_loss = 2; // includes fees at assumed Last fill
+  Money buffer_mark = 3; // modeled maintenance stays below equity at this Mark
 }
 
 message PerpetualReduction {
@@ -169,6 +182,7 @@ message ReplayPerpetualResponse {
   Money funding = 10;
   Money deficit = 11; // uncovered isolated loss, never withdrawn from free balance
   repeated PerpetualReplayEvent events = 12;
+  PerpetualRiskSize risk_size = 13;
 }
 
 message PerpetualReplayEvent {

@@ -68,21 +68,12 @@ func Calculate(s Scenario) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	exit, err := quote(s.Exit, s.Qty, money.Ceil)
+	gross, exitFee, err := closingLeg(s.Side, s.Entry, s.Exit, s.Qty, s.Fee)
 	if err != nil {
 		return Result{}, err
 	}
-	r := Result{Notional: terms.notional, InitialMargin: terms.margin}
-	exitFee, err := s.Fee.Apply(exit, money.Ceil)
-	if err != nil {
-		return Result{}, err
-	}
+	r := Result{Notional: terms.notional, InitialMargin: terms.margin, Gross: gross}
 	r.Fees, err = money.AddInt64(terms.fee, exitFee)
-	if err != nil {
-		return Result{}, err
-	}
-	// Compute from the price difference once, so reversing side reverses gross P&L.
-	r.Gross, err = quote(int64(s.Side)*(s.Exit-s.Entry), s.Qty, money.HalfEven)
 	if err != nil {
 		return Result{}, err
 	}
@@ -108,4 +99,18 @@ func Calculate(s Scenario) (Result, error) {
 
 func quote(price, qty int64, mode money.Rounding) (int64, error) {
 	return money.MulScaled(price, instrument.Scale, qty, instrument.Scale, instrument.Scale, mode)
+}
+
+func closingLeg(side Side, entry, exit, qty int64, rate money.Ratio) (gross, fee int64, err error) {
+	notional, err := quote(exit, qty, money.Ceil)
+	if err != nil {
+		return 0, 0, err
+	}
+	fee, err = rate.Apply(notional, money.Ceil)
+	if err != nil {
+		return 0, 0, err
+	}
+	// Compute from the price difference once, so reversing side reverses gross P&L.
+	gross, err = quote(int64(side)*(exit-entry), qty, money.HalfEven)
+	return gross, fee, err
 }

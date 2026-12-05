@@ -2,6 +2,15 @@
 
 Update at the end of every session.
 
+## P5 Perpetual risk sizing (2026-12-06)
+
+The archive replay can size a position from an account loss budget, an
+assumed adverse Last fill and a Mark safety buffer beyond the stop.
+The engine finds the largest size that fits initial margin, entry tier
+leverage, fees, modeled loss and maintenance at the buffered Mark.
+The replay still applies the observed Last/Mark candles and signed Funding.
+The form starts at a 100 bps Mark buffer when this sizing mode is selected.
+
 ## P5 Isolated historical replay (2026-12-06)
 
 `PnlService.ReplayPerpetual` replays one Binance USDⓈ-M BTCUSDT position

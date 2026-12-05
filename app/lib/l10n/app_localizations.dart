@@ -2583,6 +2583,48 @@ abstract class L10n {
   /// **'قطعی'**
   String get issueOutage;
 
+  /// No description provided for @perpRiskSize.
+  ///
+  /// In fa, this message translates to:
+  /// **'محاسبهٔ مقدار از بودجهٔ زیان'**
+  String get perpRiskSize;
+
+  /// No description provided for @perpRiskHelp.
+  ///
+  /// In fa, this message translates to:
+  /// **'حد ضرر با Mark فعال می‌شود. قیمت فرضی خروج Last و کارمزد در برآورد زیان لحاظ می‌شوند. Funding و شکاف قیمت در بازپخش جداگانه اثر می‌گذارند.'**
+  String get perpRiskHelp;
+
+  /// No description provided for @perpRiskBudget.
+  ///
+  /// In fa, this message translates to:
+  /// **'بودجهٔ زیان · USDT'**
+  String get perpRiskBudget;
+
+  /// No description provided for @perpRiskFill.
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج فرضی Last · USDT'**
+  String get perpRiskFill;
+
+  /// No description provided for @perpRiskBuffer.
+  ///
+  /// In fa, this message translates to:
+  /// **'فاصلهٔ ایمنی Mark · bps'**
+  String get perpRiskBuffer;
+
+  /// No description provided for @perpRiskModeledLoss.
+  ///
+  /// In fa, this message translates to:
+  /// **'زیان با خروج فرضی'**
+  String get perpRiskModeledLoss;
+
+  /// No description provided for @perpRiskBufferMark.
+  ///
+  /// In fa, this message translates to:
+  /// **'Mark پس از فاصلهٔ ایمنی'**
+  String get perpRiskBufferMark;
+
   /// No description provided for @perpReplayTitle.
   ///
   /// In fa, this message translates to:

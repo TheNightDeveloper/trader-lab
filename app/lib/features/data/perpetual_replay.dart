@@ -26,6 +26,10 @@ class _PerpetualReplayState extends ConsumerState<_PerpetualReplay> {
   final _stop = TextEditingController();
   final _reduceAt = TextEditingController();
   final _reduceQty = TextEditingController();
+  final _lossBudget = TextEditingController();
+  final _stopFill = TextEditingController();
+  final _buffer = TextEditingController(text: '100');
+  bool _sizeByRisk = false;
   var _side = PerpetualSide.PERPETUAL_SIDE_LONG;
   var _basis = PerpetualStopBasis.PERPETUAL_STOP_BASIS_MARK;
   CancelableSignal? _pending;
@@ -48,6 +52,9 @@ class _PerpetualReplayState extends ConsumerState<_PerpetualReplay> {
       _stop,
       _reduceAt,
       _reduceQty,
+      _lossBudget,
+      _stopFill,
+      _buffer,
     ]) {
       field.dispose();
     }
@@ -65,7 +72,7 @@ class _PerpetualReplayState extends ConsumerState<_PerpetualReplay> {
   ReplayPerpetualRequest? get _input {
     final from = _utcMinute(_from.text);
     final until = _utcMinute(_until.text);
-    final qty = _positive(_qty.text);
+    final qty = _sizeByRisk ? null : _positive(_qty.text);
     final account = _positive(_account.text);
     final stop = _positive(_stop.text);
     final leverage = int.tryParse(_leverage.text.trim());
@@ -75,7 +82,7 @@ class _PerpetualReplayState extends ConsumerState<_PerpetualReplay> {
         from.isBefore(_archiveStart) ||
         until.isAfter(_archiveEnd) ||
         !until.isAfter(from) ||
-        qty == null ||
+        (!_sizeByRisk && qty == null) ||
         account == null ||
         stop == null ||
         leverage == null ||
@@ -87,6 +94,25 @@ class _PerpetualReplayState extends ConsumerState<_PerpetualReplay> {
       return null;
     }
 
+    PerpetualRiskLimits? limits;
+    if (_sizeByRisk) {
+      final loss = _positive(_lossBudget.text);
+      final fill = _positive(_stopFill.text);
+      final buffer = _decimal(_buffer.text, 2);
+      if (loss == null ||
+          loss > account ||
+          fill == null ||
+          buffer == null ||
+          buffer <= Decimal.zero ||
+          buffer >= Decimal.fromInt(10000)) {
+        return null;
+      }
+      limits = PerpetualRiskLimits(
+        lossBudget: usdtOut(loss),
+        lastFillAtStop: usdtOut(fill),
+        markBuffer: bpsOut(buffer),
+      );
+    }
     PerpetualReduction? reduction;
     if (_reduceAt.text.trim().isNotEmpty || _reduceQty.text.trim().isNotEmpty) {
       final at = _utcMinute(_reduceAt.text);
@@ -95,7 +121,7 @@ class _PerpetualReplayState extends ConsumerState<_PerpetualReplay> {
           size == null ||
           !at.isAfter(from) ||
           !at.isBefore(until) ||
-          size >= qty) {
+          (qty != null && size >= qty)) {
         return null;
       }
       reduction = PerpetualReduction(
@@ -109,13 +135,14 @@ class _PerpetualReplayState extends ConsumerState<_PerpetualReplay> {
       fromUnixMs: Int64(from.millisecondsSinceEpoch),
       untilUnixMs: Int64(until.millisecondsSinceEpoch),
       side: _side,
-      qty: decOut(qty, 8),
+      qty: qty == null ? null : decOut(qty, 8),
       accountEquity: usdtOut(account),
       leverage: leverage,
       fee: bpsOut(fee),
       stop: usdtOut(stop),
       stopBasis: _basis,
       reduction: reduction,
+      riskLimits: limits,
     );
   }
 
@@ -211,13 +238,38 @@ class _PerpetualReplayState extends ConsumerState<_PerpetualReplay> {
                 spacing: AppSpace.md,
                 runSpacing: AppSpace.sm,
                 children: [
-                  field(_qty, l.perpReplayQuantity),
+                  if (!_sizeByRisk) field(_qty, l.perpReplayQuantity),
                   field(_account, l.perpReplayAccount),
                   field(_leverage, l.perpReplayLeverage),
                   field(_fee, l.perpReplayFee),
                   field(_stop, l.perpReplayStop),
                 ],
               ),
+              SwitchListTile(
+                title: Text(l.perpRiskSize),
+                contentPadding: EdgeInsets.zero,
+                value: _sizeByRisk,
+                onChanged: busy
+                    ? null
+                    : (enabled) => _edit(() {
+                        _sizeByRisk = enabled;
+                        if (enabled) {
+                          _basis = PerpetualStopBasis.PERPETUAL_STOP_BASIS_MARK;
+                        }
+                      }),
+              ),
+              if (_sizeByRisk) ...[
+                Text(l.perpRiskHelp),
+                Wrap(
+                  spacing: AppSpace.md,
+                  runSpacing: AppSpace.sm,
+                  children: [
+                    field(_lossBudget, l.perpRiskBudget),
+                    field(_stopFill, l.perpRiskFill),
+                    field(_buffer, l.perpRiskBuffer),
+                  ],
+                ),
+              ],
               Text(l.perpReplayBasis),
               SegmentedButton<PerpetualStopBasis>(
                 segments: const [
@@ -231,7 +283,7 @@ class _PerpetualReplayState extends ConsumerState<_PerpetualReplay> {
                   ),
                 ],
                 selected: {_basis},
-                onSelectionChanged: busy
+                onSelectionChanged: busy || _sizeByRisk
                     ? null
                     : (v) => _edit(() => _basis = v.first),
               ),
@@ -332,6 +384,30 @@ class _ReplayResultState extends State<_ReplayResult> {
               ),
           ],
         ),
+        if (result.hasRiskSize())
+          StatGrid(
+            minWidth: 155,
+            children: [
+              StatCard(
+                label: l.perpReplayQuantity,
+                value: Num(decValue(result.riskSize.qty), unit: 'BTC'),
+              ),
+              StatCard(
+                label: l.perpRiskModeledLoss,
+                value: Num(
+                  moneyValue(result.riskSize.modeledLoss),
+                  unit: 'USDT',
+                ),
+              ),
+              StatCard(
+                label: l.perpRiskBufferMark,
+                value: Num(
+                  moneyValue(result.riskSize.bufferMark),
+                  unit: 'USDT',
+                ),
+              ),
+            ],
+          ),
         if (result.events.any((e) => e.stopAlsoTouched))
           WarningBanner(l.perpReplayBothTouched),
         Tooltip(
