@@ -40,4 +40,4 @@ cluster. With a file argument it restores that file (e.g. last night's backup).
 |---|---|---|
 | 2026-10-28 | live database, 8.8 MB | First run **failed**: `initdb` on Windows created a WIN1252 cluster and Persian text could not be restored. Fixed by creating the cluster and database as UTF8; documented above. |
 | 2026-10-28 | live database, 8.8 MB | **OK**: 30 tables restored, 4 datasets re-hashed and verified, user-action tables equal to the source (6 reports, 804 decisions, 402 trades, 19 attempts, 6 versions), 315,891 candles. |
-| 2026-12-06 | synthetic BTCUSDT perpetual month | **OK**: PostgreSQL restored 44,640 combined Last/Mark minute rows, 93 archive rates, 93 settlement marks and both version headers. The drill compared the restored row counts with the source. |
+| 2026-12-06 | synthetic BTCUSDT perpetual month | **OK**: PostgreSQL restored 44,640 combined Last/Mark minute rows, 93 archive rates, 93 settlement marks and both version headers. The drill compared the restored row counts with the source. A 168-hour replay returned the same serialized result hash, 23 events and a final balance of 999.31779 USDT before and after restore. |

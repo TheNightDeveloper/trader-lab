@@ -18,7 +18,6 @@ import '../../core/widgets/num.dart';
 import '../../gen/lab/v1/data.pb.dart';
 import '../../gen/lab/v1/pnl.pb.dart';
 import '../../l10n/app_localizations.dart';
-import 'data_providers.dart';
 
 part 'perpetual_replay.dart';
 
@@ -121,8 +120,9 @@ class _PerpetualArchiveCardState extends ConsumerState<PerpetualArchiveCard> {
       }
       if (mounted) ref.invalidate(_perpetualMonth(month));
     } catch (error) {
-      if (mounted)
+      if (mounted) {
         setState(() => _failure = (error: error, archiveId: archiveId));
+      }
     } finally {
       if (mounted) setState(() => _pending = null);
     }

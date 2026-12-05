@@ -80,8 +80,9 @@ void main() {
         return ImportPerpetualMonthResponse(archive: archive.archive);
       },
       'VerifyPerpetualFunding': (_) {
-        if (++verificationAttempts == 1)
+        if (++verificationAttempts == 1) {
           throw Exception('تاریخچه در دسترس نیست');
+        }
         return VerifyPerpetualFundingResponse(fundingEvidence: funding);
       },
     });
