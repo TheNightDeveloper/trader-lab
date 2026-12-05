@@ -976,6 +976,7 @@ class CalculatePerpetualRequest extends $pb.GeneratedMessage {
     $core.int? leverage,
     $0.Decimal? fee,
     $0.Money? funding,
+    PerpetualMarkScenario? markScenario,
   }) {
     final result = CalculatePerpetualRequest._();
     if (side != null) result.side = side;
@@ -986,6 +987,7 @@ class CalculatePerpetualRequest extends $pb.GeneratedMessage {
     if (leverage != null) result.leverage = leverage;
     if (fee != null) result.fee = fee;
     if (funding != null) result.funding = funding;
+    if (markScenario != null) result.markScenario = markScenario;
     return result;
   }
 
@@ -1017,6 +1019,8 @@ class CalculatePerpetualRequest extends $pb.GeneratedMessage {
         subBuilder: $0.Decimal.$_createMessage)
     ..aOM<$0.Money>(8, _omitFieldNames ? '' : 'funding',
         subBuilder: $0.Money.$_createMessage)
+    ..aOM<PerpetualMarkScenario>(9, _omitFieldNames ? '' : 'markScenario',
+        subBuilder: PerpetualMarkScenario.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1128,6 +1132,17 @@ class CalculatePerpetualRequest extends $pb.GeneratedMessage {
   void clearFunding() => $_clearField(8);
   @$pb.TagNumber(8)
   $0.Money ensureFunding() => $_ensure(7);
+
+  @$pb.TagNumber(9)
+  PerpetualMarkScenario get markScenario => $_getN(8);
+  @$pb.TagNumber(9)
+  set markScenario(PerpetualMarkScenario value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasMarkScenario() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearMarkScenario() => $_clearField(9);
+  @$pb.TagNumber(9)
+  PerpetualMarkScenario ensureMarkScenario() => $_ensure(8);
 }
 
 class CalculatePerpetualResponse extends $pb.GeneratedMessage {
@@ -1140,6 +1155,7 @@ class CalculatePerpetualResponse extends $pb.GeneratedMessage {
     $0.Money? net,
     $0.Decimal? marginRoi,
     $0.Decimal? accountReturn,
+    PerpetualMarkAssessment? markAssessment,
   }) {
     final result = CalculatePerpetualResponse._();
     if (entryNotional != null) result.entryNotional = entryNotional;
@@ -1150,6 +1166,7 @@ class CalculatePerpetualResponse extends $pb.GeneratedMessage {
     if (net != null) result.net = net;
     if (marginRoi != null) result.marginRoi = marginRoi;
     if (accountReturn != null) result.accountReturn = accountReturn;
+    if (markAssessment != null) result.markAssessment = markAssessment;
     return result;
   }
 
@@ -1182,6 +1199,8 @@ class CalculatePerpetualResponse extends $pb.GeneratedMessage {
         subBuilder: $0.Decimal.$_createMessage)
     ..aOM<$0.Decimal>(8, _omitFieldNames ? '' : 'accountReturn',
         subBuilder: $0.Decimal.$_createMessage)
+    ..aOM<PerpetualMarkAssessment>(9, _omitFieldNames ? '' : 'markAssessment',
+        subBuilder: PerpetualMarkAssessment.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1298,6 +1317,276 @@ class CalculatePerpetualResponse extends $pb.GeneratedMessage {
   void clearAccountReturn() => $_clearField(8);
   @$pb.TagNumber(8)
   $0.Decimal ensureAccountReturn() => $_ensure(7);
+
+  @$pb.TagNumber(9)
+  PerpetualMarkAssessment get markAssessment => $_getN(8);
+  @$pb.TagNumber(9)
+  set markAssessment(PerpetualMarkAssessment value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasMarkAssessment() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearMarkAssessment() => $_clearField(9);
+  @$pb.TagNumber(9)
+  PerpetualMarkAssessment ensureMarkAssessment() => $_ensure(8);
+}
+
+class PerpetualMarkScenario extends $pb.GeneratedMessage {
+  factory PerpetualMarkScenario({
+    $core.String? openedOnUtc,
+    $0.Money? mark,
+    $0.Money? isolatedFunding,
+  }) {
+    final result = PerpetualMarkScenario._();
+    if (openedOnUtc != null) result.openedOnUtc = openedOnUtc;
+    if (mark != null) result.mark = mark;
+    if (isolatedFunding != null) result.isolatedFunding = isolatedFunding;
+    return result;
+  }
+
+  PerpetualMarkScenario._();
+
+  factory PerpetualMarkScenario.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualMarkScenario()..mergeFromBuffer(data, registry);
+  factory PerpetualMarkScenario.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualMarkScenario()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualMarkScenario',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualMarkScenario.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'openedOnUtc')
+    ..aOM<$0.Money>(2, _omitFieldNames ? '' : 'mark',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(3, _omitFieldNames ? '' : 'isolatedFunding',
+        subBuilder: $0.Money.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualMarkScenario clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualMarkScenario copyWith(
+          void Function(PerpetualMarkScenario) updates) =>
+      super.copyWith((message) => updates(message as PerpetualMarkScenario))
+          as PerpetualMarkScenario;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PerpetualMarkScenario() / PerpetualMarkScenario.new instead')
+  static PerpetualMarkScenario create() => PerpetualMarkScenario._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualMarkScenario._();
+  @$core.override
+  PerpetualMarkScenario createEmptyInstance() => PerpetualMarkScenario._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualMarkScenario getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PerpetualMarkScenario>(
+          PerpetualMarkScenario.$_createMessage);
+  static PerpetualMarkScenario? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get openedOnUtc => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set openedOnUtc($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOpenedOnUtc() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOpenedOnUtc() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $0.Money get mark => $_getN(1);
+  @$pb.TagNumber(2)
+  set mark($0.Money value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMark() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMark() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.Money ensureMark() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $0.Money get isolatedFunding => $_getN(2);
+  @$pb.TagNumber(3)
+  set isolatedFunding($0.Money value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasIsolatedFunding() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearIsolatedFunding() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.Money ensureIsolatedFunding() => $_ensure(2);
+}
+
+class PerpetualMarkAssessment extends $pb.GeneratedMessage {
+  factory PerpetualMarkAssessment({
+    $core.String? scheduleRevision,
+    $core.String? policy,
+    $0.Money? collateral,
+    $0.Money? equityAtMark,
+    $0.Money? maintenanceMargin,
+    $core.bool? triggered,
+    $0.Money? triggerMark,
+    $0.Money? freeAfterOpen,
+    $core.String? unavailableReason,
+  }) {
+    final result = PerpetualMarkAssessment._();
+    if (scheduleRevision != null) result.scheduleRevision = scheduleRevision;
+    if (policy != null) result.policy = policy;
+    if (collateral != null) result.collateral = collateral;
+    if (equityAtMark != null) result.equityAtMark = equityAtMark;
+    if (maintenanceMargin != null) result.maintenanceMargin = maintenanceMargin;
+    if (triggered != null) result.triggered = triggered;
+    if (triggerMark != null) result.triggerMark = triggerMark;
+    if (freeAfterOpen != null) result.freeAfterOpen = freeAfterOpen;
+    if (unavailableReason != null) result.unavailableReason = unavailableReason;
+    return result;
+  }
+
+  PerpetualMarkAssessment._();
+
+  factory PerpetualMarkAssessment.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualMarkAssessment()..mergeFromBuffer(data, registry);
+  factory PerpetualMarkAssessment.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualMarkAssessment()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualMarkAssessment',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualMarkAssessment.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'scheduleRevision')
+    ..aOS(2, _omitFieldNames ? '' : 'policy')
+    ..aOM<$0.Money>(3, _omitFieldNames ? '' : 'collateral',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(4, _omitFieldNames ? '' : 'equityAtMark',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(5, _omitFieldNames ? '' : 'maintenanceMargin',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOB(6, _omitFieldNames ? '' : 'triggered')
+    ..aOM<$0.Money>(7, _omitFieldNames ? '' : 'triggerMark',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOM<$0.Money>(8, _omitFieldNames ? '' : 'freeAfterOpen',
+        subBuilder: $0.Money.$_createMessage)
+    ..aOS(9, _omitFieldNames ? '' : 'unavailableReason')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualMarkAssessment clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualMarkAssessment copyWith(
+          void Function(PerpetualMarkAssessment) updates) =>
+      super.copyWith((message) => updates(message as PerpetualMarkAssessment))
+          as PerpetualMarkAssessment;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PerpetualMarkAssessment() / PerpetualMarkAssessment.new instead')
+  static PerpetualMarkAssessment create() => PerpetualMarkAssessment._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualMarkAssessment._();
+  @$core.override
+  PerpetualMarkAssessment createEmptyInstance() => PerpetualMarkAssessment._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualMarkAssessment getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PerpetualMarkAssessment>(
+          PerpetualMarkAssessment.$_createMessage);
+  static PerpetualMarkAssessment? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get scheduleRevision => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set scheduleRevision($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasScheduleRevision() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearScheduleRevision() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get policy => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set policy($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPolicy() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPolicy() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $0.Money get collateral => $_getN(2);
+  @$pb.TagNumber(3)
+  set collateral($0.Money value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCollateral() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCollateral() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $0.Money ensureCollateral() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $0.Money get equityAtMark => $_getN(3);
+  @$pb.TagNumber(4)
+  set equityAtMark($0.Money value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEquityAtMark() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEquityAtMark() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $0.Money ensureEquityAtMark() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  $0.Money get maintenanceMargin => $_getN(4);
+  @$pb.TagNumber(5)
+  set maintenanceMargin($0.Money value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMaintenanceMargin() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMaintenanceMargin() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $0.Money ensureMaintenanceMargin() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  $core.bool get triggered => $_getBF(5);
+  @$pb.TagNumber(6)
+  set triggered($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasTriggered() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearTriggered() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $0.Money get triggerMark => $_getN(6);
+  @$pb.TagNumber(7)
+  set triggerMark($0.Money value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasTriggerMark() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearTriggerMark() => $_clearField(7);
+  @$pb.TagNumber(7)
+  $0.Money ensureTriggerMark() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $0.Money get freeAfterOpen => $_getN(7);
+  @$pb.TagNumber(8)
+  set freeAfterOpen($0.Money value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasFreeAfterOpen() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearFreeAfterOpen() => $_clearField(8);
+  @$pb.TagNumber(8)
+  $0.Money ensureFreeAfterOpen() => $_ensure(7);
+
+  @$pb.TagNumber(9)
+  $core.String get unavailableReason => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set unavailableReason($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasUnavailableReason() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearUnavailableReason() => $_clearField(9);
 }
 
 /// PnlService: what-if on a recorded run, and a single-trade calculator. Both use

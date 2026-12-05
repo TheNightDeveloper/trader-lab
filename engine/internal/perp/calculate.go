@@ -33,12 +33,38 @@ type Result struct {
 	MarginROI, AccountReturn money.Ratio
 }
 
-func Calculate(s Scenario) (Result, error) {
-	if (s.Side != Long && s.Side != Short) || s.Entry <= 0 || s.Exit <= 0 ||
+type openingTerms struct {
+	notional, margin, fee int64
+}
+
+func (s Scenario) opening() (openingTerms, error) {
+	if (s.Side != Long && s.Side != Short) || s.Entry <= 0 ||
 		s.Qty <= 0 || s.Account <= 0 || s.Leverage <= 0 || s.Fee < 0 || s.Fee >= money.RatioOne {
-		return Result{}, ErrInput
+		return openingTerms{}, ErrInput
 	}
 	entry, err := quote(s.Entry, s.Qty, money.Ceil)
+	if err != nil {
+		return openingTerms{}, err
+	}
+	margin, err := money.MulDiv(entry, 1, int64(s.Leverage), money.Ceil)
+	if err != nil {
+		return openingTerms{}, err
+	}
+	fee, err := s.Fee.Apply(entry, money.Ceil)
+	if err != nil {
+		return openingTerms{}, err
+	}
+	if margin > s.Account || fee > s.Account-margin {
+		return openingTerms{}, errors.Join(ErrInput, errors.New("account equity must cover initial margin and entry fee"))
+	}
+	return openingTerms{entry, margin, fee}, nil
+}
+
+func Calculate(s Scenario) (Result, error) {
+	if s.Exit <= 0 {
+		return Result{}, ErrInput
+	}
+	terms, err := s.opening()
 	if err != nil {
 		return Result{}, err
 	}
@@ -46,23 +72,12 @@ func Calculate(s Scenario) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	r := Result{Notional: entry}
-	r.InitialMargin, err = money.MulDiv(entry, 1, int64(s.Leverage), money.Ceil)
-	if err != nil {
-		return Result{}, err
-	}
-	entryFee, err := s.Fee.Apply(entry, money.Ceil)
-	if err != nil {
-		return Result{}, err
-	}
-	if r.InitialMargin > s.Account || entryFee > s.Account-r.InitialMargin {
-		return Result{}, errors.Join(ErrInput, errors.New("account equity must cover initial margin and entry fee"))
-	}
+	r := Result{Notional: terms.notional, InitialMargin: terms.margin}
 	exitFee, err := s.Fee.Apply(exit, money.Ceil)
 	if err != nil {
 		return Result{}, err
 	}
-	r.Fees, err = money.AddInt64(entryFee, exitFee)
+	r.Fees, err = money.AddInt64(terms.fee, exitFee)
 	if err != nil {
 		return Result{}, err
 	}

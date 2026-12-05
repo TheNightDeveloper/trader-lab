@@ -422,6 +422,14 @@ const CalculatePerpetualRequest$json = {
       '6': '.lab.v1.Money',
       '10': 'funding'
     },
+    {
+      '1': 'mark_scenario',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualMarkScenario',
+      '10': 'markScenario'
+    },
   ],
 };
 
@@ -433,7 +441,8 @@ final $typed_data.Uint8List calculatePerpetualRequestDescriptor = $convert.base6
     'VjaW1hbFIDcXR5EjQKDmFjY291bnRfZXF1aXR5GAUgASgLMg0ubGFiLnYxLk1vbmV5Ug1hY2Nv'
     'dW50RXF1aXR5EhoKCGxldmVyYWdlGAYgASgFUghsZXZlcmFnZRIhCgNmZWUYByABKAsyDy5sYW'
     'IudjEuRGVjaW1hbFIDZmVlEicKB2Z1bmRpbmcYCCABKAsyDS5sYWIudjEuTW9uZXlSB2Z1bmRp'
-    'bmc=');
+    'bmcSQgoNbWFya19zY2VuYXJpbxgJIAEoCzIdLmxhYi52MS5QZXJwZXR1YWxNYXJrU2NlbmFyaW'
+    '9SDG1hcmtTY2VuYXJpbw==');
 
 @$core.Deprecated('Use calculatePerpetualResponseDescriptor instead')
 const CalculatePerpetualResponse$json = {
@@ -489,6 +498,14 @@ const CalculatePerpetualResponse$json = {
       '6': '.lab.v1.Decimal',
       '10': 'accountReturn'
     },
+    {
+      '1': 'mark_assessment',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualMarkAssessment',
+      '10': 'markAssessment'
+    },
   ],
 };
 
@@ -500,7 +517,106 @@ final $typed_data.Uint8List calculatePerpetualResponseDescriptor = $convert.base
     'IFZ3Jvc3MSIQoEZmVlcxgEIAEoCzINLmxhYi52MS5Nb25leVIEZmVlcxInCgdmdW5kaW5nGAUg'
     'ASgLMg0ubGFiLnYxLk1vbmV5UgdmdW5kaW5nEh8KA25ldBgGIAEoCzINLmxhYi52MS5Nb25leV'
     'IDbmV0Ei4KCm1hcmdpbl9yb2kYByABKAsyDy5sYWIudjEuRGVjaW1hbFIJbWFyZ2luUm9pEjYK'
-    'DmFjY291bnRfcmV0dXJuGAggASgLMg8ubGFiLnYxLkRlY2ltYWxSDWFjY291bnRSZXR1cm4=');
+    'DmFjY291bnRfcmV0dXJuGAggASgLMg8ubGFiLnYxLkRlY2ltYWxSDWFjY291bnRSZXR1cm4SSA'
+    'oPbWFya19hc3Nlc3NtZW50GAkgASgLMh8ubGFiLnYxLlBlcnBldHVhbE1hcmtBc3Nlc3NtZW50'
+    'Ug5tYXJrQXNzZXNzbWVudA==');
+
+@$core.Deprecated('Use perpetualMarkScenarioDescriptor instead')
+const PerpetualMarkScenario$json = {
+  '1': 'PerpetualMarkScenario',
+  '2': [
+    {'1': 'opened_on_utc', '3': 1, '4': 1, '5': 9, '10': 'openedOnUtc'},
+    {'1': 'mark', '3': 2, '4': 1, '5': 11, '6': '.lab.v1.Money', '10': 'mark'},
+    {
+      '1': 'isolated_funding',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'isolatedFunding'
+    },
+  ],
+};
+
+/// Descriptor for `PerpetualMarkScenario`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualMarkScenarioDescriptor = $convert.base64Decode(
+    'ChVQZXJwZXR1YWxNYXJrU2NlbmFyaW8SIgoNb3BlbmVkX29uX3V0YxgBIAEoCVILb3BlbmVkT2'
+    '5VdGMSIQoEbWFyaxgCIAEoCzINLmxhYi52MS5Nb25leVIEbWFyaxI4ChBpc29sYXRlZF9mdW5k'
+    'aW5nGAMgASgLMg0ubGFiLnYxLk1vbmV5Ug9pc29sYXRlZEZ1bmRpbmc=');
+
+@$core.Deprecated('Use perpetualMarkAssessmentDescriptor instead')
+const PerpetualMarkAssessment$json = {
+  '1': 'PerpetualMarkAssessment',
+  '2': [
+    {
+      '1': 'schedule_revision',
+      '3': 1,
+      '4': 1,
+      '5': 9,
+      '10': 'scheduleRevision'
+    },
+    {'1': 'policy', '3': 2, '4': 1, '5': 9, '10': 'policy'},
+    {
+      '1': 'collateral',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'collateral'
+    },
+    {
+      '1': 'equity_at_mark',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'equityAtMark'
+    },
+    {
+      '1': 'maintenance_margin',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'maintenanceMargin'
+    },
+    {'1': 'triggered', '3': 6, '4': 1, '5': 8, '10': 'triggered'},
+    {
+      '1': 'trigger_mark',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'triggerMark'
+    },
+    {
+      '1': 'free_after_open',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'freeAfterOpen'
+    },
+    {
+      '1': 'unavailable_reason',
+      '3': 9,
+      '4': 1,
+      '5': 9,
+      '10': 'unavailableReason'
+    },
+  ],
+};
+
+/// Descriptor for `PerpetualMarkAssessment`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualMarkAssessmentDescriptor = $convert.base64Decode(
+    'ChdQZXJwZXR1YWxNYXJrQXNzZXNzbWVudBIrChFzY2hlZHVsZV9yZXZpc2lvbhgBIAEoCVIQc2'
+    'NoZWR1bGVSZXZpc2lvbhIWCgZwb2xpY3kYAiABKAlSBnBvbGljeRItCgpjb2xsYXRlcmFsGAMg'
+    'ASgLMg0ubGFiLnYxLk1vbmV5Ugpjb2xsYXRlcmFsEjMKDmVxdWl0eV9hdF9tYXJrGAQgASgLMg'
+    '0ubGFiLnYxLk1vbmV5UgxlcXVpdHlBdE1hcmsSPAoSbWFpbnRlbmFuY2VfbWFyZ2luGAUgASgL'
+    'Mg0ubGFiLnYxLk1vbmV5UhFtYWludGVuYW5jZU1hcmdpbhIcCgl0cmlnZ2VyZWQYBiABKAhSCX'
+    'RyaWdnZXJlZBIwCgx0cmlnZ2VyX21hcmsYByABKAsyDS5sYWIudjEuTW9uZXlSC3RyaWdnZXJN'
+    'YXJrEjUKD2ZyZWVfYWZ0ZXJfb3BlbhgIIAEoCzINLmxhYi52MS5Nb25leVINZnJlZUFmdGVyT3'
+    'BlbhItChJ1bmF2YWlsYWJsZV9yZWFzb24YCSABKAlSEXVuYXZhaWxhYmxlUmVhc29u');
 
 const $core.Map<$core.String, $core.dynamic> PnlServiceBase$json = {
   '1': 'PnlService',
@@ -538,7 +654,9 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
   '.lab.v1.CalculateTradeResponse': CalculateTradeResponse$json,
   '.lab.v1.TradeLeg': TradeLeg$json,
   '.lab.v1.CalculatePerpetualRequest': CalculatePerpetualRequest$json,
+  '.lab.v1.PerpetualMarkScenario': PerpetualMarkScenario$json,
   '.lab.v1.CalculatePerpetualResponse': CalculatePerpetualResponse$json,
+  '.lab.v1.PerpetualMarkAssessment': PerpetualMarkAssessment$json,
 };
 
 /// Descriptor for `PnlService`. Decode as a `google.protobuf.ServiceDescriptorProto`.

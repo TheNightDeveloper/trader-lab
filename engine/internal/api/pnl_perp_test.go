@@ -58,3 +58,51 @@ func TestCalculatePerpetualContract(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, "900000000", debit.Msg.GetNet().GetUnits())
 }
+
+func TestCalculatePerpetualMarkAssessment(t *testing.T) {
+	h := &Pnl{}
+	ctx := t.Context()
+	req := &labv1.CalculatePerpetualRequest{
+		Side: labv1.PerpetualSide_PERPETUAL_SIDE_LONG, Leverage: 2,
+		Entry: usdtP(100 * paperTestUnit), Exit: usdtP(110 * paperTestUnit),
+		Qty: decP(1, 0), AccountEquity: usdtP(500 * paperTestUnit),
+		Funding: usdtP(paperTestUnit),
+		MarkScenario: &labv1.PerpetualMarkScenario{
+			OpenedOnUtc: "2024-01-31", Mark: usdtP(50 * paperTestUnit), IsolatedFunding: usdtP(-paperTestUnit),
+		},
+	}
+	res, err := h.CalculatePerpetual(ctx, connect.NewRequest(req))
+	require.NoError(t, err)
+	require.Equal(t, "1100000000", res.Msg.GetNet().GetUnits())
+	at := res.Msg.GetMarkAssessment()
+	require.Len(t, at.GetScheduleRevision(), 64)
+	require.NotEmpty(t, at.GetPolicy())
+	require.Equal(t, "4900000000", at.GetCollateral().GetUnits())
+	require.Equal(t, "-100000000", at.GetEquityAtMark().GetUnits())
+	require.Equal(t, "20000000", at.GetMaintenanceMargin().GetUnits())
+	require.True(t, at.GetTriggered())
+	require.NotNil(t, at.GetTriggerMark())
+
+	req.MarkScenario.OpenedOnUtc = "2024-02-01"
+	res, err = h.CalculatePerpetual(ctx, connect.NewRequest(req))
+	require.NoError(t, err)
+	require.Equal(t, "1100000000", res.Msg.GetNet().GetUnits())
+	require.NotEmpty(t, res.Msg.GetMarkAssessment().GetUnavailableReason())
+	require.Nil(t, res.Msg.GetMarkAssessment().GetEquityAtMark())
+
+	req.MarkScenario.OpenedOnUtc = "2024-02-30"
+	_, err = h.CalculatePerpetual(ctx, connect.NewRequest(req))
+	require.Equal(t, connect.CodeInvalidArgument, connect.CodeOf(err))
+
+	req.MarkScenario.OpenedOnUtc = "2024-01-01"
+	req.MarkScenario.IsolatedFunding = &labv1.Money{}
+	_, err = h.CalculatePerpetual(ctx, connect.NewRequest(req))
+	require.Equal(t, connect.CodeInvalidArgument, connect.CodeOf(err))
+
+	req.MarkScenario.IsolatedFunding = nil
+	req.Leverage = 126
+	res, err = h.CalculatePerpetual(ctx, connect.NewRequest(req))
+	require.NoError(t, err)
+	require.NotEmpty(t, res.Msg.GetMarkAssessment().GetUnavailableReason())
+	require.Nil(t, res.Msg.GetMarkAssessment().GetTriggerMark())
+}

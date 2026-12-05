@@ -39,19 +39,27 @@ func (s MarginSchedule) Tiers() []MarginTier { return slices.Clone(s.tiers) }
 // Maintenance calculates the requirement for a nonnegative mark notional.
 // Rounding upward to one minor unit keeps the requirement conservative.
 func (s MarginSchedule) Maintenance(notional int64) (int64, error) {
+	tier, err := s.tierFor(notional)
+	if err != nil {
+		return 0, err
+	}
+	gross, err := tier.Rate.Apply(notional, money.Ceil)
+	if err != nil {
+		return 0, err
+	}
+	return money.SubInt64(gross, tier.deduction)
+}
+
+func (s MarginSchedule) tierFor(notional int64) (MarginTier, error) {
 	if notional < 0 {
-		return 0, ErrMarginNotional
+		return MarginTier{}, ErrMarginNotional
 	}
 	for _, tier := range s.tiers {
 		if notional <= tier.NotionalCap {
-			gross, err := tier.Rate.Apply(notional, money.Ceil)
-			if err != nil {
-				return 0, err
-			}
-			return money.SubInt64(gross, tier.deduction)
+			return tier, nil
 		}
 	}
-	return 0, ErrMarginNotional
+	return MarginTier{}, ErrMarginNotional
 }
 
 // HistoricalMarginSchedule requires coverage for the entire half-open interval.

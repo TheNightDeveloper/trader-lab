@@ -96,6 +96,7 @@ message CalculatePerpetualRequest {
   int32 leverage = 6;
   Decimal fee = 7; // same rate on each leg
   Money funding = 8; // signed net cash flow, positive when received
+  PerpetualMarkScenario mark_scenario = 9;
 }
 
 message CalculatePerpetualResponse {
@@ -107,4 +108,23 @@ message CalculatePerpetualResponse {
   Money net = 6;
   Decimal margin_roi = 7; // net / initial_margin
   Decimal account_return = 8; // net / account_equity
+  PerpetualMarkAssessment mark_assessment = 9;
+}
+
+message PerpetualMarkScenario {
+  string opened_on_utc = 1; // YYYY-MM-DD, selects the BTCUSDT historical entry schedule
+  Money mark = 2; // assumed Mark price, USDT per base unit
+  Money isolated_funding = 3; // signed cash flow already applied to this isolated wallet
+}
+
+message PerpetualMarkAssessment {
+  string schedule_revision = 1;
+  string policy = 2;
+  Money collateral = 3;
+  Money equity_at_mark = 4;
+  Money maintenance_margin = 5;
+  bool triggered = 6;
+  Money trigger_mark = 7; // absent if there is no crossing in the supported price range
+  Money free_after_open = 8;
+  string unavailable_reason = 9; // populated instead of an assessment
 }

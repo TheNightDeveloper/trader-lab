@@ -21,8 +21,9 @@ Source of truth for every number the engine reports. Start from IMPLEMENTATION_P
 - Margin ROI divides net P&L by initial margin. Account return divides the same
   net P&L by starting account equity. Both fractions round half-even to six
   decimals. At fixed quantity, changing leverage changes the margin denominator.
-- The scenario uses fixed fill prices supplied by the user. It assumes the
-  position stays open until the given exit and provides no liquidation estimate.
+- The scenario uses fixed fill prices supplied by the user and assumes the
+  position stays open until the given exit. The optional Mark assessment uses
+  its own price and Funding inputs.
 - Tests: `perp/TestGoldenCalculate`, `perp/TestPricePnLDoesNotDependOnLeverage`.
 
 ### Historical perpetual maintenance margin (P5)
@@ -37,6 +38,23 @@ Source of truth for every number the engine reports. Start from IMPLEMENTATION_P
   maintenance at each cap uses the same engine calculation.
 - `perp/TestHistoricalMarginScheduleRequiresFullCoverage` and
   `perp/TestMaintenanceMarginMatchesBracketBoundaries` cover these rules.
+
+### Isolated position at Mark (P5)
+
+- Free cash after opening is account equity minus initial margin and entry
+  fee. Isolated collateral is reserved initial margin plus signed Funding
+  already applied to the isolated wallet.
+- Isolated equity equals collateral plus quantity × (Mark − entry) ×
+  direction. Maintenance uses the exact Mark notional and its historical
+  tier. Display equity rounds down and maintenance rounds up to 10⁻⁸ USDT.
+  The trigger uses the unrounded comparison of equity ≤ maintenance.
+- The trigger estimate is the highest breached Mark for Long or the lowest
+  breached Mark for Short, in increments of 10⁻⁸ USDT. It is absent when
+  there is no crossing in the supported price range.
+- `perp/TestIsolatedMarksCrossAtAdversePrice` covers Long, Short and a
+  crossing in a different tier. Funding and cash conservation are covered by
+  `perp/TestIsolatedFundingAndTierLimits` and
+  `perp/TestIsolatedOpeningAndFundingConserveCash`.
 
 ## Valuation and display (M1)
 

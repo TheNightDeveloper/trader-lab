@@ -683,3 +683,18 @@ The engine derives maintenance deductions at the tier boundaries using the
 [Binance maintenance formula](https://www.binance.com/en-AU/support/faq/detail/b3c689c1f50a44cabb3a84e663b81d93).
 Archives outside the reviewed interval do not get a tier schedule from this
 catalog. Retain previous content revisions when adding historical windows.
+
+## ADR-074 Version the isolated Mark liquidation check
+
+The optional BTCUSDT Mark scenario selects the January 2024 margin revision
+using the opening UTC date. One isolated position reserves initial margin
+and debits the entry fee from free cash. The signed cash flow already
+allocated to that position's isolated wallet changes its collateral.
+The existing exit P&L scenario retains its separately supplied Funding.
+
+The `binance-usdm-isolated-mark/v1` policy compares exact isolated equity
+against maintenance at the Mark-derived tier. It triggers at equality and
+reports the first breached price on the adverse side at quote scale 8,
+within the schedule's notional coverage. The result is a trigger estimate.
+Execution, liquidation fees and a sequence of market events require a replay
+or execution policy of their own.
