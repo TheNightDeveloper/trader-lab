@@ -1372,6 +1372,102 @@ class L10nFa extends L10n {
   String get issueOutage => 'قطعی';
 
   @override
+  String get perpReplayTitle => 'بازپخش موقعیت مشتقات';
+
+  @override
+  String get perpReplayEstimate =>
+      'برآورد تک‌موقعیتی ایزوله با کندل دقیقه‌ای. اگر Mark به آستانهٔ لیکوئیدیشن و قیمت به حد ضرر در یک دقیقه برسند، لیکوئیدیشن در اولویت است. اجرا و قیمت خروج واقعی ممکن است متفاوت باشند.';
+
+  @override
+  String get perpReplayFrom => 'ورود · UTC';
+
+  @override
+  String get perpReplayUntil => 'پایان بازه · UTC';
+
+  @override
+  String get perpReplayQuantity => 'مقدار BTC';
+
+  @override
+  String get perpReplayAccount => 'موجودی · USDT';
+
+  @override
+  String get perpReplayLeverage => 'اهرم';
+
+  @override
+  String get perpReplayFee => 'کارمزد هر سمت · bps';
+
+  @override
+  String get perpReplayStop => 'حد ضرر · USDT';
+
+  @override
+  String get perpReplayBasis => 'مبنای فعال شدن حد ضرر';
+
+  @override
+  String get perpReplayReduceAt => 'زمان خروج جزئی اختیاری · UTC';
+
+  @override
+  String get perpReplayReduceQty => 'مقدار خروج · BTC';
+
+  @override
+  String get perpReplayInputHint =>
+      'ورود و پایان را به‌ترتیب در بازهٔ آرشیو وارد کنید. برای خروج جزئی، هر دو فیلد را پر کنید و مقداری کمتر از موقعیت بدهید.';
+
+  @override
+  String get perpReplayRun => 'اجرای بازپخش';
+
+  @override
+  String get perpReplayRunning => 'بازپخش در حال اجراست';
+
+  @override
+  String get perpReplayEntry => 'ورود';
+
+  @override
+  String get perpReplayReduction => 'خروج جزئی';
+
+  @override
+  String get perpReplayStopped => 'خروج با حد ضرر';
+
+  @override
+  String get perpReplayLiquidation => 'لیکوئیدیشن مدل‌شده';
+
+  @override
+  String get perpReplayHorizon => 'خروج در پایان بازه';
+
+  @override
+  String get perpReplayNotional => 'ارزش اسمی ورود';
+
+  @override
+  String get perpReplayInitialMargin => 'مارجین اولیه';
+
+  @override
+  String get perpReplayBalance => 'موجودی پایانی';
+
+  @override
+  String get perpReplayGross => 'سود و زیان حرکت قیمت';
+
+  @override
+  String get perpReplayFees => 'کارمزد';
+
+  @override
+  String get perpReplayNetFunding => 'Funding خالص';
+
+  @override
+  String get perpReplayDeficit => 'کسری پوشش‌نیافتهٔ وثیقهٔ ایزوله';
+
+  @override
+  String get perpReplayBothTouched =>
+      'آستانهٔ لیکوئیدیشن و حد ضرر در یک دقیقه لمس شدند. خروج با قاعدهٔ اولویت لیکوئیدیشن مدل شد.';
+
+  @override
+  String get perpReplayEvent => 'رویداد';
+
+  @override
+  String get perpReplayEventPrice => 'قیمت · USDT';
+
+  @override
+  String get perpReplayMore => 'رویدادهای بیشتر';
+
+  @override
   String get perpArchiveTitle => 'آرشیو قرارداد دائمی';
 
   @override

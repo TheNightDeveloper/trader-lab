@@ -11,8 +11,9 @@ maintenance checks are separate. The ledger records signed Funding at its
 source Mark, a scheduled reduce-only exit, modeled stops and liquidations,
 and the terminal balance with any uncovered isolated deficit.
 
-The engine uses one-minute candles and the ordering documented in ADR-075.
-The endpoint serves a historical estimate. Portfolio and strategy evaluation,
+The archive card opens replay with the selected revisions and shows the
+position ledger, the modeled exit and a visible minute-resolution warning.
+The engine uses the ordering documented in ADR-075. Portfolio and strategy evaluation,
 live Paper feeds and Paper acceptance remain open.
 
 ## P5 Isolated position at Mark (2026-12-06)

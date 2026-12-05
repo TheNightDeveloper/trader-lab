@@ -7,6 +7,7 @@ import 'package:trading_lab/core/widgets/charts.dart';
 import 'package:trading_lab/features/data/perpetual_archive_card.dart';
 import 'package:trading_lab/gen/lab/v1/common.pb.dart';
 import 'package:trading_lab/gen/lab/v1/data.pb.dart';
+import 'package:trading_lab/gen/lab/v1/pnl.pb.dart';
 import 'package:trading_lab/l10n/app_localizations.dart';
 import 'package:trading_lab/l10n/lab_localizations.dart';
 
@@ -167,6 +168,101 @@ void main() {
     expect(find.text('125×'), findsOneWidget);
     expect(find.text('0.4 %'), findsOneWidget);
     expect(find.text('200 USDT'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('replays pinned inputs and presents liquidation as an estimate', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.reset);
+    final start = Int64(DateTime.utc(2024, 1).millisecondsSinceEpoch);
+    final end = Int64(DateTime.utc(2024, 2).millisecondsSinceEpoch);
+    final transport = FakeTransport({
+      'GetPerpetualMonth': (_) => GetPerpetualMonthResponse(
+        archive: PerpetualArchive(
+          id: 'btc-january-archive',
+          fromUnixMs: start,
+          untilUnixMs: end,
+        ),
+        fundingEvidence: PerpetualFundingEvidence(
+          id: 'btc-january-settlement-marks',
+          settlementCount: 93,
+        ),
+        marginSchedule: PerpetualMarginSchedule(
+          revision: 'margin-revision',
+          fromUnixMs: start,
+          untilUnixMs: end,
+        ),
+      ),
+      'ReplayPerpetual': (_) => ReplayPerpetualResponse(
+        scheduleRevision: 'margin-revision',
+        policy: 'binance-usdm-isolated-minute/v1',
+        finalBalance: Money(asset: 'USDT', units: '85000000000', scale: 8),
+        events: [
+          PerpetualReplayEvent(
+            kind: 'liquidation',
+            atUnixMs: start,
+            stopAlsoTouched: true,
+          ),
+        ],
+      ),
+    });
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [transportProvider.overrideWithValue(transport)],
+        child: MaterialApp(
+          localizationsDelegates: labLocalizationDelegates,
+          supportedLocales: L10n.supportedLocales,
+          locale: const Locale('fa'),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: PerpetualArchiveCard(today: DateTime.utc(2024, 2, 2)),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final replay = find.text('بازپخش موقعیت مشتقات');
+    await tester.ensureVisible(replay);
+    await tester.tap(replay);
+    await tester.pumpAndSettle();
+    final submit = find.widgetWithText(FilledButton, 'اجرای بازپخش');
+    expect(tester.widget<FilledButton>(submit).onPressed, isNull);
+
+    Future<void> enter(String label, String value) async {
+      final field = find.widgetWithText(TextField, label);
+      await tester.ensureVisible(field);
+      await tester.enterText(field, value);
+      await tester.pumpAndSettle();
+    }
+
+    await enter('مقدار BTC', '0.2');
+    await enter('موجودی · USDT', '1000');
+    await enter('حد ضرر · USDT', '40000');
+    await enter('زمان خروج جزئی اختیاری · UTC', '2024-01-01 01:00');
+    await enter('مقدار خروج · BTC', '0.3');
+    expect(tester.widget<FilledButton>(submit).onPressed, isNull);
+    await enter('مقدار خروج · BTC', '0.1');
+    await tester.ensureVisible(submit);
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+
+    final req =
+        transport.calls['ReplayPerpetual']!.single as ReplayPerpetualRequest;
+    expect(req.archiveId, 'btc-january-archive');
+    expect(req.fundingEvidenceId, 'btc-january-settlement-marks');
+    expect(req.fromUnixMs, start);
+    expect(req.stopBasis, PerpetualStopBasis.PERPETUAL_STOP_BASIS_MARK);
+    expect(req.reduction.qty.units, '10000000');
+    expect(find.text('850 USDT'), findsOneWidget);
+    expect(find.text('لیکوئیدیشن مدل‌شده'), findsOneWidget);
+    expect(find.textContaining('اولویت لیکوئیدیشن مدل شد'), findsOneWidget);
+
+    await enter('حد ضرر · USDT', '39000');
+    expect(find.text('لیکوئیدیشن مدل‌شده'), findsNothing);
+    expect(transport.calls['ReplayPerpetual'], hasLength(1));
     expect(tester.takeException(), isNull);
   });
 }

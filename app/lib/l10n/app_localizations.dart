@@ -2583,6 +2583,192 @@ abstract class L10n {
   /// **'قطعی'**
   String get issueOutage;
 
+  /// No description provided for @perpReplayTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازپخش موقعیت مشتقات'**
+  String get perpReplayTitle;
+
+  /// No description provided for @perpReplayEstimate.
+  ///
+  /// In fa, this message translates to:
+  /// **'برآورد تک‌موقعیتی ایزوله با کندل دقیقه‌ای. اگر Mark به آستانهٔ لیکوئیدیشن و قیمت به حد ضرر در یک دقیقه برسند، لیکوئیدیشن در اولویت است. اجرا و قیمت خروج واقعی ممکن است متفاوت باشند.'**
+  String get perpReplayEstimate;
+
+  /// No description provided for @perpReplayFrom.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود · UTC'**
+  String get perpReplayFrom;
+
+  /// No description provided for @perpReplayUntil.
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان بازه · UTC'**
+  String get perpReplayUntil;
+
+  /// No description provided for @perpReplayQuantity.
+  ///
+  /// In fa, this message translates to:
+  /// **'مقدار BTC'**
+  String get perpReplayQuantity;
+
+  /// No description provided for @perpReplayAccount.
+  ///
+  /// In fa, this message translates to:
+  /// **'موجودی · USDT'**
+  String get perpReplayAccount;
+
+  /// No description provided for @perpReplayLeverage.
+  ///
+  /// In fa, this message translates to:
+  /// **'اهرم'**
+  String get perpReplayLeverage;
+
+  /// No description provided for @perpReplayFee.
+  ///
+  /// In fa, this message translates to:
+  /// **'کارمزد هر سمت · bps'**
+  String get perpReplayFee;
+
+  /// No description provided for @perpReplayStop.
+  ///
+  /// In fa, this message translates to:
+  /// **'حد ضرر · USDT'**
+  String get perpReplayStop;
+
+  /// No description provided for @perpReplayBasis.
+  ///
+  /// In fa, this message translates to:
+  /// **'مبنای فعال شدن حد ضرر'**
+  String get perpReplayBasis;
+
+  /// No description provided for @perpReplayReduceAt.
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان خروج جزئی اختیاری · UTC'**
+  String get perpReplayReduceAt;
+
+  /// No description provided for @perpReplayReduceQty.
+  ///
+  /// In fa, this message translates to:
+  /// **'مقدار خروج · BTC'**
+  String get perpReplayReduceQty;
+
+  /// No description provided for @perpReplayInputHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود و پایان را به‌ترتیب در بازهٔ آرشیو وارد کنید. برای خروج جزئی، هر دو فیلد را پر کنید و مقداری کمتر از موقعیت بدهید.'**
+  String get perpReplayInputHint;
+
+  /// No description provided for @perpReplayRun.
+  ///
+  /// In fa, this message translates to:
+  /// **'اجرای بازپخش'**
+  String get perpReplayRun;
+
+  /// No description provided for @perpReplayRunning.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازپخش در حال اجراست'**
+  String get perpReplayRunning;
+
+  /// No description provided for @perpReplayEntry.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود'**
+  String get perpReplayEntry;
+
+  /// No description provided for @perpReplayReduction.
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج جزئی'**
+  String get perpReplayReduction;
+
+  /// No description provided for @perpReplayStopped.
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج با حد ضرر'**
+  String get perpReplayStopped;
+
+  /// No description provided for @perpReplayLiquidation.
+  ///
+  /// In fa, this message translates to:
+  /// **'لیکوئیدیشن مدل‌شده'**
+  String get perpReplayLiquidation;
+
+  /// No description provided for @perpReplayHorizon.
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج در پایان بازه'**
+  String get perpReplayHorizon;
+
+  /// No description provided for @perpReplayNotional.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارزش اسمی ورود'**
+  String get perpReplayNotional;
+
+  /// No description provided for @perpReplayInitialMargin.
+  ///
+  /// In fa, this message translates to:
+  /// **'مارجین اولیه'**
+  String get perpReplayInitialMargin;
+
+  /// No description provided for @perpReplayBalance.
+  ///
+  /// In fa, this message translates to:
+  /// **'موجودی پایانی'**
+  String get perpReplayBalance;
+
+  /// No description provided for @perpReplayGross.
+  ///
+  /// In fa, this message translates to:
+  /// **'سود و زیان حرکت قیمت'**
+  String get perpReplayGross;
+
+  /// No description provided for @perpReplayFees.
+  ///
+  /// In fa, this message translates to:
+  /// **'کارمزد'**
+  String get perpReplayFees;
+
+  /// No description provided for @perpReplayNetFunding.
+  ///
+  /// In fa, this message translates to:
+  /// **'Funding خالص'**
+  String get perpReplayNetFunding;
+
+  /// No description provided for @perpReplayDeficit.
+  ///
+  /// In fa, this message translates to:
+  /// **'کسری پوشش‌نیافتهٔ وثیقهٔ ایزوله'**
+  String get perpReplayDeficit;
+
+  /// No description provided for @perpReplayBothTouched.
+  ///
+  /// In fa, this message translates to:
+  /// **'آستانهٔ لیکوئیدیشن و حد ضرر در یک دقیقه لمس شدند. خروج با قاعدهٔ اولویت لیکوئیدیشن مدل شد.'**
+  String get perpReplayBothTouched;
+
+  /// No description provided for @perpReplayEvent.
+  ///
+  /// In fa, this message translates to:
+  /// **'رویداد'**
+  String get perpReplayEvent;
+
+  /// No description provided for @perpReplayEventPrice.
+  ///
+  /// In fa, this message translates to:
+  /// **'قیمت · USDT'**
+  String get perpReplayEventPrice;
+
+  /// No description provided for @perpReplayMore.
+  ///
+  /// In fa, this message translates to:
+  /// **'رویدادهای بیشتر'**
+  String get perpReplayMore;
+
   /// No description provided for @perpArchiveTitle.
   ///
   /// In fa, this message translates to:

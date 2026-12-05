@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:connectrpc/connect.dart';
+import 'package:decimal/decimal.dart';
+import 'package:fixnum/fixnum.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,8 +16,11 @@ import '../../core/widgets/data.dart';
 import '../../core/widgets/layout.dart';
 import '../../core/widgets/num.dart';
 import '../../gen/lab/v1/data.pb.dart';
+import '../../gen/lab/v1/pnl.pb.dart';
 import '../../l10n/app_localizations.dart';
 import 'data_providers.dart';
+
+part 'perpetual_replay.dart';
 
 final _perpetualMonth = FutureProvider.autoDispose
     .family<GetPerpetualMonthResponse, String>((ref, month) {
@@ -248,6 +253,14 @@ class _Coverage extends StatelessWidget {
             child: Text(l.perpFundingVerify),
           ),
         ),
+        if (reply.hasFundingEvidence() &&
+            reply.hasMarginSchedule() &&
+            reply.replayRestriction.isEmpty)
+          _PerpetualReplay(
+            key: ValueKey((archive.id, reply.fundingEvidence.id)),
+            archive: archive,
+            evidence: reply.fundingEvidence,
+          ),
         if (reply.dailyCloses.isNotEmpty) ...[
           Text(l.perpArchiveDailyCloses, style: AppText.sectionTitle),
           EquityChart(
