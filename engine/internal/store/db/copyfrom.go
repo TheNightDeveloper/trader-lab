@@ -144,6 +144,85 @@ func (q *Queries) CopyFills(ctx context.Context, arg []CopyFillsParams) (int64, 
 	return q.db.CopyFrom(ctx, []string{"fills"}, []string{"report_id", "run", "seq", "decision_id", "at", "instrument", "side", "kind", "qty", "ref_price", "price", "quote", "ref_value", "value", "slippage", "fee", "ref_value_usdt", "slippage_usdt", "fee_usdt", "ambiguous"}, &iteratorForCopyFills{rows: arg})
 }
 
+// iteratorForCopyPerpetualFundingRates implements pgx.CopyFromSource.
+type iteratorForCopyPerpetualFundingRates struct {
+	rows                 []CopyPerpetualFundingRatesParams
+	skippedFirstNextCall bool
+}
+
+func (r *iteratorForCopyPerpetualFundingRates) Next() bool {
+	if len(r.rows) == 0 {
+		return false
+	}
+	if !r.skippedFirstNextCall {
+		r.skippedFirstNextCall = true
+		return true
+	}
+	r.rows = r.rows[1:]
+	return len(r.rows) > 0
+}
+
+func (r iteratorForCopyPerpetualFundingRates) Values() ([]interface{}, error) {
+	return []interface{}{
+		r.rows[0].MonthID,
+		r.rows[0].ReportedAt,
+		r.rows[0].IntervalHours,
+		r.rows[0].Rate,
+	}, nil
+}
+
+func (r iteratorForCopyPerpetualFundingRates) Err() error {
+	return nil
+}
+
+func (q *Queries) CopyPerpetualFundingRates(ctx context.Context, arg []CopyPerpetualFundingRatesParams) (int64, error) {
+	return q.db.CopyFrom(ctx, []string{"perpetual_funding_rates"}, []string{"month_id", "reported_at", "interval_hours", "rate"}, &iteratorForCopyPerpetualFundingRates{rows: arg})
+}
+
+// iteratorForCopyPerpetualMinutes implements pgx.CopyFromSource.
+type iteratorForCopyPerpetualMinutes struct {
+	rows                 []CopyPerpetualMinutesParams
+	skippedFirstNextCall bool
+}
+
+func (r *iteratorForCopyPerpetualMinutes) Next() bool {
+	if len(r.rows) == 0 {
+		return false
+	}
+	if !r.skippedFirstNextCall {
+		r.skippedFirstNextCall = true
+		return true
+	}
+	r.rows = r.rows[1:]
+	return len(r.rows) > 0
+}
+
+func (r iteratorForCopyPerpetualMinutes) Values() ([]interface{}, error) {
+	return []interface{}{
+		r.rows[0].MonthID,
+		r.rows[0].OpenTime,
+		r.rows[0].AvailableAt,
+		r.rows[0].LastO,
+		r.rows[0].LastH,
+		r.rows[0].LastL,
+		r.rows[0].LastC,
+		r.rows[0].LastVolume,
+		r.rows[0].MarkO,
+		r.rows[0].MarkH,
+		r.rows[0].MarkL,
+		r.rows[0].MarkC,
+		r.rows[0].MarkVolume,
+	}, nil
+}
+
+func (r iteratorForCopyPerpetualMinutes) Err() error {
+	return nil
+}
+
+func (q *Queries) CopyPerpetualMinutes(ctx context.Context, arg []CopyPerpetualMinutesParams) (int64, error) {
+	return q.db.CopyFrom(ctx, []string{"perpetual_minutes"}, []string{"month_id", "open_time", "available_at", "last_o", "last_h", "last_l", "last_c", "last_volume", "mark_o", "mark_h", "mark_l", "mark_c", "mark_volume"}, &iteratorForCopyPerpetualMinutes{rows: arg})
+}
+
 // iteratorForCopyTrades implements pgx.CopyFromSource.
 type iteratorForCopyTrades struct {
 	rows                 []CopyTradesParams

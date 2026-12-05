@@ -15,35 +15,43 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import 'data.pb.dart' as $1;
+import 'data.pb.dart' as $2;
 import 'data.pbjson.dart';
 
 export 'data.pb.dart';
 
 abstract class DataServiceBase extends $pb.GeneratedService {
-  $async.Future<$1.GetOverviewResponse> getOverview(
-      $pb.ServerContext ctx, $1.GetOverviewRequest request);
-  $async.Future<$1.ListDatasetsResponse> listDatasets(
-      $pb.ServerContext ctx, $1.ListDatasetsRequest request);
-  $async.Future<$1.GetCoverageResponse> getCoverage(
-      $pb.ServerContext ctx, $1.GetCoverageRequest request);
-  $async.Future<$1.ListQualityIssuesResponse> listQualityIssues(
-      $pb.ServerContext ctx, $1.ListQualityIssuesRequest request);
-  $async.Future<$1.ImportResponse> import(
-      $pb.ServerContext ctx, $1.ImportRequest request);
+  $async.Future<$2.GetOverviewResponse> getOverview(
+      $pb.ServerContext ctx, $2.GetOverviewRequest request);
+  $async.Future<$2.ListDatasetsResponse> listDatasets(
+      $pb.ServerContext ctx, $2.ListDatasetsRequest request);
+  $async.Future<$2.GetCoverageResponse> getCoverage(
+      $pb.ServerContext ctx, $2.GetCoverageRequest request);
+  $async.Future<$2.ListQualityIssuesResponse> listQualityIssues(
+      $pb.ServerContext ctx, $2.ListQualityIssuesRequest request);
+  $async.Future<$2.ImportResponse> import(
+      $pb.ServerContext ctx, $2.ImportRequest request);
+  $async.Future<$2.GetPerpetualMonthResponse> getPerpetualMonth(
+      $pb.ServerContext ctx, $2.GetPerpetualMonthRequest request);
+  $async.Future<$2.ImportPerpetualMonthResponse> importPerpetualMonth(
+      $pb.ServerContext ctx, $2.ImportPerpetualMonthRequest request);
 
   $pb.GeneratedMessage createRequest($core.String methodName) {
     switch (methodName) {
       case 'GetOverview':
-        return $1.GetOverviewRequest();
+        return $2.GetOverviewRequest();
       case 'ListDatasets':
-        return $1.ListDatasetsRequest();
+        return $2.ListDatasetsRequest();
       case 'GetCoverage':
-        return $1.GetCoverageRequest();
+        return $2.GetCoverageRequest();
       case 'ListQualityIssues':
-        return $1.ListQualityIssuesRequest();
+        return $2.ListQualityIssuesRequest();
       case 'Import':
-        return $1.ImportRequest();
+        return $2.ImportRequest();
+      case 'GetPerpetualMonth':
+        return $2.GetPerpetualMonthRequest();
+      case 'ImportPerpetualMonth':
+        return $2.ImportPerpetualMonthRequest();
       default:
         throw $core.ArgumentError('Unknown method: $methodName');
     }
@@ -53,15 +61,20 @@ abstract class DataServiceBase extends $pb.GeneratedService {
       $core.String methodName, $pb.GeneratedMessage request) {
     switch (methodName) {
       case 'GetOverview':
-        return getOverview(ctx, request as $1.GetOverviewRequest);
+        return getOverview(ctx, request as $2.GetOverviewRequest);
       case 'ListDatasets':
-        return listDatasets(ctx, request as $1.ListDatasetsRequest);
+        return listDatasets(ctx, request as $2.ListDatasetsRequest);
       case 'GetCoverage':
-        return getCoverage(ctx, request as $1.GetCoverageRequest);
+        return getCoverage(ctx, request as $2.GetCoverageRequest);
       case 'ListQualityIssues':
-        return listQualityIssues(ctx, request as $1.ListQualityIssuesRequest);
+        return listQualityIssues(ctx, request as $2.ListQualityIssuesRequest);
       case 'Import':
-        return import(ctx, request as $1.ImportRequest);
+        return import(ctx, request as $2.ImportRequest);
+      case 'GetPerpetualMonth':
+        return getPerpetualMonth(ctx, request as $2.GetPerpetualMonthRequest);
+      case 'ImportPerpetualMonth':
+        return importPerpetualMonth(
+            ctx, request as $2.ImportPerpetualMonthRequest);
       default:
         throw $core.ArgumentError('Unknown method: $methodName');
     }

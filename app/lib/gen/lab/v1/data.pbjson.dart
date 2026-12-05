@@ -15,6 +15,7 @@ import 'dart:convert' as $convert;
 import 'dart:core' as $core;
 import 'dart:typed_data' as $typed_data;
 
+import 'common.pbjson.dart' as $1;
 import 'workspace.pbjson.dart' as $0;
 
 @$core.Deprecated('Use getOverviewRequestDescriptor instead')
@@ -371,6 +372,137 @@ final $typed_data.Uint8List importProgressDescriptor = $convert.base64Decode(
     'NlcnRlZBIgCgtjb3JyZWN0aW9ucxgHIAEoBVILY29ycmVjdGlvbnMSGAoHbWlzc2luZxgIIAEo'
     'BVIHbWlzc2luZw==');
 
+@$core.Deprecated('Use getPerpetualMonthRequestDescriptor instead')
+const GetPerpetualMonthRequest$json = {
+  '1': 'GetPerpetualMonthRequest',
+  '2': [
+    {'1': 'month', '3': 1, '4': 1, '5': 9, '10': 'month'},
+  ],
+};
+
+/// Descriptor for `GetPerpetualMonthRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getPerpetualMonthRequestDescriptor =
+    $convert.base64Decode(
+        'ChhHZXRQZXJwZXR1YWxNb250aFJlcXVlc3QSFAoFbW9udGgYASABKAlSBW1vbnRo');
+
+@$core.Deprecated('Use getPerpetualMonthResponseDescriptor instead')
+const GetPerpetualMonthResponse$json = {
+  '1': 'GetPerpetualMonthResponse',
+  '2': [
+    {
+      '1': 'archive',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualArchive',
+      '10': 'archive'
+    },
+    {
+      '1': 'daily_closes',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.lab.v1.PerpetualDailyClose',
+      '10': 'dailyCloses'
+    },
+    {
+      '1': 'replay_restriction',
+      '3': 3,
+      '4': 1,
+      '5': 9,
+      '10': 'replayRestriction'
+    },
+  ],
+};
+
+/// Descriptor for `GetPerpetualMonthResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getPerpetualMonthResponseDescriptor = $convert.base64Decode(
+    'ChlHZXRQZXJwZXR1YWxNb250aFJlc3BvbnNlEjIKB2FyY2hpdmUYASABKAsyGC5sYWIudjEuUG'
+    'VycGV0dWFsQXJjaGl2ZVIHYXJjaGl2ZRI+CgxkYWlseV9jbG9zZXMYAiADKAsyGy5sYWIudjEu'
+    'UGVycGV0dWFsRGFpbHlDbG9zZVILZGFpbHlDbG9zZXMSLQoScmVwbGF5X3Jlc3RyaWN0aW9uGA'
+    'MgASgJUhFyZXBsYXlSZXN0cmljdGlvbg==');
+
+@$core.Deprecated('Use importPerpetualMonthRequestDescriptor instead')
+const ImportPerpetualMonthRequest$json = {
+  '1': 'ImportPerpetualMonthRequest',
+  '2': [
+    {'1': 'month', '3': 1, '4': 1, '5': 9, '10': 'month'},
+  ],
+};
+
+/// Descriptor for `ImportPerpetualMonthRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List importPerpetualMonthRequestDescriptor =
+    $convert.base64Decode(
+        'ChtJbXBvcnRQZXJwZXR1YWxNb250aFJlcXVlc3QSFAoFbW9udGgYASABKAlSBW1vbnRo');
+
+@$core.Deprecated('Use importPerpetualMonthResponseDescriptor instead')
+const ImportPerpetualMonthResponse$json = {
+  '1': 'ImportPerpetualMonthResponse',
+  '2': [
+    {
+      '1': 'archive',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualArchive',
+      '10': 'archive'
+    },
+  ],
+};
+
+/// Descriptor for `ImportPerpetualMonthResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List importPerpetualMonthResponseDescriptor =
+    $convert.base64Decode(
+        'ChxJbXBvcnRQZXJwZXR1YWxNb250aFJlc3BvbnNlEjIKB2FyY2hpdmUYASABKAsyGC5sYWIudj'
+        'EuUGVycGV0dWFsQXJjaGl2ZVIHYXJjaGl2ZQ==');
+
+@$core.Deprecated('Use perpetualArchiveDescriptor instead')
+const PerpetualArchive$json = {
+  '1': 'PerpetualArchive',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'instrument', '3': 2, '4': 1, '5': 9, '10': 'instrument'},
+    {'1': 'from_unix_ms', '3': 3, '4': 1, '5': 3, '10': 'fromUnixMs'},
+    {'1': 'until_unix_ms', '3': 4, '4': 1, '5': 3, '10': 'untilUnixMs'},
+    {
+      '1': 'minutes_per_series',
+      '3': 5,
+      '4': 1,
+      '5': 5,
+      '10': 'minutesPerSeries'
+    },
+    {'1': 'funding_rates', '3': 6, '4': 1, '5': 5, '10': 'fundingRates'},
+    {'1': 'last_sha256', '3': 7, '4': 1, '5': 9, '10': 'lastSha256'},
+    {'1': 'mark_sha256', '3': 8, '4': 1, '5': 9, '10': 'markSha256'},
+    {'1': 'funding_sha256', '3': 9, '4': 1, '5': 9, '10': 'fundingSha256'},
+  ],
+};
+
+/// Descriptor for `PerpetualArchive`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualArchiveDescriptor = $convert.base64Decode(
+    'ChBQZXJwZXR1YWxBcmNoaXZlEg4KAmlkGAEgASgJUgJpZBIeCgppbnN0cnVtZW50GAIgASgJUg'
+    'ppbnN0cnVtZW50EiAKDGZyb21fdW5peF9tcxgDIAEoA1IKZnJvbVVuaXhNcxIiCg11bnRpbF91'
+    'bml4X21zGAQgASgDUgt1bnRpbFVuaXhNcxIsChJtaW51dGVzX3Blcl9zZXJpZXMYBSABKAVSEG'
+    '1pbnV0ZXNQZXJTZXJpZXMSIwoNZnVuZGluZ19yYXRlcxgGIAEoBVIMZnVuZGluZ1JhdGVzEh8K'
+    'C2xhc3Rfc2hhMjU2GAcgASgJUgpsYXN0U2hhMjU2Eh8KC21hcmtfc2hhMjU2GAggASgJUgptYX'
+    'JrU2hhMjU2EiUKDmZ1bmRpbmdfc2hhMjU2GAkgASgJUg1mdW5kaW5nU2hhMjU2');
+
+@$core.Deprecated('Use perpetualDailyCloseDescriptor instead')
+const PerpetualDailyClose$json = {
+  '1': 'PerpetualDailyClose',
+  '2': [
+    {'1': 'closed_at_unix_ms', '3': 1, '4': 1, '5': 3, '10': 'closedAtUnixMs'},
+    {'1': 'last', '3': 2, '4': 1, '5': 11, '6': '.lab.v1.Money', '10': 'last'},
+    {'1': 'mark', '3': 3, '4': 1, '5': 11, '6': '.lab.v1.Money', '10': 'mark'},
+  ],
+};
+
+/// Descriptor for `PerpetualDailyClose`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualDailyCloseDescriptor = $convert.base64Decode(
+    'ChNQZXJwZXR1YWxEYWlseUNsb3NlEikKEWNsb3NlZF9hdF91bml4X21zGAEgASgDUg5jbG9zZW'
+    'RBdFVuaXhNcxIhCgRsYXN0GAIgASgLMg0ubGFiLnYxLk1vbmV5UgRsYXN0EiEKBG1hcmsYAyAB'
+    'KAsyDS5sYWIudjEuTW9uZXlSBG1hcms=');
+
 const $core.Map<$core.String, $core.dynamic> DataServiceBase$json = {
   '1': 'DataService',
   '2': [
@@ -400,6 +532,16 @@ const $core.Map<$core.String, $core.dynamic> DataServiceBase$json = {
       '3': '.lab.v1.ImportResponse',
       '6': true
     },
+    {
+      '1': 'GetPerpetualMonth',
+      '2': '.lab.v1.GetPerpetualMonthRequest',
+      '3': '.lab.v1.GetPerpetualMonthResponse'
+    },
+    {
+      '1': 'ImportPerpetualMonth',
+      '2': '.lab.v1.ImportPerpetualMonthRequest',
+      '3': '.lab.v1.ImportPerpetualMonthResponse'
+    },
   ],
 };
 
@@ -423,6 +565,13 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
   '.lab.v1.ImportRequest': ImportRequest$json,
   '.lab.v1.ImportResponse': ImportResponse$json,
   '.lab.v1.ImportProgress': ImportProgress$json,
+  '.lab.v1.GetPerpetualMonthRequest': GetPerpetualMonthRequest$json,
+  '.lab.v1.GetPerpetualMonthResponse': GetPerpetualMonthResponse$json,
+  '.lab.v1.PerpetualArchive': PerpetualArchive$json,
+  '.lab.v1.PerpetualDailyClose': PerpetualDailyClose$json,
+  '.lab.v1.Money': $1.Money$json,
+  '.lab.v1.ImportPerpetualMonthRequest': ImportPerpetualMonthRequest$json,
+  '.lab.v1.ImportPerpetualMonthResponse': ImportPerpetualMonthResponse$json,
 };
 
 /// Descriptor for `DataService`. Decode as a `google.protobuf.ServiceDescriptorProto`.
@@ -433,4 +582,8 @@ final $typed_data.Uint8List dataServiceDescriptor = $convert.base64Decode(
     'RDb3ZlcmFnZRIaLmxhYi52MS5HZXRDb3ZlcmFnZVJlcXVlc3QaGy5sYWIudjEuR2V0Q292ZXJh'
     'Z2VSZXNwb25zZRJYChFMaXN0UXVhbGl0eUlzc3VlcxIgLmxhYi52MS5MaXN0UXVhbGl0eUlzc3'
     'Vlc1JlcXVlc3QaIS5sYWIudjEuTGlzdFF1YWxpdHlJc3N1ZXNSZXNwb25zZRI5CgZJbXBvcnQS'
-    'FS5sYWIudjEuSW1wb3J0UmVxdWVzdBoWLmxhYi52MS5JbXBvcnRSZXNwb25zZTAB');
+    'FS5sYWIudjEuSW1wb3J0UmVxdWVzdBoWLmxhYi52MS5JbXBvcnRSZXNwb25zZTABElgKEUdldF'
+    'BlcnBldHVhbE1vbnRoEiAubGFiLnYxLkdldFBlcnBldHVhbE1vbnRoUmVxdWVzdBohLmxhYi52'
+    'MS5HZXRQZXJwZXR1YWxNb250aFJlc3BvbnNlEmEKFEltcG9ydFBlcnBldHVhbE1vbnRoEiMubG'
+    'FiLnYxLkltcG9ydFBlcnBldHVhbE1vbnRoUmVxdWVzdBokLmxhYi52MS5JbXBvcnRQZXJwZXR1'
+    'YWxNb250aFJlc3BvbnNl');

@@ -388,6 +388,42 @@ type PaperTradePlan struct {
 	Body          []byte
 }
 
+type PerpetualFundingRate struct {
+	MonthID       string
+	ReportedAt    time.Time
+	IntervalHours int32
+	Rate          int64
+}
+
+type PerpetualMinute struct {
+	MonthID     string
+	OpenTime    time.Time
+	AvailableAt time.Time
+	LastO       int64
+	LastH       int64
+	LastL       int64
+	LastC       int64
+	LastVolume  int64
+	MarkO       int64
+	MarkH       int64
+	MarkL       int64
+	MarkC       int64
+	MarkVolume  int64
+}
+
+type PerpetualMonth struct {
+	ID           string
+	Instrument   string
+	RangeFrom    time.Time
+	RangeTo      time.Time
+	LastSha      string
+	MarkSha      string
+	FundingSha   string
+	MinuteCount  int32
+	FundingCount int32
+	CreatedAt    time.Time
+}
+
 type Promotion struct {
 	ID                int64
 	AlgorithmID       string

@@ -16,6 +16,7 @@ import 'dart:core' as $core;
 import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import 'common.pb.dart' as $1;
 import 'workspace.pb.dart' as $0;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
@@ -1510,6 +1511,520 @@ class ImportProgress extends $pb.GeneratedMessage {
   void clearMissing() => $_clearField(8);
 }
 
+class GetPerpetualMonthRequest extends $pb.GeneratedMessage {
+  factory GetPerpetualMonthRequest({
+    $core.String? month,
+  }) {
+    final result = GetPerpetualMonthRequest._();
+    if (month != null) result.month = month;
+    return result;
+  }
+
+  GetPerpetualMonthRequest._();
+
+  factory GetPerpetualMonthRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetPerpetualMonthRequest()..mergeFromBuffer(data, registry);
+  factory GetPerpetualMonthRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetPerpetualMonthRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetPerpetualMonthRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: GetPerpetualMonthRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'month')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetPerpetualMonthRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetPerpetualMonthRequest copyWith(
+          void Function(GetPerpetualMonthRequest) updates) =>
+      super.copyWith((message) => updates(message as GetPerpetualMonthRequest))
+          as GetPerpetualMonthRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetPerpetualMonthRequest() / GetPerpetualMonthRequest.new instead')
+  static GetPerpetualMonthRequest create() => GetPerpetualMonthRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetPerpetualMonthRequest._();
+  @$core.override
+  GetPerpetualMonthRequest createEmptyInstance() =>
+      GetPerpetualMonthRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetPerpetualMonthRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetPerpetualMonthRequest>(
+          GetPerpetualMonthRequest.$_createMessage);
+  static GetPerpetualMonthRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get month => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set month($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMonth() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMonth() => $_clearField(1);
+}
+
+class GetPerpetualMonthResponse extends $pb.GeneratedMessage {
+  factory GetPerpetualMonthResponse({
+    PerpetualArchive? archive,
+    $core.Iterable<PerpetualDailyClose>? dailyCloses,
+    $core.String? replayRestriction,
+  }) {
+    final result = GetPerpetualMonthResponse._();
+    if (archive != null) result.archive = archive;
+    if (dailyCloses != null) result.dailyCloses.addAll(dailyCloses);
+    if (replayRestriction != null) result.replayRestriction = replayRestriction;
+    return result;
+  }
+
+  GetPerpetualMonthResponse._();
+
+  factory GetPerpetualMonthResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetPerpetualMonthResponse()..mergeFromBuffer(data, registry);
+  factory GetPerpetualMonthResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetPerpetualMonthResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetPerpetualMonthResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: GetPerpetualMonthResponse.$_createMessage)
+    ..aOM<PerpetualArchive>(1, _omitFieldNames ? '' : 'archive',
+        subBuilder: PerpetualArchive.$_createMessage)
+    ..pPM<PerpetualDailyClose>(2, _omitFieldNames ? '' : 'dailyCloses',
+        subBuilder: PerpetualDailyClose.$_createMessage)
+    ..aOS(3, _omitFieldNames ? '' : 'replayRestriction')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetPerpetualMonthResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetPerpetualMonthResponse copyWith(
+          void Function(GetPerpetualMonthResponse) updates) =>
+      super.copyWith((message) => updates(message as GetPerpetualMonthResponse))
+          as GetPerpetualMonthResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetPerpetualMonthResponse() / GetPerpetualMonthResponse.new instead')
+  static GetPerpetualMonthResponse create() => GetPerpetualMonthResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetPerpetualMonthResponse._();
+  @$core.override
+  GetPerpetualMonthResponse createEmptyInstance() =>
+      GetPerpetualMonthResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetPerpetualMonthResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetPerpetualMonthResponse>(
+          GetPerpetualMonthResponse.$_createMessage);
+  static GetPerpetualMonthResponse? _defaultInstance;
+
+  /// Absent if the selected month has no committed archive.
+  @$pb.TagNumber(1)
+  PerpetualArchive get archive => $_getN(0);
+  @$pb.TagNumber(1)
+  set archive(PerpetualArchive value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasArchive() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearArchive() => $_clearField(1);
+  @$pb.TagNumber(1)
+  PerpetualArchive ensureArchive() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<PerpetualDailyClose> get dailyCloses => $_getList(1);
+
+  @$pb.TagNumber(3)
+  $core.String get replayRestriction => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set replayRestriction($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasReplayRestriction() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearReplayRestriction() => $_clearField(3);
+}
+
+class ImportPerpetualMonthRequest extends $pb.GeneratedMessage {
+  factory ImportPerpetualMonthRequest({
+    $core.String? month,
+  }) {
+    final result = ImportPerpetualMonthRequest._();
+    if (month != null) result.month = month;
+    return result;
+  }
+
+  ImportPerpetualMonthRequest._();
+
+  factory ImportPerpetualMonthRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ImportPerpetualMonthRequest()..mergeFromBuffer(data, registry);
+  factory ImportPerpetualMonthRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ImportPerpetualMonthRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ImportPerpetualMonthRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: ImportPerpetualMonthRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'month')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ImportPerpetualMonthRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ImportPerpetualMonthRequest copyWith(
+          void Function(ImportPerpetualMonthRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ImportPerpetualMonthRequest))
+          as ImportPerpetualMonthRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ImportPerpetualMonthRequest() / ImportPerpetualMonthRequest.new instead')
+  static ImportPerpetualMonthRequest create() =>
+      ImportPerpetualMonthRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ImportPerpetualMonthRequest._();
+  @$core.override
+  ImportPerpetualMonthRequest createEmptyInstance() =>
+      ImportPerpetualMonthRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ImportPerpetualMonthRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ImportPerpetualMonthRequest>(
+          ImportPerpetualMonthRequest.$_createMessage);
+  static ImportPerpetualMonthRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get month => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set month($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMonth() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMonth() => $_clearField(1);
+}
+
+class ImportPerpetualMonthResponse extends $pb.GeneratedMessage {
+  factory ImportPerpetualMonthResponse({
+    PerpetualArchive? archive,
+  }) {
+    final result = ImportPerpetualMonthResponse._();
+    if (archive != null) result.archive = archive;
+    return result;
+  }
+
+  ImportPerpetualMonthResponse._();
+
+  factory ImportPerpetualMonthResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ImportPerpetualMonthResponse()..mergeFromBuffer(data, registry);
+  factory ImportPerpetualMonthResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ImportPerpetualMonthResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ImportPerpetualMonthResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: ImportPerpetualMonthResponse.$_createMessage)
+    ..aOM<PerpetualArchive>(1, _omitFieldNames ? '' : 'archive',
+        subBuilder: PerpetualArchive.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ImportPerpetualMonthResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ImportPerpetualMonthResponse copyWith(
+          void Function(ImportPerpetualMonthResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ImportPerpetualMonthResponse))
+          as ImportPerpetualMonthResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ImportPerpetualMonthResponse() / ImportPerpetualMonthResponse.new instead')
+  static ImportPerpetualMonthResponse create() =>
+      ImportPerpetualMonthResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ImportPerpetualMonthResponse._();
+  @$core.override
+  ImportPerpetualMonthResponse createEmptyInstance() =>
+      ImportPerpetualMonthResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ImportPerpetualMonthResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ImportPerpetualMonthResponse>(
+          ImportPerpetualMonthResponse.$_createMessage);
+  static ImportPerpetualMonthResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  PerpetualArchive get archive => $_getN(0);
+  @$pb.TagNumber(1)
+  set archive(PerpetualArchive value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasArchive() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearArchive() => $_clearField(1);
+  @$pb.TagNumber(1)
+  PerpetualArchive ensureArchive() => $_ensure(0);
+}
+
+class PerpetualArchive extends $pb.GeneratedMessage {
+  factory PerpetualArchive({
+    $core.String? id,
+    $core.String? instrument,
+    $fixnum.Int64? fromUnixMs,
+    $fixnum.Int64? untilUnixMs,
+    $core.int? minutesPerSeries,
+    $core.int? fundingRates,
+    $core.String? lastSha256,
+    $core.String? markSha256,
+    $core.String? fundingSha256,
+  }) {
+    final result = PerpetualArchive._();
+    if (id != null) result.id = id;
+    if (instrument != null) result.instrument = instrument;
+    if (fromUnixMs != null) result.fromUnixMs = fromUnixMs;
+    if (untilUnixMs != null) result.untilUnixMs = untilUnixMs;
+    if (minutesPerSeries != null) result.minutesPerSeries = minutesPerSeries;
+    if (fundingRates != null) result.fundingRates = fundingRates;
+    if (lastSha256 != null) result.lastSha256 = lastSha256;
+    if (markSha256 != null) result.markSha256 = markSha256;
+    if (fundingSha256 != null) result.fundingSha256 = fundingSha256;
+    return result;
+  }
+
+  PerpetualArchive._();
+
+  factory PerpetualArchive.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualArchive()..mergeFromBuffer(data, registry);
+  factory PerpetualArchive.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualArchive()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualArchive',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualArchive.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'instrument')
+    ..aInt64(3, _omitFieldNames ? '' : 'fromUnixMs')
+    ..aInt64(4, _omitFieldNames ? '' : 'untilUnixMs')
+    ..aI(5, _omitFieldNames ? '' : 'minutesPerSeries')
+    ..aI(6, _omitFieldNames ? '' : 'fundingRates')
+    ..aOS(7, _omitFieldNames ? '' : 'lastSha256')
+    ..aOS(8, _omitFieldNames ? '' : 'markSha256')
+    ..aOS(9, _omitFieldNames ? '' : 'fundingSha256')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualArchive clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualArchive copyWith(void Function(PerpetualArchive) updates) =>
+      super.copyWith((message) => updates(message as PerpetualArchive))
+          as PerpetualArchive;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PerpetualArchive() / PerpetualArchive.new instead')
+  static PerpetualArchive create() => PerpetualArchive._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualArchive._();
+  @$core.override
+  PerpetualArchive createEmptyInstance() => PerpetualArchive._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualArchive getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PerpetualArchive>(
+          PerpetualArchive.$_createMessage);
+  static PerpetualArchive? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get instrument => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set instrument($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasInstrument() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearInstrument() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get fromUnixMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set fromUnixMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFromUnixMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFromUnixMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get untilUnixMs => $_getI64(3);
+  @$pb.TagNumber(4)
+  set untilUnixMs($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasUntilUnixMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearUntilUnixMs() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get minutesPerSeries => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set minutesPerSeries($core.int value) => $_setSignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMinutesPerSeries() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMinutesPerSeries() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get fundingRates => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set fundingRates($core.int value) => $_setSignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasFundingRates() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearFundingRates() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get lastSha256 => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set lastSha256($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLastSha256() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLastSha256() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get markSha256 => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set markSha256($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasMarkSha256() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearMarkSha256() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get fundingSha256 => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set fundingSha256($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasFundingSha256() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearFundingSha256() => $_clearField(9);
+}
+
+class PerpetualDailyClose extends $pb.GeneratedMessage {
+  factory PerpetualDailyClose({
+    $fixnum.Int64? closedAtUnixMs,
+    $1.Money? last,
+    $1.Money? mark,
+  }) {
+    final result = PerpetualDailyClose._();
+    if (closedAtUnixMs != null) result.closedAtUnixMs = closedAtUnixMs;
+    if (last != null) result.last = last;
+    if (mark != null) result.mark = mark;
+    return result;
+  }
+
+  PerpetualDailyClose._();
+
+  factory PerpetualDailyClose.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualDailyClose()..mergeFromBuffer(data, registry);
+  factory PerpetualDailyClose.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualDailyClose()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualDailyClose',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualDailyClose.$_createMessage)
+    ..aInt64(1, _omitFieldNames ? '' : 'closedAtUnixMs')
+    ..aOM<$1.Money>(2, _omitFieldNames ? '' : 'last',
+        subBuilder: $1.Money.$_createMessage)
+    ..aOM<$1.Money>(3, _omitFieldNames ? '' : 'mark',
+        subBuilder: $1.Money.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualDailyClose clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualDailyClose copyWith(void Function(PerpetualDailyClose) updates) =>
+      super.copyWith((message) => updates(message as PerpetualDailyClose))
+          as PerpetualDailyClose;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use PerpetualDailyClose() / PerpetualDailyClose.new instead')
+  static PerpetualDailyClose create() => PerpetualDailyClose._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualDailyClose._();
+  @$core.override
+  PerpetualDailyClose createEmptyInstance() => PerpetualDailyClose._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualDailyClose getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PerpetualDailyClose>(
+          PerpetualDailyClose.$_createMessage);
+  static PerpetualDailyClose? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get closedAtUnixMs => $_getI64(0);
+  @$pb.TagNumber(1)
+  set closedAtUnixMs($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasClosedAtUnixMs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearClosedAtUnixMs() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $1.Money get last => $_getN(1);
+  @$pb.TagNumber(2)
+  set last($1.Money value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLast() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLast() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $1.Money ensureLast() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $1.Money get mark => $_getN(2);
+  @$pb.TagNumber(3)
+  set mark($1.Money value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMark() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMark() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $1.Money ensureMark() => $_ensure(2);
+}
+
 /// DataService: datasets, coverage, quality issues, live feed, archive import.
 class DataServiceApi {
   final $pb.RpcClient _client;
@@ -1539,6 +2054,14 @@ class DataServiceApi {
           $pb.ClientContext? ctx, ImportRequest request) =>
       _client.invoke<ImportResponse>(
           ctx, 'DataService', 'Import', request, ImportResponse());
+  $async.Future<GetPerpetualMonthResponse> getPerpetualMonth(
+          $pb.ClientContext? ctx, GetPerpetualMonthRequest request) =>
+      _client.invoke<GetPerpetualMonthResponse>(ctx, 'DataService',
+          'GetPerpetualMonth', request, GetPerpetualMonthResponse());
+  $async.Future<ImportPerpetualMonthResponse> importPerpetualMonth(
+          $pb.ClientContext? ctx, ImportPerpetualMonthRequest request) =>
+      _client.invoke<ImportPerpetualMonthResponse>(ctx, 'DataService',
+          'ImportPerpetualMonth', request, ImportPerpetualMonthResponse());
 }
 
 const $core.bool _omitFieldNames =

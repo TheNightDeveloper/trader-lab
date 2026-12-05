@@ -1,0 +1,85 @@
+package api
+
+import (
+	"context"
+	"errors"
+	"time"
+
+	"connectrpc.com/connect"
+	"github.com/jackc/pgx/v5"
+
+	"tradinglab/engine/internal/data"
+	labv1 "tradinglab/engine/internal/gen/lab/v1"
+	"tradinglab/engine/internal/jobs"
+	"tradinglab/engine/internal/store/db"
+)
+
+func (d *Data) GetPerpetualMonth(ctx context.Context, req *connect.Request[labv1.GetPerpetualMonthRequest]) (*connect.Response[labv1.GetPerpetualMonthResponse], error) {
+	month, err := d.perpetualMonth(req.Msg.GetMonth())
+	if err != nil {
+		return nil, err
+	}
+	row, err := d.Store.LatestPerpetualMonth(ctx, db.LatestPerpetualMonthParams{Instrument: data.BinanceUSDMBTC, RangeFrom: month})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return connect.NewResponse(&labv1.GetPerpetualMonthResponse{}), nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return d.perpetualMonthResponse(ctx, row)
+}
+
+func (d *Data) ImportPerpetualMonth(ctx context.Context, req *connect.Request[labv1.ImportPerpetualMonthRequest]) (*connect.Response[labv1.ImportPerpetualMonthResponse], error) {
+	month, err := d.perpetualMonth(req.Msg.GetMonth())
+	if err != nil {
+		return nil, err
+	}
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Minute)
+	defer cancel()
+	row, err := d.Importer.ImportPerpetualMonth(ctx, month)
+	switch {
+	case errors.Is(err, data.ErrNotPublished):
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("آرشیو کامل این ماه در بایننس منتشر نشده است"))
+	case errors.Is(err, data.ErrGap), errors.Is(err, data.ErrFundingCoverage):
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("پوشش کامل کندل‌ها یا نرخ Funding این ماه تأیید نشد"))
+	case errors.Is(err, jobs.ErrMemory), errors.Is(err, data.ErrLimit):
+		return nil, reportErr(err)
+	case err != nil:
+		return nil, err
+	}
+	return connect.NewResponse(&labv1.ImportPerpetualMonthResponse{Archive: perpetualArchiveP(row)}), nil
+}
+
+func (d *Data) perpetualMonth(input string) (time.Time, error) {
+	month, err := time.Parse("2006-01", input)
+	if err != nil || month.Format("2006-01") != input || month.Year() < 1 ||
+		month.AddDate(0, 1, 0).After(d.Clock.Now()) {
+		return time.Time{}, invalid("ماه میلادی بسته‌شده را با قالب YYYY-MM وارد کنید")
+	}
+	return month, nil
+}
+
+func (d *Data) perpetualMonthResponse(ctx context.Context, row db.PerpetualMonth) (*connect.Response[labv1.GetPerpetualMonthResponse], error) {
+	daily, err := d.Store.PerpetualDailyCloses(ctx, row.ID)
+	if err != nil {
+		return nil, err
+	}
+	res := &labv1.GetPerpetualMonthResponse{
+		Archive:           perpetualArchiveP(row),
+		ReplayRestriction: "برای بک‌تست دقیق، قیمت Mark در تسویه‌های Funding و تاریخچهٔ طبقات مارجین لازم‌اند",
+	}
+	for _, day := range daily {
+		res.DailyCloses = append(res.DailyCloses, &labv1.PerpetualDailyClose{
+			ClosedAtUnixMs: ms(day.ClosedAt), Last: usdtP(day.LastC), Mark: usdtP(day.MarkC),
+		})
+	}
+	return connect.NewResponse(res), nil
+}
+
+func perpetualArchiveP(row db.PerpetualMonth) *labv1.PerpetualArchive {
+	return &labv1.PerpetualArchive{
+		Id: row.ID, Instrument: row.Instrument, FromUnixMs: ms(row.RangeFrom), UntilUnixMs: ms(row.RangeTo),
+		MinutesPerSeries: row.MinuteCount, FundingRates: row.FundingCount,
+		LastSha256: row.LastSha, MarkSha256: row.MarkSha, FundingSha256: row.FundingSha,
+	}
+}

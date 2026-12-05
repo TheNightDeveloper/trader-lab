@@ -644,3 +644,15 @@ venue data revisions. The response exposes funding, margin and account return
 separately. The historical data and Paper slices use Binance USDⓈ-M isolated
 one-way contracts. Venue tier snapshots and a versioned liquidation policy are
 prerequisites for liquidation-aware results and Paper activation.
+
+## ADR-071 Publish perpetual coverage as an immutable UTC month
+
+The BTCUSDT USDⓈ-M archives publish under a source-qualified product identity in
+dedicated tables. One transaction stores both aligned minute series and the
+funding-rate observations. The version identity includes the three source
+checksums and close availability delay. The Data catalog selects the latest
+version for a month. Its chart uses each UTC day's final minute, while storage
+retains all verified minutes.
+
+Scheduled archive rates describe rate coverage. Historical replay requires
+separate settlement-price evidence and an effective-dated tier schedule.

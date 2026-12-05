@@ -1156,11 +1156,372 @@ func (x *ImportProgress) GetMissing() int32 {
 	return 0
 }
 
+type GetPerpetualMonthRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Month         string                 `protobuf:"bytes,1,opt,name=month,proto3" json:"month,omitempty"` // closed UTC month, YYYY-MM
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPerpetualMonthRequest) Reset() {
+	*x = GetPerpetualMonthRequest{}
+	mi := &file_lab_v1_data_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPerpetualMonthRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPerpetualMonthRequest) ProtoMessage() {}
+
+func (x *GetPerpetualMonthRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_data_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPerpetualMonthRequest.ProtoReflect.Descriptor instead.
+func (*GetPerpetualMonthRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_data_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *GetPerpetualMonthRequest) GetMonth() string {
+	if x != nil {
+		return x.Month
+	}
+	return ""
+}
+
+type GetPerpetualMonthResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Absent if the selected month has no committed archive.
+	Archive           *PerpetualArchive      `protobuf:"bytes,1,opt,name=archive,proto3" json:"archive,omitempty"`
+	DailyCloses       []*PerpetualDailyClose `protobuf:"bytes,2,rep,name=daily_closes,json=dailyCloses,proto3" json:"daily_closes,omitempty"`
+	ReplayRestriction string                 `protobuf:"bytes,3,opt,name=replay_restriction,json=replayRestriction,proto3" json:"replay_restriction,omitempty"` // user-facing missing evidence
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *GetPerpetualMonthResponse) Reset() {
+	*x = GetPerpetualMonthResponse{}
+	mi := &file_lab_v1_data_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPerpetualMonthResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPerpetualMonthResponse) ProtoMessage() {}
+
+func (x *GetPerpetualMonthResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_data_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPerpetualMonthResponse.ProtoReflect.Descriptor instead.
+func (*GetPerpetualMonthResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_data_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *GetPerpetualMonthResponse) GetArchive() *PerpetualArchive {
+	if x != nil {
+		return x.Archive
+	}
+	return nil
+}
+
+func (x *GetPerpetualMonthResponse) GetDailyCloses() []*PerpetualDailyClose {
+	if x != nil {
+		return x.DailyCloses
+	}
+	return nil
+}
+
+func (x *GetPerpetualMonthResponse) GetReplayRestriction() string {
+	if x != nil {
+		return x.ReplayRestriction
+	}
+	return ""
+}
+
+type ImportPerpetualMonthRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Month         string                 `protobuf:"bytes,1,opt,name=month,proto3" json:"month,omitempty"` // closed UTC month, YYYY-MM
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportPerpetualMonthRequest) Reset() {
+	*x = ImportPerpetualMonthRequest{}
+	mi := &file_lab_v1_data_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportPerpetualMonthRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportPerpetualMonthRequest) ProtoMessage() {}
+
+func (x *ImportPerpetualMonthRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_data_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportPerpetualMonthRequest.ProtoReflect.Descriptor instead.
+func (*ImportPerpetualMonthRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_data_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ImportPerpetualMonthRequest) GetMonth() string {
+	if x != nil {
+		return x.Month
+	}
+	return ""
+}
+
+type ImportPerpetualMonthResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Archive       *PerpetualArchive      `protobuf:"bytes,1,opt,name=archive,proto3" json:"archive,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportPerpetualMonthResponse) Reset() {
+	*x = ImportPerpetualMonthResponse{}
+	mi := &file_lab_v1_data_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportPerpetualMonthResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportPerpetualMonthResponse) ProtoMessage() {}
+
+func (x *ImportPerpetualMonthResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_data_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportPerpetualMonthResponse.ProtoReflect.Descriptor instead.
+func (*ImportPerpetualMonthResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_data_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ImportPerpetualMonthResponse) GetArchive() *PerpetualArchive {
+	if x != nil {
+		return x.Archive
+	}
+	return nil
+}
+
+type PerpetualArchive struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                 // immutable content identity
+	Instrument       string                 `protobuf:"bytes,2,opt,name=instrument,proto3" json:"instrument,omitempty"` // venue-qualified perpetual, independent of spot
+	FromUnixMs       int64                  `protobuf:"varint,3,opt,name=from_unix_ms,json=fromUnixMs,proto3" json:"from_unix_ms,omitempty"`
+	UntilUnixMs      int64                  `protobuf:"varint,4,opt,name=until_unix_ms,json=untilUnixMs,proto3" json:"until_unix_ms,omitempty"`
+	MinutesPerSeries int32                  `protobuf:"varint,5,opt,name=minutes_per_series,json=minutesPerSeries,proto3" json:"minutes_per_series,omitempty"`
+	FundingRates     int32                  `protobuf:"varint,6,opt,name=funding_rates,json=fundingRates,proto3" json:"funding_rates,omitempty"`
+	LastSha256       string                 `protobuf:"bytes,7,opt,name=last_sha256,json=lastSha256,proto3" json:"last_sha256,omitempty"`
+	MarkSha256       string                 `protobuf:"bytes,8,opt,name=mark_sha256,json=markSha256,proto3" json:"mark_sha256,omitempty"`
+	FundingSha256    string                 `protobuf:"bytes,9,opt,name=funding_sha256,json=fundingSha256,proto3" json:"funding_sha256,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *PerpetualArchive) Reset() {
+	*x = PerpetualArchive{}
+	mi := &file_lab_v1_data_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PerpetualArchive) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PerpetualArchive) ProtoMessage() {}
+
+func (x *PerpetualArchive) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_data_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PerpetualArchive.ProtoReflect.Descriptor instead.
+func (*PerpetualArchive) Descriptor() ([]byte, []int) {
+	return file_lab_v1_data_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *PerpetualArchive) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PerpetualArchive) GetInstrument() string {
+	if x != nil {
+		return x.Instrument
+	}
+	return ""
+}
+
+func (x *PerpetualArchive) GetFromUnixMs() int64 {
+	if x != nil {
+		return x.FromUnixMs
+	}
+	return 0
+}
+
+func (x *PerpetualArchive) GetUntilUnixMs() int64 {
+	if x != nil {
+		return x.UntilUnixMs
+	}
+	return 0
+}
+
+func (x *PerpetualArchive) GetMinutesPerSeries() int32 {
+	if x != nil {
+		return x.MinutesPerSeries
+	}
+	return 0
+}
+
+func (x *PerpetualArchive) GetFundingRates() int32 {
+	if x != nil {
+		return x.FundingRates
+	}
+	return 0
+}
+
+func (x *PerpetualArchive) GetLastSha256() string {
+	if x != nil {
+		return x.LastSha256
+	}
+	return ""
+}
+
+func (x *PerpetualArchive) GetMarkSha256() string {
+	if x != nil {
+		return x.MarkSha256
+	}
+	return ""
+}
+
+func (x *PerpetualArchive) GetFundingSha256() string {
+	if x != nil {
+		return x.FundingSha256
+	}
+	return ""
+}
+
+type PerpetualDailyClose struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ClosedAtUnixMs int64                  `protobuf:"varint,1,opt,name=closed_at_unix_ms,json=closedAtUnixMs,proto3" json:"closed_at_unix_ms,omitempty"`
+	Last           *Money                 `protobuf:"bytes,2,opt,name=last,proto3" json:"last,omitempty"`
+	Mark           *Money                 `protobuf:"bytes,3,opt,name=mark,proto3" json:"mark,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PerpetualDailyClose) Reset() {
+	*x = PerpetualDailyClose{}
+	mi := &file_lab_v1_data_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PerpetualDailyClose) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PerpetualDailyClose) ProtoMessage() {}
+
+func (x *PerpetualDailyClose) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_data_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PerpetualDailyClose.ProtoReflect.Descriptor instead.
+func (*PerpetualDailyClose) Descriptor() ([]byte, []int) {
+	return file_lab_v1_data_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *PerpetualDailyClose) GetClosedAtUnixMs() int64 {
+	if x != nil {
+		return x.ClosedAtUnixMs
+	}
+	return 0
+}
+
+func (x *PerpetualDailyClose) GetLast() *Money {
+	if x != nil {
+		return x.Last
+	}
+	return nil
+}
+
+func (x *PerpetualDailyClose) GetMark() *Money {
+	if x != nil {
+		return x.Mark
+	}
+	return nil
+}
+
 var File_lab_v1_data_proto protoreflect.FileDescriptor
 
 const file_lab_v1_data_proto_rawDesc = "" +
 	"\n" +
-	"\x11lab/v1/data.proto\x12\x06lab.v1\x1a\x16lab/v1/workspace.proto\"\x14\n" +
+	"\x11lab/v1/data.proto\x12\x06lab.v1\x1a\x16lab/v1/workspace.proto\x1a\x13lab/v1/common.proto\"\x14\n" +
 	"\x12GetOverviewRequest\"\xc0\x02\n" +
 	"\x13GetOverviewResponse\x12!\n" +
 	"\flive_symbols\x18\x01 \x01(\x05R\vliveSymbols\x12\x1f\n" +
@@ -1255,13 +1616,44 @@ const file_lab_v1_data_proto_rawDesc = "" +
 	"\x04rows\x18\x05 \x01(\x05R\x04rows\x12\x1a\n" +
 	"\binserted\x18\x06 \x01(\x05R\binserted\x12 \n" +
 	"\vcorrections\x18\a \x01(\x05R\vcorrections\x12\x18\n" +
-	"\amissing\x18\b \x01(\x05R\amissing2\xfd\x02\n" +
+	"\amissing\x18\b \x01(\x05R\amissing\"0\n" +
+	"\x18GetPerpetualMonthRequest\x12\x14\n" +
+	"\x05month\x18\x01 \x01(\tR\x05month\"\xbe\x01\n" +
+	"\x19GetPerpetualMonthResponse\x122\n" +
+	"\aarchive\x18\x01 \x01(\v2\x18.lab.v1.PerpetualArchiveR\aarchive\x12>\n" +
+	"\fdaily_closes\x18\x02 \x03(\v2\x1b.lab.v1.PerpetualDailyCloseR\vdailyCloses\x12-\n" +
+	"\x12replay_restriction\x18\x03 \x01(\tR\x11replayRestriction\"3\n" +
+	"\x1bImportPerpetualMonthRequest\x12\x14\n" +
+	"\x05month\x18\x01 \x01(\tR\x05month\"R\n" +
+	"\x1cImportPerpetualMonthResponse\x122\n" +
+	"\aarchive\x18\x01 \x01(\v2\x18.lab.v1.PerpetualArchiveR\aarchive\"\xc4\x02\n" +
+	"\x10PerpetualArchive\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
+	"\n" +
+	"instrument\x18\x02 \x01(\tR\n" +
+	"instrument\x12 \n" +
+	"\ffrom_unix_ms\x18\x03 \x01(\x03R\n" +
+	"fromUnixMs\x12\"\n" +
+	"\runtil_unix_ms\x18\x04 \x01(\x03R\vuntilUnixMs\x12,\n" +
+	"\x12minutes_per_series\x18\x05 \x01(\x05R\x10minutesPerSeries\x12#\n" +
+	"\rfunding_rates\x18\x06 \x01(\x05R\ffundingRates\x12\x1f\n" +
+	"\vlast_sha256\x18\a \x01(\tR\n" +
+	"lastSha256\x12\x1f\n" +
+	"\vmark_sha256\x18\b \x01(\tR\n" +
+	"markSha256\x12%\n" +
+	"\x0efunding_sha256\x18\t \x01(\tR\rfundingSha256\"\x86\x01\n" +
+	"\x13PerpetualDailyClose\x12)\n" +
+	"\x11closed_at_unix_ms\x18\x01 \x01(\x03R\x0eclosedAtUnixMs\x12!\n" +
+	"\x04last\x18\x02 \x01(\v2\r.lab.v1.MoneyR\x04last\x12!\n" +
+	"\x04mark\x18\x03 \x01(\v2\r.lab.v1.MoneyR\x04mark2\xba\x04\n" +
 	"\vDataService\x12F\n" +
 	"\vGetOverview\x12\x1a.lab.v1.GetOverviewRequest\x1a\x1b.lab.v1.GetOverviewResponse\x12I\n" +
 	"\fListDatasets\x12\x1b.lab.v1.ListDatasetsRequest\x1a\x1c.lab.v1.ListDatasetsResponse\x12F\n" +
 	"\vGetCoverage\x12\x1a.lab.v1.GetCoverageRequest\x1a\x1b.lab.v1.GetCoverageResponse\x12X\n" +
 	"\x11ListQualityIssues\x12 .lab.v1.ListQualityIssuesRequest\x1a!.lab.v1.ListQualityIssuesResponse\x129\n" +
-	"\x06Import\x12\x15.lab.v1.ImportRequest\x1a\x16.lab.v1.ImportResponse0\x01B}\n" +
+	"\x06Import\x12\x15.lab.v1.ImportRequest\x1a\x16.lab.v1.ImportResponse0\x01\x12X\n" +
+	"\x11GetPerpetualMonth\x12 .lab.v1.GetPerpetualMonthRequest\x1a!.lab.v1.GetPerpetualMonthResponse\x12a\n" +
+	"\x14ImportPerpetualMonth\x12#.lab.v1.ImportPerpetualMonthRequest\x1a$.lab.v1.ImportPerpetualMonthResponseB}\n" +
 	"\n" +
 	"com.lab.v1B\tDataProtoP\x01Z+tradinglab/engine/internal/gen/lab/v1;labv1\xa2\x02\x03LXX\xaa\x02\x06Lab.V1\xca\x02\x06Lab\\V1\xe2\x02\x12Lab\\V1\\GPBMetadata\xea\x02\aLab::V1b\x06proto3"
 
@@ -1277,29 +1669,36 @@ func file_lab_v1_data_proto_rawDescGZIP() []byte {
 	return file_lab_v1_data_proto_rawDescData
 }
 
-var file_lab_v1_data_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_lab_v1_data_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_lab_v1_data_proto_goTypes = []any{
-	(*GetOverviewRequest)(nil),        // 0: lab.v1.GetOverviewRequest
-	(*GetOverviewResponse)(nil),       // 1: lab.v1.GetOverviewResponse
-	(*ResearchCapability)(nil),        // 2: lab.v1.ResearchCapability
-	(*Dataset)(nil),                   // 3: lab.v1.Dataset
-	(*ListDatasetsRequest)(nil),       // 4: lab.v1.ListDatasetsRequest
-	(*ListDatasetsResponse)(nil),      // 5: lab.v1.ListDatasetsResponse
-	(*GetCoverageRequest)(nil),        // 6: lab.v1.GetCoverageRequest
-	(*Coverage)(nil),                  // 7: lab.v1.Coverage
-	(*TimeRange)(nil),                 // 8: lab.v1.TimeRange
-	(*GetCoverageResponse)(nil),       // 9: lab.v1.GetCoverageResponse
-	(*QualityIssue)(nil),              // 10: lab.v1.QualityIssue
-	(*ListQualityIssuesRequest)(nil),  // 11: lab.v1.ListQualityIssuesRequest
-	(*ListQualityIssuesResponse)(nil), // 12: lab.v1.ListQualityIssuesResponse
-	(*ImportRequest)(nil),             // 13: lab.v1.ImportRequest
-	(*ImportResponse)(nil),            // 14: lab.v1.ImportResponse
-	(*ImportProgress)(nil),            // 15: lab.v1.ImportProgress
-	(*InstrumentKey)(nil),             // 16: lab.v1.InstrumentKey
+	(*GetOverviewRequest)(nil),           // 0: lab.v1.GetOverviewRequest
+	(*GetOverviewResponse)(nil),          // 1: lab.v1.GetOverviewResponse
+	(*ResearchCapability)(nil),           // 2: lab.v1.ResearchCapability
+	(*Dataset)(nil),                      // 3: lab.v1.Dataset
+	(*ListDatasetsRequest)(nil),          // 4: lab.v1.ListDatasetsRequest
+	(*ListDatasetsResponse)(nil),         // 5: lab.v1.ListDatasetsResponse
+	(*GetCoverageRequest)(nil),           // 6: lab.v1.GetCoverageRequest
+	(*Coverage)(nil),                     // 7: lab.v1.Coverage
+	(*TimeRange)(nil),                    // 8: lab.v1.TimeRange
+	(*GetCoverageResponse)(nil),          // 9: lab.v1.GetCoverageResponse
+	(*QualityIssue)(nil),                 // 10: lab.v1.QualityIssue
+	(*ListQualityIssuesRequest)(nil),     // 11: lab.v1.ListQualityIssuesRequest
+	(*ListQualityIssuesResponse)(nil),    // 12: lab.v1.ListQualityIssuesResponse
+	(*ImportRequest)(nil),                // 13: lab.v1.ImportRequest
+	(*ImportResponse)(nil),               // 14: lab.v1.ImportResponse
+	(*ImportProgress)(nil),               // 15: lab.v1.ImportProgress
+	(*GetPerpetualMonthRequest)(nil),     // 16: lab.v1.GetPerpetualMonthRequest
+	(*GetPerpetualMonthResponse)(nil),    // 17: lab.v1.GetPerpetualMonthResponse
+	(*ImportPerpetualMonthRequest)(nil),  // 18: lab.v1.ImportPerpetualMonthRequest
+	(*ImportPerpetualMonthResponse)(nil), // 19: lab.v1.ImportPerpetualMonthResponse
+	(*PerpetualArchive)(nil),             // 20: lab.v1.PerpetualArchive
+	(*PerpetualDailyClose)(nil),          // 21: lab.v1.PerpetualDailyClose
+	(*InstrumentKey)(nil),                // 22: lab.v1.InstrumentKey
+	(*Money)(nil),                        // 23: lab.v1.Money
 }
 var file_lab_v1_data_proto_depIdxs = []int32{
 	2,  // 0: lab.v1.GetOverviewResponse.research_capabilities:type_name -> lab.v1.ResearchCapability
-	16, // 1: lab.v1.ResearchCapability.instrument:type_name -> lab.v1.InstrumentKey
+	22, // 1: lab.v1.ResearchCapability.instrument:type_name -> lab.v1.InstrumentKey
 	3,  // 2: lab.v1.ListDatasetsResponse.datasets:type_name -> lab.v1.Dataset
 	8,  // 3: lab.v1.Coverage.problems:type_name -> lab.v1.TimeRange
 	8,  // 4: lab.v1.Coverage.segments:type_name -> lab.v1.TimeRange
@@ -1307,21 +1706,30 @@ var file_lab_v1_data_proto_depIdxs = []int32{
 	10, // 6: lab.v1.ListQualityIssuesResponse.issues:type_name -> lab.v1.QualityIssue
 	15, // 7: lab.v1.ImportResponse.progress:type_name -> lab.v1.ImportProgress
 	3,  // 8: lab.v1.ImportResponse.dataset:type_name -> lab.v1.Dataset
-	0,  // 9: lab.v1.DataService.GetOverview:input_type -> lab.v1.GetOverviewRequest
-	4,  // 10: lab.v1.DataService.ListDatasets:input_type -> lab.v1.ListDatasetsRequest
-	6,  // 11: lab.v1.DataService.GetCoverage:input_type -> lab.v1.GetCoverageRequest
-	11, // 12: lab.v1.DataService.ListQualityIssues:input_type -> lab.v1.ListQualityIssuesRequest
-	13, // 13: lab.v1.DataService.Import:input_type -> lab.v1.ImportRequest
-	1,  // 14: lab.v1.DataService.GetOverview:output_type -> lab.v1.GetOverviewResponse
-	5,  // 15: lab.v1.DataService.ListDatasets:output_type -> lab.v1.ListDatasetsResponse
-	9,  // 16: lab.v1.DataService.GetCoverage:output_type -> lab.v1.GetCoverageResponse
-	12, // 17: lab.v1.DataService.ListQualityIssues:output_type -> lab.v1.ListQualityIssuesResponse
-	14, // 18: lab.v1.DataService.Import:output_type -> lab.v1.ImportResponse
-	14, // [14:19] is the sub-list for method output_type
-	9,  // [9:14] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	20, // 9: lab.v1.GetPerpetualMonthResponse.archive:type_name -> lab.v1.PerpetualArchive
+	21, // 10: lab.v1.GetPerpetualMonthResponse.daily_closes:type_name -> lab.v1.PerpetualDailyClose
+	20, // 11: lab.v1.ImportPerpetualMonthResponse.archive:type_name -> lab.v1.PerpetualArchive
+	23, // 12: lab.v1.PerpetualDailyClose.last:type_name -> lab.v1.Money
+	23, // 13: lab.v1.PerpetualDailyClose.mark:type_name -> lab.v1.Money
+	0,  // 14: lab.v1.DataService.GetOverview:input_type -> lab.v1.GetOverviewRequest
+	4,  // 15: lab.v1.DataService.ListDatasets:input_type -> lab.v1.ListDatasetsRequest
+	6,  // 16: lab.v1.DataService.GetCoverage:input_type -> lab.v1.GetCoverageRequest
+	11, // 17: lab.v1.DataService.ListQualityIssues:input_type -> lab.v1.ListQualityIssuesRequest
+	13, // 18: lab.v1.DataService.Import:input_type -> lab.v1.ImportRequest
+	16, // 19: lab.v1.DataService.GetPerpetualMonth:input_type -> lab.v1.GetPerpetualMonthRequest
+	18, // 20: lab.v1.DataService.ImportPerpetualMonth:input_type -> lab.v1.ImportPerpetualMonthRequest
+	1,  // 21: lab.v1.DataService.GetOverview:output_type -> lab.v1.GetOverviewResponse
+	5,  // 22: lab.v1.DataService.ListDatasets:output_type -> lab.v1.ListDatasetsResponse
+	9,  // 23: lab.v1.DataService.GetCoverage:output_type -> lab.v1.GetCoverageResponse
+	12, // 24: lab.v1.DataService.ListQualityIssues:output_type -> lab.v1.ListQualityIssuesResponse
+	14, // 25: lab.v1.DataService.Import:output_type -> lab.v1.ImportResponse
+	17, // 26: lab.v1.DataService.GetPerpetualMonth:output_type -> lab.v1.GetPerpetualMonthResponse
+	19, // 27: lab.v1.DataService.ImportPerpetualMonth:output_type -> lab.v1.ImportPerpetualMonthResponse
+	21, // [21:28] is the sub-list for method output_type
+	14, // [14:21] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_lab_v1_data_proto_init() }
@@ -1330,6 +1738,7 @@ func file_lab_v1_data_proto_init() {
 		return
 	}
 	file_lab_v1_workspace_proto_init()
+	file_lab_v1_common_proto_init()
 	file_lab_v1_data_proto_msgTypes[14].OneofWrappers = []any{
 		(*ImportResponse_Progress)(nil),
 		(*ImportResponse_Dataset)(nil),
@@ -1340,7 +1749,7 @@ func file_lab_v1_data_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lab_v1_data_proto_rawDesc), len(file_lab_v1_data_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

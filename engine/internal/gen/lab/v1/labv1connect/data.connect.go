@@ -45,6 +45,12 @@ const (
 	DataServiceListQualityIssuesProcedure = "/lab.v1.DataService/ListQualityIssues"
 	// DataServiceImportProcedure is the fully-qualified name of the DataService's Import RPC.
 	DataServiceImportProcedure = "/lab.v1.DataService/Import"
+	// DataServiceGetPerpetualMonthProcedure is the fully-qualified name of the DataService's
+	// GetPerpetualMonth RPC.
+	DataServiceGetPerpetualMonthProcedure = "/lab.v1.DataService/GetPerpetualMonth"
+	// DataServiceImportPerpetualMonthProcedure is the fully-qualified name of the DataService's
+	// ImportPerpetualMonth RPC.
+	DataServiceImportPerpetualMonthProcedure = "/lab.v1.DataService/ImportPerpetualMonth"
 )
 
 // DataServiceClient is a client for the lab.v1.DataService service.
@@ -56,6 +62,8 @@ type DataServiceClient interface {
 	// Imports archive files for each symbol, then creates one dataset version per
 	// symbol. Streams progress; the stream ends after the last dataset.
 	Import(context.Context, *connect.Request[v1.ImportRequest]) (*connect.ServerStreamForClient[v1.ImportResponse], error)
+	GetPerpetualMonth(context.Context, *connect.Request[v1.GetPerpetualMonthRequest]) (*connect.Response[v1.GetPerpetualMonthResponse], error)
+	ImportPerpetualMonth(context.Context, *connect.Request[v1.ImportPerpetualMonthRequest]) (*connect.Response[v1.ImportPerpetualMonthResponse], error)
 }
 
 // NewDataServiceClient constructs a client for the lab.v1.DataService service. By default, it uses
@@ -99,16 +107,30 @@ func NewDataServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(dataServiceMethods.ByName("Import")),
 			connect.WithClientOptions(opts...),
 		),
+		getPerpetualMonth: connect.NewClient[v1.GetPerpetualMonthRequest, v1.GetPerpetualMonthResponse](
+			httpClient,
+			baseURL+DataServiceGetPerpetualMonthProcedure,
+			connect.WithSchema(dataServiceMethods.ByName("GetPerpetualMonth")),
+			connect.WithClientOptions(opts...),
+		),
+		importPerpetualMonth: connect.NewClient[v1.ImportPerpetualMonthRequest, v1.ImportPerpetualMonthResponse](
+			httpClient,
+			baseURL+DataServiceImportPerpetualMonthProcedure,
+			connect.WithSchema(dataServiceMethods.ByName("ImportPerpetualMonth")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // dataServiceClient implements DataServiceClient.
 type dataServiceClient struct {
-	getOverview       *connect.Client[v1.GetOverviewRequest, v1.GetOverviewResponse]
-	listDatasets      *connect.Client[v1.ListDatasetsRequest, v1.ListDatasetsResponse]
-	getCoverage       *connect.Client[v1.GetCoverageRequest, v1.GetCoverageResponse]
-	listQualityIssues *connect.Client[v1.ListQualityIssuesRequest, v1.ListQualityIssuesResponse]
-	_import           *connect.Client[v1.ImportRequest, v1.ImportResponse]
+	getOverview          *connect.Client[v1.GetOverviewRequest, v1.GetOverviewResponse]
+	listDatasets         *connect.Client[v1.ListDatasetsRequest, v1.ListDatasetsResponse]
+	getCoverage          *connect.Client[v1.GetCoverageRequest, v1.GetCoverageResponse]
+	listQualityIssues    *connect.Client[v1.ListQualityIssuesRequest, v1.ListQualityIssuesResponse]
+	_import              *connect.Client[v1.ImportRequest, v1.ImportResponse]
+	getPerpetualMonth    *connect.Client[v1.GetPerpetualMonthRequest, v1.GetPerpetualMonthResponse]
+	importPerpetualMonth *connect.Client[v1.ImportPerpetualMonthRequest, v1.ImportPerpetualMonthResponse]
 }
 
 // GetOverview calls lab.v1.DataService.GetOverview.
@@ -136,6 +158,16 @@ func (c *dataServiceClient) Import(ctx context.Context, req *connect.Request[v1.
 	return c._import.CallServerStream(ctx, req)
 }
 
+// GetPerpetualMonth calls lab.v1.DataService.GetPerpetualMonth.
+func (c *dataServiceClient) GetPerpetualMonth(ctx context.Context, req *connect.Request[v1.GetPerpetualMonthRequest]) (*connect.Response[v1.GetPerpetualMonthResponse], error) {
+	return c.getPerpetualMonth.CallUnary(ctx, req)
+}
+
+// ImportPerpetualMonth calls lab.v1.DataService.ImportPerpetualMonth.
+func (c *dataServiceClient) ImportPerpetualMonth(ctx context.Context, req *connect.Request[v1.ImportPerpetualMonthRequest]) (*connect.Response[v1.ImportPerpetualMonthResponse], error) {
+	return c.importPerpetualMonth.CallUnary(ctx, req)
+}
+
 // DataServiceHandler is an implementation of the lab.v1.DataService service.
 type DataServiceHandler interface {
 	GetOverview(context.Context, *connect.Request[v1.GetOverviewRequest]) (*connect.Response[v1.GetOverviewResponse], error)
@@ -145,6 +177,8 @@ type DataServiceHandler interface {
 	// Imports archive files for each symbol, then creates one dataset version per
 	// symbol. Streams progress; the stream ends after the last dataset.
 	Import(context.Context, *connect.Request[v1.ImportRequest], *connect.ServerStream[v1.ImportResponse]) error
+	GetPerpetualMonth(context.Context, *connect.Request[v1.GetPerpetualMonthRequest]) (*connect.Response[v1.GetPerpetualMonthResponse], error)
+	ImportPerpetualMonth(context.Context, *connect.Request[v1.ImportPerpetualMonthRequest]) (*connect.Response[v1.ImportPerpetualMonthResponse], error)
 }
 
 // NewDataServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -184,6 +218,18 @@ func NewDataServiceHandler(svc DataServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(dataServiceMethods.ByName("Import")),
 		connect.WithHandlerOptions(opts...),
 	)
+	dataServiceGetPerpetualMonthHandler := connect.NewUnaryHandler(
+		DataServiceGetPerpetualMonthProcedure,
+		svc.GetPerpetualMonth,
+		connect.WithSchema(dataServiceMethods.ByName("GetPerpetualMonth")),
+		connect.WithHandlerOptions(opts...),
+	)
+	dataServiceImportPerpetualMonthHandler := connect.NewUnaryHandler(
+		DataServiceImportPerpetualMonthProcedure,
+		svc.ImportPerpetualMonth,
+		connect.WithSchema(dataServiceMethods.ByName("ImportPerpetualMonth")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/lab.v1.DataService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case DataServiceGetOverviewProcedure:
@@ -196,6 +242,10 @@ func NewDataServiceHandler(svc DataServiceHandler, opts ...connect.HandlerOption
 			dataServiceListQualityIssuesHandler.ServeHTTP(w, r)
 		case DataServiceImportProcedure:
 			dataServiceImportHandler.ServeHTTP(w, r)
+		case DataServiceGetPerpetualMonthProcedure:
+			dataServiceGetPerpetualMonthHandler.ServeHTTP(w, r)
+		case DataServiceImportPerpetualMonthProcedure:
+			dataServiceImportPerpetualMonthHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -223,4 +273,12 @@ func (UnimplementedDataServiceHandler) ListQualityIssues(context.Context, *conne
 
 func (UnimplementedDataServiceHandler) Import(context.Context, *connect.Request[v1.ImportRequest], *connect.ServerStream[v1.ImportResponse]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.DataService.Import is not implemented"))
+}
+
+func (UnimplementedDataServiceHandler) GetPerpetualMonth(context.Context, *connect.Request[v1.GetPerpetualMonthRequest]) (*connect.Response[v1.GetPerpetualMonthResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.DataService.GetPerpetualMonth is not implemented"))
+}
+
+func (UnimplementedDataServiceHandler) ImportPerpetualMonth(context.Context, *connect.Request[v1.ImportPerpetualMonthRequest]) (*connect.Response[v1.ImportPerpetualMonthResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.DataService.ImportPerpetualMonth is not implemented"))
 }

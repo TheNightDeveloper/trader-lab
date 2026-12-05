@@ -3,6 +3,7 @@ syntax = "proto3";
 package lab.v1;
 
 import "lab/v1/workspace.proto";
+import "lab/v1/common.proto";
 
 // DataService: datasets, coverage, quality issues, live feed, archive import.
 service DataService {
@@ -13,6 +14,8 @@ service DataService {
   // Imports archive files for each symbol, then creates one dataset version per
   // symbol. Streams progress; the stream ends after the last dataset.
   rpc Import(ImportRequest) returns (stream ImportResponse);
+  rpc GetPerpetualMonth(GetPerpetualMonthRequest) returns (GetPerpetualMonthResponse);
+  rpc ImportPerpetualMonth(ImportPerpetualMonthRequest) returns (ImportPerpetualMonthResponse);
 }
 
 message GetOverviewRequest {}
@@ -128,4 +131,41 @@ message ImportProgress {
   int32 inserted = 6;
   int32 corrections = 7;
   int32 missing = 8;
+}
+
+message GetPerpetualMonthRequest {
+  string month = 1; // closed UTC month, YYYY-MM
+}
+
+message GetPerpetualMonthResponse {
+  // Absent if the selected month has no committed archive.
+  PerpetualArchive archive = 1;
+  repeated PerpetualDailyClose daily_closes = 2;
+  string replay_restriction = 3; // user-facing missing evidence
+}
+
+message ImportPerpetualMonthRequest {
+  string month = 1; // closed UTC month, YYYY-MM
+}
+
+message ImportPerpetualMonthResponse {
+  PerpetualArchive archive = 1;
+}
+
+message PerpetualArchive {
+  string id = 1; // immutable content identity
+  string instrument = 2; // venue-qualified perpetual, independent of spot
+  int64 from_unix_ms = 3;
+  int64 until_unix_ms = 4;
+  int32 minutes_per_series = 5;
+  int32 funding_rates = 6;
+  string last_sha256 = 7;
+  string mark_sha256 = 8;
+  string funding_sha256 = 9;
+}
+
+message PerpetualDailyClose {
+  int64 closed_at_unix_ms = 1;
+  Money last = 2;
+  Money mark = 3;
 }

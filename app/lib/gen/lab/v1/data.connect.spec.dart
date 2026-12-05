@@ -47,4 +47,18 @@ abstract final class DataService {
     labv1data.ImportRequest.new,
     labv1data.ImportResponse.new,
   );
+
+  static const getPerpetualMonth = connect.Spec(
+    '/$name/GetPerpetualMonth',
+    connect.StreamType.unary,
+    labv1data.GetPerpetualMonthRequest.new,
+    labv1data.GetPerpetualMonthResponse.new,
+  );
+
+  static const importPerpetualMonth = connect.Spec(
+    '/$name/ImportPerpetualMonth',
+    connect.StreamType.unary,
+    labv1data.ImportPerpetualMonthRequest.new,
+    labv1data.ImportPerpetualMonthResponse.new,
+  );
 }
