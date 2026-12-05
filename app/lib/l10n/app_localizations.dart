@@ -2583,6 +2583,78 @@ abstract class L10n {
   /// **'قطعی'**
   String get issueOutage;
 
+  /// No description provided for @perpArchiveTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'آرشیو قرارداد دائمی'**
+  String get perpArchiveTitle;
+
+  /// No description provided for @perpArchiveMonth.
+  ///
+  /// In fa, this message translates to:
+  /// **'ماه بسته‌شده (UTC)'**
+  String get perpArchiveMonth;
+
+  /// No description provided for @perpArchiveMonthError.
+  ///
+  /// In fa, this message translates to:
+  /// **'ماه بسته‌شده را با قالب YYYY-MM وارد کنید.'**
+  String get perpArchiveMonthError;
+
+  /// No description provided for @perpArchiveImport.
+  ///
+  /// In fa, this message translates to:
+  /// **'واردسازی آرشیو ماه'**
+  String get perpArchiveImport;
+
+  /// No description provided for @perpArchiveImporting.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال دریافت و بررسی آرشیو…'**
+  String get perpArchiveImporting;
+
+  /// No description provided for @perpArchiveEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'آرشیوی برای این ماه ذخیره نشده است.'**
+  String get perpArchiveEmpty;
+
+  /// No description provided for @perpArchiveLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال خواندن پوشش ماه…'**
+  String get perpArchiveLoading;
+
+  /// No description provided for @perpArchiveMinutes.
+  ///
+  /// In fa, this message translates to:
+  /// **'کندل یک‌دقیقه‌ای در هر سری'**
+  String get perpArchiveMinutes;
+
+  /// No description provided for @perpArchiveFundingRates.
+  ///
+  /// In fa, this message translates to:
+  /// **'رکورد نرخ Funding'**
+  String get perpArchiveFundingRates;
+
+  /// No description provided for @perpArchiveDailyCloses.
+  ///
+  /// In fa, this message translates to:
+  /// **'قیمت بسته‌شدن هر روز (USDT، UTC)'**
+  String get perpArchiveDailyCloses;
+
+  /// No description provided for @perpArchiveLast.
+  ///
+  /// In fa, this message translates to:
+  /// **'Last'**
+  String get perpArchiveLast;
+
+  /// No description provided for @perpArchiveMark.
+  ///
+  /// In fa, this message translates to:
+  /// **'Mark'**
+  String get perpArchiveMark;
+
   /// No description provided for @dataImport.
   ///
   /// In fa, this message translates to:

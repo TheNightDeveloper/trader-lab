@@ -2,6 +2,19 @@
 
 Update at the end of every session.
 
+## P5 Perpetual archive import and coverage (2026-12-05)
+
+The Data screen imports a closed UTC month of Binance USDⓈ-M BTCUSDT into
+PostgreSQL and shows each day's separate Last and Mark close with the stored
+coverage counts. A transaction publishes both minute series and the reported
+funding rates together. The content ID pins the archive checksums and
+availability assumption. Reimporting those inputs returns the same version,
+while a correction creates a new version alongside existing evidence.
+
+The archive is available to inspect. Exact replay still needs the actual Mark
+at each funding settlement and point-in-time maintenance tiers. The public
+archive smoke run encountered a TLS timeout fetching the venue checksum.
+
 ## P4 and P5 correctness fixes (2026-12-03)
 
 Shadow retains captured observations and decisions when the recorded engine

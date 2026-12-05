@@ -15,6 +15,7 @@ import '../page_frame.dart';
 import 'coverage_timeline.dart';
 import 'data_providers.dart';
 import 'import_form.dart';
+import 'perpetual_archive_card.dart';
 
 class DataScreen extends ConsumerStatefulWidget {
   const DataScreen({super.key, this.now});
@@ -35,7 +36,12 @@ class _DataScreenState extends ConsumerState<DataScreen> {
     return LayoutBuilder(
       builder: (context, box) {
         final wide = box.maxWidth >= 1100;
-        final main = [_datasets(l), _coverage(l), _issues(l)];
+        final main = [
+          _datasets(l),
+          _coverage(l),
+          PerpetualArchiveCard(today: widget.now),
+          _issues(l),
+        ];
         final aside = SectionCard(
           title: l.dataImport,
           child: symbols.isEmpty

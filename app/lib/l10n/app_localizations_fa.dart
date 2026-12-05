@@ -1372,6 +1372,43 @@ class L10nFa extends L10n {
   String get issueOutage => 'قطعی';
 
   @override
+  String get perpArchiveTitle => 'آرشیو قرارداد دائمی';
+
+  @override
+  String get perpArchiveMonth => 'ماه بسته‌شده (UTC)';
+
+  @override
+  String get perpArchiveMonthError =>
+      'ماه بسته‌شده را با قالب YYYY-MM وارد کنید.';
+
+  @override
+  String get perpArchiveImport => 'واردسازی آرشیو ماه';
+
+  @override
+  String get perpArchiveImporting => 'در حال دریافت و بررسی آرشیو…';
+
+  @override
+  String get perpArchiveEmpty => 'آرشیوی برای این ماه ذخیره نشده است.';
+
+  @override
+  String get perpArchiveLoading => 'در حال خواندن پوشش ماه…';
+
+  @override
+  String get perpArchiveMinutes => 'کندل یک‌دقیقه‌ای در هر سری';
+
+  @override
+  String get perpArchiveFundingRates => 'رکورد نرخ Funding';
+
+  @override
+  String get perpArchiveDailyCloses => 'قیمت بسته‌شدن هر روز (USDT، UTC)';
+
+  @override
+  String get perpArchiveLast => 'Last';
+
+  @override
+  String get perpArchiveMark => 'Mark';
+
+  @override
   String get dataImport => 'واردسازی تاریخچه';
 
   @override
