@@ -1207,6 +1207,7 @@ type GetPerpetualMonthResponse struct {
 	DailyCloses       []*PerpetualDailyClose    `protobuf:"bytes,2,rep,name=daily_closes,json=dailyCloses,proto3" json:"daily_closes,omitempty"`
 	ReplayRestriction string                    `protobuf:"bytes,3,opt,name=replay_restriction,json=replayRestriction,proto3" json:"replay_restriction,omitempty"` // user-facing missing evidence
 	FundingEvidence   *PerpetualFundingEvidence `protobuf:"bytes,4,opt,name=funding_evidence,json=fundingEvidence,proto3" json:"funding_evidence,omitempty"`
+	MarginSchedule    *PerpetualMarginSchedule  `protobuf:"bytes,5,opt,name=margin_schedule,json=marginSchedule,proto3" json:"margin_schedule,omitempty"` // present only for full archive coverage
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -1265,6 +1266,13 @@ func (x *GetPerpetualMonthResponse) GetReplayRestriction() string {
 func (x *GetPerpetualMonthResponse) GetFundingEvidence() *PerpetualFundingEvidence {
 	if x != nil {
 		return x.FundingEvidence
+	}
+	return nil
+}
+
+func (x *GetPerpetualMonthResponse) GetMarginSchedule() *PerpetualMarginSchedule {
+	if x != nil {
+		return x.MarginSchedule
 	}
 	return nil
 }
@@ -1681,6 +1689,150 @@ func (x *PerpetualFundingEvidence) GetVerifiedAtUnixMs() int64 {
 	return 0
 }
 
+type PerpetualMarginSchedule struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Revision      string                 `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
+	FromUnixMs    int64                  `protobuf:"varint,2,opt,name=from_unix_ms,json=fromUnixMs,proto3" json:"from_unix_ms,omitempty"`
+	UntilUnixMs   int64                  `protobuf:"varint,3,opt,name=until_unix_ms,json=untilUnixMs,proto3" json:"until_unix_ms,omitempty"` // exclusive
+	Sources       []string               `protobuf:"bytes,4,rep,name=sources,proto3" json:"sources,omitempty"`
+	Tiers         []*PerpetualMarginTier `protobuf:"bytes,5,rep,name=tiers,proto3" json:"tiers,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PerpetualMarginSchedule) Reset() {
+	*x = PerpetualMarginSchedule{}
+	mi := &file_lab_v1_data_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PerpetualMarginSchedule) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PerpetualMarginSchedule) ProtoMessage() {}
+
+func (x *PerpetualMarginSchedule) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_data_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PerpetualMarginSchedule.ProtoReflect.Descriptor instead.
+func (*PerpetualMarginSchedule) Descriptor() ([]byte, []int) {
+	return file_lab_v1_data_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *PerpetualMarginSchedule) GetRevision() string {
+	if x != nil {
+		return x.Revision
+	}
+	return ""
+}
+
+func (x *PerpetualMarginSchedule) GetFromUnixMs() int64 {
+	if x != nil {
+		return x.FromUnixMs
+	}
+	return 0
+}
+
+func (x *PerpetualMarginSchedule) GetUntilUnixMs() int64 {
+	if x != nil {
+		return x.UntilUnixMs
+	}
+	return 0
+}
+
+func (x *PerpetualMarginSchedule) GetSources() []string {
+	if x != nil {
+		return x.Sources
+	}
+	return nil
+}
+
+func (x *PerpetualMarginSchedule) GetTiers() []*PerpetualMarginTier {
+	if x != nil {
+		return x.Tiers
+	}
+	return nil
+}
+
+type PerpetualMarginTier struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	NotionalCap        *Money                 `protobuf:"bytes,1,opt,name=notional_cap,json=notionalCap,proto3" json:"notional_cap,omitempty"` // inclusive
+	MaxInitialLeverage int32                  `protobuf:"varint,2,opt,name=max_initial_leverage,json=maxInitialLeverage,proto3" json:"max_initial_leverage,omitempty"`
+	MaintenanceRate    *Decimal               `protobuf:"bytes,3,opt,name=maintenance_rate,json=maintenanceRate,proto3" json:"maintenance_rate,omitempty"`
+	MarginAtCap        *Money                 `protobuf:"bytes,4,opt,name=margin_at_cap,json=marginAtCap,proto3" json:"margin_at_cap,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *PerpetualMarginTier) Reset() {
+	*x = PerpetualMarginTier{}
+	mi := &file_lab_v1_data_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PerpetualMarginTier) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PerpetualMarginTier) ProtoMessage() {}
+
+func (x *PerpetualMarginTier) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_data_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PerpetualMarginTier.ProtoReflect.Descriptor instead.
+func (*PerpetualMarginTier) Descriptor() ([]byte, []int) {
+	return file_lab_v1_data_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *PerpetualMarginTier) GetNotionalCap() *Money {
+	if x != nil {
+		return x.NotionalCap
+	}
+	return nil
+}
+
+func (x *PerpetualMarginTier) GetMaxInitialLeverage() int32 {
+	if x != nil {
+		return x.MaxInitialLeverage
+	}
+	return 0
+}
+
+func (x *PerpetualMarginTier) GetMaintenanceRate() *Decimal {
+	if x != nil {
+		return x.MaintenanceRate
+	}
+	return nil
+}
+
+func (x *PerpetualMarginTier) GetMarginAtCap() *Money {
+	if x != nil {
+		return x.MarginAtCap
+	}
+	return nil
+}
+
 var File_lab_v1_data_proto protoreflect.FileDescriptor
 
 const file_lab_v1_data_proto_rawDesc = "" +
@@ -1782,12 +1934,13 @@ const file_lab_v1_data_proto_rawDesc = "" +
 	"\vcorrections\x18\a \x01(\x05R\vcorrections\x12\x18\n" +
 	"\amissing\x18\b \x01(\x05R\amissing\"0\n" +
 	"\x18GetPerpetualMonthRequest\x12\x14\n" +
-	"\x05month\x18\x01 \x01(\tR\x05month\"\x8b\x02\n" +
+	"\x05month\x18\x01 \x01(\tR\x05month\"\xd5\x02\n" +
 	"\x19GetPerpetualMonthResponse\x122\n" +
 	"\aarchive\x18\x01 \x01(\v2\x18.lab.v1.PerpetualArchiveR\aarchive\x12>\n" +
 	"\fdaily_closes\x18\x02 \x03(\v2\x1b.lab.v1.PerpetualDailyCloseR\vdailyCloses\x12-\n" +
 	"\x12replay_restriction\x18\x03 \x01(\tR\x11replayRestriction\x12K\n" +
-	"\x10funding_evidence\x18\x04 \x01(\v2 .lab.v1.PerpetualFundingEvidenceR\x0ffundingEvidence\"3\n" +
+	"\x10funding_evidence\x18\x04 \x01(\v2 .lab.v1.PerpetualFundingEvidenceR\x0ffundingEvidence\x12H\n" +
+	"\x0fmargin_schedule\x18\x05 \x01(\v2\x1f.lab.v1.PerpetualMarginScheduleR\x0emarginSchedule\"3\n" +
 	"\x1bImportPerpetualMonthRequest\x12\x14\n" +
 	"\x05month\x18\x01 \x01(\tR\x05month\"R\n" +
 	"\x1cImportPerpetualMonthResponse\x122\n" +
@@ -1820,7 +1973,19 @@ const file_lab_v1_data_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12)\n" +
 	"\x10settlement_count\x18\x02 \x01(\x05R\x0fsettlementCount\x12#\n" +
 	"\rsource_sha256\x18\x03 \x01(\tR\fsourceSha256\x12-\n" +
-	"\x13verified_at_unix_ms\x18\x04 \x01(\x03R\x10verifiedAtUnixMs2\xa3\x05\n" +
+	"\x13verified_at_unix_ms\x18\x04 \x01(\x03R\x10verifiedAtUnixMs\"\xc8\x01\n" +
+	"\x17PerpetualMarginSchedule\x12\x1a\n" +
+	"\brevision\x18\x01 \x01(\tR\brevision\x12 \n" +
+	"\ffrom_unix_ms\x18\x02 \x01(\x03R\n" +
+	"fromUnixMs\x12\"\n" +
+	"\runtil_unix_ms\x18\x03 \x01(\x03R\vuntilUnixMs\x12\x18\n" +
+	"\asources\x18\x04 \x03(\tR\asources\x121\n" +
+	"\x05tiers\x18\x05 \x03(\v2\x1b.lab.v1.PerpetualMarginTierR\x05tiers\"\xe8\x01\n" +
+	"\x13PerpetualMarginTier\x120\n" +
+	"\fnotional_cap\x18\x01 \x01(\v2\r.lab.v1.MoneyR\vnotionalCap\x120\n" +
+	"\x14max_initial_leverage\x18\x02 \x01(\x05R\x12maxInitialLeverage\x12:\n" +
+	"\x10maintenance_rate\x18\x03 \x01(\v2\x0f.lab.v1.DecimalR\x0fmaintenanceRate\x121\n" +
+	"\rmargin_at_cap\x18\x04 \x01(\v2\r.lab.v1.MoneyR\vmarginAtCap2\xa3\x05\n" +
 	"\vDataService\x12F\n" +
 	"\vGetOverview\x12\x1a.lab.v1.GetOverviewRequest\x1a\x1b.lab.v1.GetOverviewResponse\x12I\n" +
 	"\fListDatasets\x12\x1b.lab.v1.ListDatasetsRequest\x1a\x1c.lab.v1.ListDatasetsResponse\x12F\n" +
@@ -1845,7 +2010,7 @@ func file_lab_v1_data_proto_rawDescGZIP() []byte {
 	return file_lab_v1_data_proto_rawDescData
 }
 
-var file_lab_v1_data_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_lab_v1_data_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_lab_v1_data_proto_goTypes = []any{
 	(*GetOverviewRequest)(nil),             // 0: lab.v1.GetOverviewRequest
 	(*GetOverviewResponse)(nil),            // 1: lab.v1.GetOverviewResponse
@@ -1872,12 +2037,15 @@ var file_lab_v1_data_proto_goTypes = []any{
 	(*VerifyPerpetualFundingRequest)(nil),  // 22: lab.v1.VerifyPerpetualFundingRequest
 	(*VerifyPerpetualFundingResponse)(nil), // 23: lab.v1.VerifyPerpetualFundingResponse
 	(*PerpetualFundingEvidence)(nil),       // 24: lab.v1.PerpetualFundingEvidence
-	(*InstrumentKey)(nil),                  // 25: lab.v1.InstrumentKey
-	(*Money)(nil),                          // 26: lab.v1.Money
+	(*PerpetualMarginSchedule)(nil),        // 25: lab.v1.PerpetualMarginSchedule
+	(*PerpetualMarginTier)(nil),            // 26: lab.v1.PerpetualMarginTier
+	(*InstrumentKey)(nil),                  // 27: lab.v1.InstrumentKey
+	(*Money)(nil),                          // 28: lab.v1.Money
+	(*Decimal)(nil),                        // 29: lab.v1.Decimal
 }
 var file_lab_v1_data_proto_depIdxs = []int32{
 	2,  // 0: lab.v1.GetOverviewResponse.research_capabilities:type_name -> lab.v1.ResearchCapability
-	25, // 1: lab.v1.ResearchCapability.instrument:type_name -> lab.v1.InstrumentKey
+	27, // 1: lab.v1.ResearchCapability.instrument:type_name -> lab.v1.InstrumentKey
 	3,  // 2: lab.v1.ListDatasetsResponse.datasets:type_name -> lab.v1.Dataset
 	8,  // 3: lab.v1.Coverage.problems:type_name -> lab.v1.TimeRange
 	8,  // 4: lab.v1.Coverage.segments:type_name -> lab.v1.TimeRange
@@ -1888,31 +2056,36 @@ var file_lab_v1_data_proto_depIdxs = []int32{
 	20, // 9: lab.v1.GetPerpetualMonthResponse.archive:type_name -> lab.v1.PerpetualArchive
 	21, // 10: lab.v1.GetPerpetualMonthResponse.daily_closes:type_name -> lab.v1.PerpetualDailyClose
 	24, // 11: lab.v1.GetPerpetualMonthResponse.funding_evidence:type_name -> lab.v1.PerpetualFundingEvidence
-	20, // 12: lab.v1.ImportPerpetualMonthResponse.archive:type_name -> lab.v1.PerpetualArchive
-	26, // 13: lab.v1.PerpetualDailyClose.last:type_name -> lab.v1.Money
-	26, // 14: lab.v1.PerpetualDailyClose.mark:type_name -> lab.v1.Money
-	24, // 15: lab.v1.VerifyPerpetualFundingResponse.funding_evidence:type_name -> lab.v1.PerpetualFundingEvidence
-	0,  // 16: lab.v1.DataService.GetOverview:input_type -> lab.v1.GetOverviewRequest
-	4,  // 17: lab.v1.DataService.ListDatasets:input_type -> lab.v1.ListDatasetsRequest
-	6,  // 18: lab.v1.DataService.GetCoverage:input_type -> lab.v1.GetCoverageRequest
-	11, // 19: lab.v1.DataService.ListQualityIssues:input_type -> lab.v1.ListQualityIssuesRequest
-	13, // 20: lab.v1.DataService.Import:input_type -> lab.v1.ImportRequest
-	16, // 21: lab.v1.DataService.GetPerpetualMonth:input_type -> lab.v1.GetPerpetualMonthRequest
-	18, // 22: lab.v1.DataService.ImportPerpetualMonth:input_type -> lab.v1.ImportPerpetualMonthRequest
-	22, // 23: lab.v1.DataService.VerifyPerpetualFunding:input_type -> lab.v1.VerifyPerpetualFundingRequest
-	1,  // 24: lab.v1.DataService.GetOverview:output_type -> lab.v1.GetOverviewResponse
-	5,  // 25: lab.v1.DataService.ListDatasets:output_type -> lab.v1.ListDatasetsResponse
-	9,  // 26: lab.v1.DataService.GetCoverage:output_type -> lab.v1.GetCoverageResponse
-	12, // 27: lab.v1.DataService.ListQualityIssues:output_type -> lab.v1.ListQualityIssuesResponse
-	14, // 28: lab.v1.DataService.Import:output_type -> lab.v1.ImportResponse
-	17, // 29: lab.v1.DataService.GetPerpetualMonth:output_type -> lab.v1.GetPerpetualMonthResponse
-	19, // 30: lab.v1.DataService.ImportPerpetualMonth:output_type -> lab.v1.ImportPerpetualMonthResponse
-	23, // 31: lab.v1.DataService.VerifyPerpetualFunding:output_type -> lab.v1.VerifyPerpetualFundingResponse
-	24, // [24:32] is the sub-list for method output_type
-	16, // [16:24] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	25, // 12: lab.v1.GetPerpetualMonthResponse.margin_schedule:type_name -> lab.v1.PerpetualMarginSchedule
+	20, // 13: lab.v1.ImportPerpetualMonthResponse.archive:type_name -> lab.v1.PerpetualArchive
+	28, // 14: lab.v1.PerpetualDailyClose.last:type_name -> lab.v1.Money
+	28, // 15: lab.v1.PerpetualDailyClose.mark:type_name -> lab.v1.Money
+	24, // 16: lab.v1.VerifyPerpetualFundingResponse.funding_evidence:type_name -> lab.v1.PerpetualFundingEvidence
+	26, // 17: lab.v1.PerpetualMarginSchedule.tiers:type_name -> lab.v1.PerpetualMarginTier
+	28, // 18: lab.v1.PerpetualMarginTier.notional_cap:type_name -> lab.v1.Money
+	29, // 19: lab.v1.PerpetualMarginTier.maintenance_rate:type_name -> lab.v1.Decimal
+	28, // 20: lab.v1.PerpetualMarginTier.margin_at_cap:type_name -> lab.v1.Money
+	0,  // 21: lab.v1.DataService.GetOverview:input_type -> lab.v1.GetOverviewRequest
+	4,  // 22: lab.v1.DataService.ListDatasets:input_type -> lab.v1.ListDatasetsRequest
+	6,  // 23: lab.v1.DataService.GetCoverage:input_type -> lab.v1.GetCoverageRequest
+	11, // 24: lab.v1.DataService.ListQualityIssues:input_type -> lab.v1.ListQualityIssuesRequest
+	13, // 25: lab.v1.DataService.Import:input_type -> lab.v1.ImportRequest
+	16, // 26: lab.v1.DataService.GetPerpetualMonth:input_type -> lab.v1.GetPerpetualMonthRequest
+	18, // 27: lab.v1.DataService.ImportPerpetualMonth:input_type -> lab.v1.ImportPerpetualMonthRequest
+	22, // 28: lab.v1.DataService.VerifyPerpetualFunding:input_type -> lab.v1.VerifyPerpetualFundingRequest
+	1,  // 29: lab.v1.DataService.GetOverview:output_type -> lab.v1.GetOverviewResponse
+	5,  // 30: lab.v1.DataService.ListDatasets:output_type -> lab.v1.ListDatasetsResponse
+	9,  // 31: lab.v1.DataService.GetCoverage:output_type -> lab.v1.GetCoverageResponse
+	12, // 32: lab.v1.DataService.ListQualityIssues:output_type -> lab.v1.ListQualityIssuesResponse
+	14, // 33: lab.v1.DataService.Import:output_type -> lab.v1.ImportResponse
+	17, // 34: lab.v1.DataService.GetPerpetualMonth:output_type -> lab.v1.GetPerpetualMonthResponse
+	19, // 35: lab.v1.DataService.ImportPerpetualMonth:output_type -> lab.v1.ImportPerpetualMonthResponse
+	23, // 36: lab.v1.DataService.VerifyPerpetualFunding:output_type -> lab.v1.VerifyPerpetualFundingResponse
+	29, // [29:37] is the sub-list for method output_type
+	21, // [21:29] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_lab_v1_data_proto_init() }
@@ -1932,7 +2105,7 @@ func file_lab_v1_data_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lab_v1_data_proto_rawDesc), len(file_lab_v1_data_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   25,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

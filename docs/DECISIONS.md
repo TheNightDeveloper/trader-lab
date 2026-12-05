@@ -666,3 +666,20 @@ tolerance as archive validation. The stored settlement timestamp comes from
 the history response. The archive identity and response digest pin a separate
 immutable snapshot so failed checks and later archive corrections cannot
 change the provenance of an earlier verification.
+
+## ADR-073 Pin a bounded historical maintenance schedule
+
+The January 2024 BTCUSDT schedule uses the post-change table in the
+[January notice](https://www.binance.com/en/support/announcement/detail/d75c5ca94f704e96a6a4e55ffddfd65d),
+cross-checked against the pre-change table in the
+[May notice](https://www.binance.com/en/support/announcement/detail/aa735cd2d8bd4e7bb092179cf086e486).
+The compiled catalog carries the two source references and a content
+revision. Its supported interval is the bounded UTC reconstruction
+`[2024-01-01, 2024-02-01)`. The schedule is for
+positions opened in that interval because the notices preserved the terms
+of positions opened before each update.
+
+The engine derives maintenance deductions at the tier boundaries using the
+[Binance maintenance formula](https://www.binance.com/en-AU/support/faq/detail/b3c689c1f50a44cabb3a84e663b81d93).
+Archives outside the reviewed interval do not get a tier schedule from this
+catalog. Retain previous content revisions when adding historical windows.

@@ -25,6 +25,19 @@ Source of truth for every number the engine reports. Start from IMPLEMENTATION_P
   position stays open until the given exit and provides no liquidation estimate.
 - Tests: `perp/TestGoldenCalculate`, `perp/TestPricePnLDoesNotDependOnLeverage`.
 
+### Historical perpetual maintenance margin (P5)
+
+- The mark notional selects the first tier whose inclusive cap covers it.
+  The requirement equals notional × tier rate − the tier's deduction,
+  rounded up to 10⁻⁸ USDT. The first deduction is zero. Each next deduction
+  adds the previous cap multiplied by the increase in rate, so both tiers
+  give the same maintenance at their boundary before rounding.
+- The historical schedule must cover the requested UTC interval. A negative
+  notional or one above the last cap returns an error. The displayed
+  maintenance at each cap uses the same engine calculation.
+- `perp/TestHistoricalMarginScheduleRequiresFullCoverage` and
+  `perp/TestMaintenanceMarginMatchesBracketBoundaries` cover these rules.
+
 ## Valuation and display (M1)
 
 ### USDT valuation of an asset — `fx.ToUSDT`

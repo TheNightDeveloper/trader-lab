@@ -10,11 +10,12 @@ import (
 	"strconv"
 	"time"
 
+	"tradinglab/engine/internal/instrument"
 	"tradinglab/engine/internal/money"
 )
 
 // BinanceUSDMBTC identifies the first perpetual series independently of spot BTCUSDT.
-const BinanceUSDMBTC = "binance/usdm-perpetual/BTCUSDT"
+const BinanceUSDMBTC = instrument.BinanceUSDMBTC
 
 type PerpetualFunding struct {
 	At            time.Time

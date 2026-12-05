@@ -420,6 +420,14 @@ const GetPerpetualMonthResponse$json = {
       '6': '.lab.v1.PerpetualFundingEvidence',
       '10': 'fundingEvidence'
     },
+    {
+      '1': 'margin_schedule',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualMarginSchedule',
+      '10': 'marginSchedule'
+    },
   ],
 };
 
@@ -429,7 +437,9 @@ final $typed_data.Uint8List getPerpetualMonthResponseDescriptor = $convert.base6
     'VycGV0dWFsQXJjaGl2ZVIHYXJjaGl2ZRI+CgxkYWlseV9jbG9zZXMYAiADKAsyGy5sYWIudjEu'
     'UGVycGV0dWFsRGFpbHlDbG9zZVILZGFpbHlDbG9zZXMSLQoScmVwbGF5X3Jlc3RyaWN0aW9uGA'
     'MgASgJUhFyZXBsYXlSZXN0cmljdGlvbhJLChBmdW5kaW5nX2V2aWRlbmNlGAQgASgLMiAubGFi'
-    'LnYxLlBlcnBldHVhbEZ1bmRpbmdFdmlkZW5jZVIPZnVuZGluZ0V2aWRlbmNl');
+    'LnYxLlBlcnBldHVhbEZ1bmRpbmdFdmlkZW5jZVIPZnVuZGluZ0V2aWRlbmNlEkgKD21hcmdpbl'
+    '9zY2hlZHVsZRgFIAEoCzIfLmxhYi52MS5QZXJwZXR1YWxNYXJnaW5TY2hlZHVsZVIObWFyZ2lu'
+    'U2NoZWR1bGU=');
 
 @$core.Deprecated('Use importPerpetualMonthRequestDescriptor instead')
 const ImportPerpetualMonthRequest$json = {
@@ -571,6 +581,78 @@ final $typed_data.Uint8List perpetualFundingEvidenceDescriptor = $convert.base64
     'b3VyY2VTaGEyNTYSLQoTdmVyaWZpZWRfYXRfdW5peF9tcxgEIAEoA1IQdmVyaWZpZWRBdFVuaX'
     'hNcw==');
 
+@$core.Deprecated('Use perpetualMarginScheduleDescriptor instead')
+const PerpetualMarginSchedule$json = {
+  '1': 'PerpetualMarginSchedule',
+  '2': [
+    {'1': 'revision', '3': 1, '4': 1, '5': 9, '10': 'revision'},
+    {'1': 'from_unix_ms', '3': 2, '4': 1, '5': 3, '10': 'fromUnixMs'},
+    {'1': 'until_unix_ms', '3': 3, '4': 1, '5': 3, '10': 'untilUnixMs'},
+    {'1': 'sources', '3': 4, '4': 3, '5': 9, '10': 'sources'},
+    {
+      '1': 'tiers',
+      '3': 5,
+      '4': 3,
+      '5': 11,
+      '6': '.lab.v1.PerpetualMarginTier',
+      '10': 'tiers'
+    },
+  ],
+};
+
+/// Descriptor for `PerpetualMarginSchedule`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualMarginScheduleDescriptor = $convert.base64Decode(
+    'ChdQZXJwZXR1YWxNYXJnaW5TY2hlZHVsZRIaCghyZXZpc2lvbhgBIAEoCVIIcmV2aXNpb24SIA'
+    'oMZnJvbV91bml4X21zGAIgASgDUgpmcm9tVW5peE1zEiIKDXVudGlsX3VuaXhfbXMYAyABKANS'
+    'C3VudGlsVW5peE1zEhgKB3NvdXJjZXMYBCADKAlSB3NvdXJjZXMSMQoFdGllcnMYBSADKAsyGy'
+    '5sYWIudjEuUGVycGV0dWFsTWFyZ2luVGllclIFdGllcnM=');
+
+@$core.Deprecated('Use perpetualMarginTierDescriptor instead')
+const PerpetualMarginTier$json = {
+  '1': 'PerpetualMarginTier',
+  '2': [
+    {
+      '1': 'notional_cap',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'notionalCap'
+    },
+    {
+      '1': 'max_initial_leverage',
+      '3': 2,
+      '4': 1,
+      '5': 5,
+      '10': 'maxInitialLeverage'
+    },
+    {
+      '1': 'maintenance_rate',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Decimal',
+      '10': 'maintenanceRate'
+    },
+    {
+      '1': 'margin_at_cap',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.Money',
+      '10': 'marginAtCap'
+    },
+  ],
+};
+
+/// Descriptor for `PerpetualMarginTier`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualMarginTierDescriptor = $convert.base64Decode(
+    'ChNQZXJwZXR1YWxNYXJnaW5UaWVyEjAKDG5vdGlvbmFsX2NhcBgBIAEoCzINLmxhYi52MS5Nb2'
+    '5leVILbm90aW9uYWxDYXASMAoUbWF4X2luaXRpYWxfbGV2ZXJhZ2UYAiABKAVSEm1heEluaXRp'
+    'YWxMZXZlcmFnZRI6ChBtYWludGVuYW5jZV9yYXRlGAMgASgLMg8ubGFiLnYxLkRlY2ltYWxSD2'
+    '1haW50ZW5hbmNlUmF0ZRIxCg1tYXJnaW5fYXRfY2FwGAQgASgLMg0ubGFiLnYxLk1vbmV5Ugtt'
+    'YXJnaW5BdENhcA==');
+
 const $core.Map<$core.String, $core.dynamic> DataServiceBase$json = {
   '1': 'DataService',
   '2': [
@@ -644,6 +726,9 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
   '.lab.v1.PerpetualDailyClose': PerpetualDailyClose$json,
   '.lab.v1.Money': $1.Money$json,
   '.lab.v1.PerpetualFundingEvidence': PerpetualFundingEvidence$json,
+  '.lab.v1.PerpetualMarginSchedule': PerpetualMarginSchedule$json,
+  '.lab.v1.PerpetualMarginTier': PerpetualMarginTier$json,
+  '.lab.v1.Decimal': $1.Decimal$json,
   '.lab.v1.ImportPerpetualMonthRequest': ImportPerpetualMonthRequest$json,
   '.lab.v1.ImportPerpetualMonthResponse': ImportPerpetualMonthResponse$json,
   '.lab.v1.VerifyPerpetualFundingRequest': VerifyPerpetualFundingRequest$json,

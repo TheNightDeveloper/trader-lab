@@ -12,6 +12,7 @@ import (
 	"tradinglab/engine/internal/data"
 	labv1 "tradinglab/engine/internal/gen/lab/v1"
 	"tradinglab/engine/internal/jobs"
+	"tradinglab/engine/internal/perp"
 	"tradinglab/engine/internal/store/db"
 )
 
@@ -95,17 +96,29 @@ func (d *Data) perpetualMonthResponse(ctx context.Context, row db.PerpetualMonth
 	if err != nil {
 		return nil, err
 	}
-	res := &labv1.GetPerpetualMonthResponse{
-		Archive:           perpetualArchiveP(row),
-		ReplayRestriction: "برای بک‌تست دقیق، قیمت Mark در تسویه‌های Funding و تاریخچهٔ طبقات مارجین لازم‌اند",
-	}
+	res := &labv1.GetPerpetualMonthResponse{Archive: perpetualArchiveP(row)}
 	evidence, err := d.Store.LatestPerpetualFundingEvidence(ctx, row.ID)
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return nil, err
 	}
 	if err == nil {
 		res.FundingEvidence = perpetualFundingEvidenceP(evidence)
+	}
+	if schedule, ok := perp.HistoricalMarginSchedule(row.Instrument, row.RangeFrom, row.RangeTo); ok {
+		res.MarginSchedule, err = perpetualMarginScheduleP(schedule)
+		if err != nil {
+			return nil, err
+		}
+	}
+	switch {
+	case res.FundingEvidence == nil && res.MarginSchedule == nil:
+		res.ReplayRestriction = "برای بک‌تست دقیق، قیمت Mark در تسویه‌های Funding و تاریخچهٔ طبقات مارجین لازم‌اند"
+	case res.FundingEvidence == nil:
+		res.ReplayRestriction = "برای بک‌تست دقیق، قیمت Mark در تسویه‌های Funding لازم است"
+	case res.MarginSchedule == nil:
 		res.ReplayRestriction = "برای بک‌تست دقیق، طبقات مارجین معتبر برای این بازه لازم‌اند"
+	default:
+		res.ReplayRestriction = "موتور بک‌تست مشتقات هنوز در دسترس نیست"
 	}
 	for _, day := range daily {
 		res.DailyCloses = append(res.DailyCloses, &labv1.PerpetualDailyClose{
@@ -113,6 +126,24 @@ func (d *Data) perpetualMonthResponse(ctx context.Context, row db.PerpetualMonth
 		})
 	}
 	return connect.NewResponse(res), nil
+}
+
+func perpetualMarginScheduleP(schedule perp.MarginSchedule) (*labv1.PerpetualMarginSchedule, error) {
+	res := &labv1.PerpetualMarginSchedule{
+		Revision: schedule.Revision(), Sources: schedule.Sources(),
+		FromUnixMs: ms(schedule.From()), UntilUnixMs: ms(schedule.Until()),
+	}
+	for _, tier := range schedule.Tiers() {
+		margin, err := schedule.Maintenance(tier.NotionalCap)
+		if err != nil {
+			return nil, err
+		}
+		res.Tiers = append(res.Tiers, &labv1.PerpetualMarginTier{
+			NotionalCap: usdtP(tier.NotionalCap), MaxInitialLeverage: tier.MaxLeverage,
+			MaintenanceRate: ratioP(tier.Rate), MarginAtCap: usdtP(margin),
+		})
+	}
+	return res, nil
 }
 
 func perpetualFundingEvidenceP(row db.PerpetualFundingEvidence) *labv1.PerpetualFundingEvidence {

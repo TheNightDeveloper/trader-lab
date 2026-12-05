@@ -144,6 +144,7 @@ message GetPerpetualMonthResponse {
   repeated PerpetualDailyClose daily_closes = 2;
   string replay_restriction = 3; // user-facing missing evidence
   PerpetualFundingEvidence funding_evidence = 4;
+  PerpetualMarginSchedule margin_schedule = 5; // present only for full archive coverage
 }
 
 message ImportPerpetualMonthRequest {
@@ -185,4 +186,19 @@ message PerpetualFundingEvidence {
   int32 settlement_count = 2;
   string source_sha256 = 3;
   int64 verified_at_unix_ms = 4;
+}
+
+message PerpetualMarginSchedule {
+  string revision = 1;
+  int64 from_unix_ms = 2;
+  int64 until_unix_ms = 3; // exclusive
+  repeated string sources = 4;
+  repeated PerpetualMarginTier tiers = 5;
+}
+
+message PerpetualMarginTier {
+  Money notional_cap = 1; // inclusive
+  int32 max_initial_leverage = 2;
+  Decimal maintenance_rate = 3;
+  Money margin_at_cap = 4;
 }

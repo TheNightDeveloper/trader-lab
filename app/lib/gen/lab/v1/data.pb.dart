@@ -1577,12 +1577,14 @@ class GetPerpetualMonthResponse extends $pb.GeneratedMessage {
     $core.Iterable<PerpetualDailyClose>? dailyCloses,
     $core.String? replayRestriction,
     PerpetualFundingEvidence? fundingEvidence,
+    PerpetualMarginSchedule? marginSchedule,
   }) {
     final result = GetPerpetualMonthResponse._();
     if (archive != null) result.archive = archive;
     if (dailyCloses != null) result.dailyCloses.addAll(dailyCloses);
     if (replayRestriction != null) result.replayRestriction = replayRestriction;
     if (fundingEvidence != null) result.fundingEvidence = fundingEvidence;
+    if (marginSchedule != null) result.marginSchedule = marginSchedule;
     return result;
   }
 
@@ -1606,6 +1608,8 @@ class GetPerpetualMonthResponse extends $pb.GeneratedMessage {
     ..aOS(3, _omitFieldNames ? '' : 'replayRestriction')
     ..aOM<PerpetualFundingEvidence>(4, _omitFieldNames ? '' : 'fundingEvidence',
         subBuilder: PerpetualFundingEvidence.$_createMessage)
+    ..aOM<PerpetualMarginSchedule>(5, _omitFieldNames ? '' : 'marginSchedule',
+        subBuilder: PerpetualMarginSchedule.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1668,6 +1672,17 @@ class GetPerpetualMonthResponse extends $pb.GeneratedMessage {
   void clearFundingEvidence() => $_clearField(4);
   @$pb.TagNumber(4)
   PerpetualFundingEvidence ensureFundingEvidence() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  PerpetualMarginSchedule get marginSchedule => $_getN(4);
+  @$pb.TagNumber(5)
+  set marginSchedule(PerpetualMarginSchedule value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMarginSchedule() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMarginSchedule() => $_clearField(5);
+  @$pb.TagNumber(5)
+  PerpetualMarginSchedule ensureMarginSchedule() => $_ensure(4);
 }
 
 class ImportPerpetualMonthRequest extends $pb.GeneratedMessage {
@@ -2263,6 +2278,206 @@ class PerpetualFundingEvidence extends $pb.GeneratedMessage {
   $core.bool hasVerifiedAtUnixMs() => $_has(3);
   @$pb.TagNumber(4)
   void clearVerifiedAtUnixMs() => $_clearField(4);
+}
+
+class PerpetualMarginSchedule extends $pb.GeneratedMessage {
+  factory PerpetualMarginSchedule({
+    $core.String? revision,
+    $fixnum.Int64? fromUnixMs,
+    $fixnum.Int64? untilUnixMs,
+    $core.Iterable<$core.String>? sources,
+    $core.Iterable<PerpetualMarginTier>? tiers,
+  }) {
+    final result = PerpetualMarginSchedule._();
+    if (revision != null) result.revision = revision;
+    if (fromUnixMs != null) result.fromUnixMs = fromUnixMs;
+    if (untilUnixMs != null) result.untilUnixMs = untilUnixMs;
+    if (sources != null) result.sources.addAll(sources);
+    if (tiers != null) result.tiers.addAll(tiers);
+    return result;
+  }
+
+  PerpetualMarginSchedule._();
+
+  factory PerpetualMarginSchedule.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualMarginSchedule()..mergeFromBuffer(data, registry);
+  factory PerpetualMarginSchedule.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualMarginSchedule()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualMarginSchedule',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualMarginSchedule.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'revision')
+    ..aInt64(2, _omitFieldNames ? '' : 'fromUnixMs')
+    ..aInt64(3, _omitFieldNames ? '' : 'untilUnixMs')
+    ..pPS(4, _omitFieldNames ? '' : 'sources')
+    ..pPM<PerpetualMarginTier>(5, _omitFieldNames ? '' : 'tiers',
+        subBuilder: PerpetualMarginTier.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualMarginSchedule clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualMarginSchedule copyWith(
+          void Function(PerpetualMarginSchedule) updates) =>
+      super.copyWith((message) => updates(message as PerpetualMarginSchedule))
+          as PerpetualMarginSchedule;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PerpetualMarginSchedule() / PerpetualMarginSchedule.new instead')
+  static PerpetualMarginSchedule create() => PerpetualMarginSchedule._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualMarginSchedule._();
+  @$core.override
+  PerpetualMarginSchedule createEmptyInstance() => PerpetualMarginSchedule._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualMarginSchedule getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PerpetualMarginSchedule>(
+          PerpetualMarginSchedule.$_createMessage);
+  static PerpetualMarginSchedule? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get revision => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set revision($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRevision() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRevision() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get fromUnixMs => $_getI64(1);
+  @$pb.TagNumber(2)
+  set fromUnixMs($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFromUnixMs() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFromUnixMs() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get untilUnixMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set untilUnixMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasUntilUnixMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearUntilUnixMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.String> get sources => $_getList(3);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<PerpetualMarginTier> get tiers => $_getList(4);
+}
+
+class PerpetualMarginTier extends $pb.GeneratedMessage {
+  factory PerpetualMarginTier({
+    $1.Money? notionalCap,
+    $core.int? maxInitialLeverage,
+    $1.Decimal? maintenanceRate,
+    $1.Money? marginAtCap,
+  }) {
+    final result = PerpetualMarginTier._();
+    if (notionalCap != null) result.notionalCap = notionalCap;
+    if (maxInitialLeverage != null)
+      result.maxInitialLeverage = maxInitialLeverage;
+    if (maintenanceRate != null) result.maintenanceRate = maintenanceRate;
+    if (marginAtCap != null) result.marginAtCap = marginAtCap;
+    return result;
+  }
+
+  PerpetualMarginTier._();
+
+  factory PerpetualMarginTier.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualMarginTier()..mergeFromBuffer(data, registry);
+  factory PerpetualMarginTier.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualMarginTier()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualMarginTier',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualMarginTier.$_createMessage)
+    ..aOM<$1.Money>(1, _omitFieldNames ? '' : 'notionalCap',
+        subBuilder: $1.Money.$_createMessage)
+    ..aI(2, _omitFieldNames ? '' : 'maxInitialLeverage')
+    ..aOM<$1.Decimal>(3, _omitFieldNames ? '' : 'maintenanceRate',
+        subBuilder: $1.Decimal.$_createMessage)
+    ..aOM<$1.Money>(4, _omitFieldNames ? '' : 'marginAtCap',
+        subBuilder: $1.Money.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualMarginTier clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualMarginTier copyWith(void Function(PerpetualMarginTier) updates) =>
+      super.copyWith((message) => updates(message as PerpetualMarginTier))
+          as PerpetualMarginTier;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use PerpetualMarginTier() / PerpetualMarginTier.new instead')
+  static PerpetualMarginTier create() => PerpetualMarginTier._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualMarginTier._();
+  @$core.override
+  PerpetualMarginTier createEmptyInstance() => PerpetualMarginTier._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualMarginTier getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PerpetualMarginTier>(
+          PerpetualMarginTier.$_createMessage);
+  static PerpetualMarginTier? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $1.Money get notionalCap => $_getN(0);
+  @$pb.TagNumber(1)
+  set notionalCap($1.Money value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasNotionalCap() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearNotionalCap() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $1.Money ensureNotionalCap() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.int get maxInitialLeverage => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set maxInitialLeverage($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMaxInitialLeverage() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMaxInitialLeverage() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $1.Decimal get maintenanceRate => $_getN(2);
+  @$pb.TagNumber(3)
+  set maintenanceRate($1.Decimal value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMaintenanceRate() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMaintenanceRate() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $1.Decimal ensureMaintenanceRate() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $1.Money get marginAtCap => $_getN(3);
+  @$pb.TagNumber(4)
+  set marginAtCap($1.Money value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMarginAtCap() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMarginAtCap() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $1.Money ensureMarginAtCap() => $_ensure(3);
 }
 
 /// DataService: datasets, coverage, quality issues, live feed, archive import.
