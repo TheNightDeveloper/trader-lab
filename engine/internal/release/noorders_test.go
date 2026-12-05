@@ -32,7 +32,7 @@ func violations(name string, src any) ([]string, error) {
 	ast.Inspect(f, func(n ast.Node) bool {
 		switch x := n.(type) {
 		case *ast.BasicLit:
-			if s, _ := strconv.Unquote(x.Value); x.Kind == token.STRING && orderEndpoint.MatchString(s) {
+			if s, _ := strconv.Unquote(x.Value); x.Kind == token.STRING && orderEndpoint.MatchString(s) && !isPublicFundingHistory(name, s) {
 				out = append(out, fmt.Sprintf("%s: string %q names an order or account endpoint", name, s))
 			}
 		case *ast.CallExpr:
@@ -56,6 +56,12 @@ func violations(name string, src any) ([]string, error) {
 		return true
 	})
 	return out, nil
+}
+
+const fundingHistoryReader = "../../internal/data/perpetual_funding.go"
+
+func isPublicFundingHistory(name, endpoint string) bool {
+	return filepath.ToSlash(filepath.Clean(name)) == fundingHistoryReader && endpoint == "/fapi/v1/fundingRate?"
 }
 
 func isGet(e ast.Expr) bool {
@@ -153,4 +159,29 @@ func f() { http.NewRequestWithContext(ctx, http.MethodPost, "https://api.openai.
 	v, err = violations(assistantAdapter, strings.Replace(src, "https://api.openai.com/v1/chat/completions", "https://api.binance.com/api/v3/order", 1))
 	require.NoError(t, err)
 	require.Len(t, v, 2)
+}
+
+func TestFundingHistoryExceptionIsReadOnlyAndScoped(t *testing.T) {
+	const src = `package data
+import "net/http"
+func f() {
+	http.NewRequest("GET", "/fapi/v1/fundingRate?"+query, nil)
+}`
+	v, err := violations(fundingHistoryReader, src)
+	require.NoError(t, err)
+	require.Empty(t, v)
+	v, err = violations("internal/api/probe.go", src)
+	require.NoError(t, err)
+	require.Len(t, v, 1)
+	for _, changed := range []string{
+		strings.Replace(src, "/fapi/v1/fundingRate?", "/fapi/v1/order?", 1),
+		strings.Replace(src, "/fapi/v1/fundingRate?", "/fapi/v2/account?", 1),
+		strings.Replace(src, "/fapi/v1/fundingRate?", "/fapi/v1/fundingRate?signature=", 1),
+		strings.Replace(src, `"GET"`, `"POST"`, 1),
+		strings.Replace(src, "+query", `+"signature="+query`, 1),
+	} {
+		v, err = violations(fundingHistoryReader, changed)
+		require.NoError(t, err)
+		require.Len(t, v, 1)
+	}
 }
