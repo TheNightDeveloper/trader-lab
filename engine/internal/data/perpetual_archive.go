@@ -135,7 +135,7 @@ func parsePerpetualFunding(ctx context.Context, file ArchiveFile, from, to time.
 		// Binance USDⓈ-M uses UTC slots at 1h, 4h or 8h intervals.
 		// Keep the raw archive timestamp and normalize only for coverage checks.
 		if (hours != 1 && hours != 4 && hours != 8) || slot.Hour()%hours != 0 ||
-			at.Sub(slot).Abs() > time.Second || (!lastSlot.IsZero() && !slot.After(lastSlot)) {
+			at.Sub(slot).Abs() > fundingSlotJitter || (!lastSlot.IsZero() && !slot.After(lastSlot)) {
 			return nil, fmt.Errorf("%w: unexpected slot or interval at %s", ErrFundingCoverage, at)
 		}
 		expected := from

@@ -388,11 +388,26 @@ type PaperTradePlan struct {
 	Body          []byte
 }
 
+type PerpetualFundingEvidence struct {
+	ID              string
+	MonthID         string
+	SourceSha       string
+	SettlementCount int32
+	VerifiedAt      time.Time
+}
+
 type PerpetualFundingRate struct {
 	MonthID       string
 	ReportedAt    time.Time
 	IntervalHours int32
 	Rate          int64
+}
+
+type PerpetualFundingSettlement struct {
+	EvidenceID string
+	SettledAt  time.Time
+	Rate       int64
+	Mark       int64
 }
 
 type PerpetualMinute struct {

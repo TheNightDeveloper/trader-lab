@@ -25,3 +25,19 @@ SELECT (open_time + interval '1 minute')::timestamptz AS closed_at, last_c, mark
 FROM perpetual_minutes
 WHERE month_id = $1 AND (open_time AT TIME ZONE 'UTC')::time = time '23:59'
 ORDER BY open_time;
+
+-- name: PerpetualFundingRates :many
+SELECT reported_at, rate FROM perpetual_funding_rates WHERE month_id = $1 ORDER BY reported_at;
+
+-- name: InsertPerpetualFundingEvidence :one
+INSERT INTO perpetual_funding_evidence (id, month_id, source_sha, settlement_count)
+VALUES ($1, $2, $3, $4) ON CONFLICT (id) DO NOTHING RETURNING *;
+
+-- name: ReadPerpetualFundingEvidence :one
+SELECT * FROM perpetual_funding_evidence WHERE id = $1;
+
+-- name: LatestPerpetualFundingEvidence :one
+SELECT * FROM perpetual_funding_evidence WHERE month_id = $1 ORDER BY verified_at DESC, id DESC LIMIT 1;
+
+-- name: CopyPerpetualFundingSettlements :copyfrom
+INSERT INTO perpetual_funding_settlements (evidence_id, settled_at, rate, mark) VALUES ($1, $2, $3, $4);

@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"encoding/hex"
 	"errors"
 	"time"
 
@@ -59,6 +60,36 @@ func (d *Data) perpetualMonth(input string) (time.Time, error) {
 	return month, nil
 }
 
+func (d *Data) VerifyPerpetualFunding(ctx context.Context, req *connect.Request[labv1.VerifyPerpetualFundingRequest]) (*connect.Response[labv1.VerifyPerpetualFundingResponse], error) {
+	id := req.Msg.GetArchiveId()
+	if len(id) != 64 {
+		return nil, invalid("شناسهٔ نسخهٔ آرشیو نامعتبر است")
+	}
+	if _, err := hex.DecodeString(id); err != nil {
+		return nil, invalid("شناسهٔ نسخهٔ آرشیو نامعتبر است")
+	}
+	ctx, cancel := context.WithTimeout(ctx, 45*time.Second)
+	defer cancel()
+	row, err := d.Importer.VerifyPerpetualFunding(ctx, id)
+	switch {
+	case errors.Is(err, pgx.ErrNoRows):
+		return nil, connect.NewError(connect.CodeNotFound, errors.New("نسخهٔ آرشیو پیدا نشد"))
+	case errors.Is(err, data.ErrFundingEvidence):
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("زمان، نرخ یا قیمت Mark تسویه‌های Funding با پوشش آرشیو تطبیق نداشت"))
+	case errors.Is(err, data.ErrLimit):
+		return nil, reportErr(err)
+	case errors.Is(err, context.Canceled):
+		return nil, connect.NewError(connect.CodeCanceled, err)
+	case errors.Is(err, context.DeadlineExceeded):
+		return nil, connect.NewError(connect.CodeDeadlineExceeded, errors.New("دریافت تاریخچهٔ تسویه بیش از مهلت مجاز طول کشید"))
+	case errors.Is(err, data.ErrFundingHistoryUnavailable):
+		return nil, connect.NewError(connect.CodeUnavailable, errors.New("تاریخچهٔ تسویه بایننس در دسترس نیست"))
+	case err != nil:
+		return nil, err
+	}
+	return connect.NewResponse(&labv1.VerifyPerpetualFundingResponse{FundingEvidence: perpetualFundingEvidenceP(row)}), nil
+}
+
 func (d *Data) perpetualMonthResponse(ctx context.Context, row db.PerpetualMonth) (*connect.Response[labv1.GetPerpetualMonthResponse], error) {
 	daily, err := d.Store.PerpetualDailyCloses(ctx, row.ID)
 	if err != nil {
@@ -68,12 +99,26 @@ func (d *Data) perpetualMonthResponse(ctx context.Context, row db.PerpetualMonth
 		Archive:           perpetualArchiveP(row),
 		ReplayRestriction: "برای بک‌تست دقیق، قیمت Mark در تسویه‌های Funding و تاریخچهٔ طبقات مارجین لازم‌اند",
 	}
+	evidence, err := d.Store.LatestPerpetualFundingEvidence(ctx, row.ID)
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return nil, err
+	}
+	if err == nil {
+		res.FundingEvidence = perpetualFundingEvidenceP(evidence)
+		res.ReplayRestriction = "برای بک‌تست دقیق، طبقات مارجین معتبر برای این بازه لازم‌اند"
+	}
 	for _, day := range daily {
 		res.DailyCloses = append(res.DailyCloses, &labv1.PerpetualDailyClose{
 			ClosedAtUnixMs: ms(day.ClosedAt), Last: usdtP(day.LastC), Mark: usdtP(day.MarkC),
 		})
 	}
 	return connect.NewResponse(res), nil
+}
+
+func perpetualFundingEvidenceP(row db.PerpetualFundingEvidence) *labv1.PerpetualFundingEvidence {
+	return &labv1.PerpetualFundingEvidence{
+		Id: row.ID, SettlementCount: row.SettlementCount, SourceSha256: row.SourceSha, VerifiedAtUnixMs: ms(row.VerifiedAt),
+	}
 }
 
 func perpetualArchiveP(row db.PerpetualMonth) *labv1.PerpetualArchive {

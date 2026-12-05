@@ -17,6 +17,13 @@ type CopyPerpetualFundingRatesParams struct {
 	Rate          int64
 }
 
+type CopyPerpetualFundingSettlementsParams struct {
+	EvidenceID string
+	SettledAt  time.Time
+	Rate       int64
+	Mark       int64
+}
+
 type CopyPerpetualMinutesParams struct {
 	MonthID     string
 	OpenTime    time.Time
@@ -31,6 +38,36 @@ type CopyPerpetualMinutesParams struct {
 	MarkL       int64
 	MarkC       int64
 	MarkVolume  int64
+}
+
+const insertPerpetualFundingEvidence = `-- name: InsertPerpetualFundingEvidence :one
+INSERT INTO perpetual_funding_evidence (id, month_id, source_sha, settlement_count)
+VALUES ($1, $2, $3, $4) ON CONFLICT (id) DO NOTHING RETURNING id, month_id, source_sha, settlement_count, verified_at
+`
+
+type InsertPerpetualFundingEvidenceParams struct {
+	ID              string
+	MonthID         string
+	SourceSha       string
+	SettlementCount int32
+}
+
+func (q *Queries) InsertPerpetualFundingEvidence(ctx context.Context, arg InsertPerpetualFundingEvidenceParams) (PerpetualFundingEvidence, error) {
+	row := q.db.QueryRow(ctx, insertPerpetualFundingEvidence,
+		arg.ID,
+		arg.MonthID,
+		arg.SourceSha,
+		arg.SettlementCount,
+	)
+	var i PerpetualFundingEvidence
+	err := row.Scan(
+		&i.ID,
+		&i.MonthID,
+		&i.SourceSha,
+		&i.SettlementCount,
+		&i.VerifiedAt,
+	)
+	return i, err
 }
 
 const insertPerpetualMonth = `-- name: InsertPerpetualMonth :one
@@ -75,6 +112,23 @@ func (q *Queries) InsertPerpetualMonth(ctx context.Context, arg InsertPerpetualM
 		&i.MinuteCount,
 		&i.FundingCount,
 		&i.CreatedAt,
+	)
+	return i, err
+}
+
+const latestPerpetualFundingEvidence = `-- name: LatestPerpetualFundingEvidence :one
+SELECT id, month_id, source_sha, settlement_count, verified_at FROM perpetual_funding_evidence WHERE month_id = $1 ORDER BY verified_at DESC, id DESC LIMIT 1
+`
+
+func (q *Queries) LatestPerpetualFundingEvidence(ctx context.Context, monthID string) (PerpetualFundingEvidence, error) {
+	row := q.db.QueryRow(ctx, latestPerpetualFundingEvidence, monthID)
+	var i PerpetualFundingEvidence
+	err := row.Scan(
+		&i.ID,
+		&i.MonthID,
+		&i.SourceSha,
+		&i.SettlementCount,
+		&i.VerifiedAt,
 	)
 	return i, err
 }
@@ -139,6 +193,52 @@ func (q *Queries) PerpetualDailyCloses(ctx context.Context, monthID string) ([]P
 		return nil, err
 	}
 	return items, nil
+}
+
+const perpetualFundingRates = `-- name: PerpetualFundingRates :many
+SELECT reported_at, rate FROM perpetual_funding_rates WHERE month_id = $1 ORDER BY reported_at
+`
+
+type PerpetualFundingRatesRow struct {
+	ReportedAt time.Time
+	Rate       int64
+}
+
+func (q *Queries) PerpetualFundingRates(ctx context.Context, monthID string) ([]PerpetualFundingRatesRow, error) {
+	rows, err := q.db.Query(ctx, perpetualFundingRates, monthID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []PerpetualFundingRatesRow
+	for rows.Next() {
+		var i PerpetualFundingRatesRow
+		if err := rows.Scan(&i.ReportedAt, &i.Rate); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const readPerpetualFundingEvidence = `-- name: ReadPerpetualFundingEvidence :one
+SELECT id, month_id, source_sha, settlement_count, verified_at FROM perpetual_funding_evidence WHERE id = $1
+`
+
+func (q *Queries) ReadPerpetualFundingEvidence(ctx context.Context, id string) (PerpetualFundingEvidence, error) {
+	row := q.db.QueryRow(ctx, readPerpetualFundingEvidence, id)
+	var i PerpetualFundingEvidence
+	err := row.Scan(
+		&i.ID,
+		&i.MonthID,
+		&i.SourceSha,
+		&i.SettlementCount,
+		&i.VerifiedAt,
+	)
+	return i, err
 }
 
 const readPerpetualMonth = `-- name: ReadPerpetualMonth :one

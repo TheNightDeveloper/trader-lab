@@ -1576,11 +1576,13 @@ class GetPerpetualMonthResponse extends $pb.GeneratedMessage {
     PerpetualArchive? archive,
     $core.Iterable<PerpetualDailyClose>? dailyCloses,
     $core.String? replayRestriction,
+    PerpetualFundingEvidence? fundingEvidence,
   }) {
     final result = GetPerpetualMonthResponse._();
     if (archive != null) result.archive = archive;
     if (dailyCloses != null) result.dailyCloses.addAll(dailyCloses);
     if (replayRestriction != null) result.replayRestriction = replayRestriction;
+    if (fundingEvidence != null) result.fundingEvidence = fundingEvidence;
     return result;
   }
 
@@ -1602,6 +1604,8 @@ class GetPerpetualMonthResponse extends $pb.GeneratedMessage {
     ..pPM<PerpetualDailyClose>(2, _omitFieldNames ? '' : 'dailyCloses',
         subBuilder: PerpetualDailyClose.$_createMessage)
     ..aOS(3, _omitFieldNames ? '' : 'replayRestriction')
+    ..aOM<PerpetualFundingEvidence>(4, _omitFieldNames ? '' : 'fundingEvidence',
+        subBuilder: PerpetualFundingEvidence.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1653,6 +1657,17 @@ class GetPerpetualMonthResponse extends $pb.GeneratedMessage {
   $core.bool hasReplayRestriction() => $_has(2);
   @$pb.TagNumber(3)
   void clearReplayRestriction() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  PerpetualFundingEvidence get fundingEvidence => $_getN(3);
+  @$pb.TagNumber(4)
+  set fundingEvidence(PerpetualFundingEvidence value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasFundingEvidence() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearFundingEvidence() => $_clearField(4);
+  @$pb.TagNumber(4)
+  PerpetualFundingEvidence ensureFundingEvidence() => $_ensure(3);
 }
 
 class ImportPerpetualMonthRequest extends $pb.GeneratedMessage {
@@ -2025,6 +2040,231 @@ class PerpetualDailyClose extends $pb.GeneratedMessage {
   $1.Money ensureMark() => $_ensure(2);
 }
 
+class VerifyPerpetualFundingRequest extends $pb.GeneratedMessage {
+  factory VerifyPerpetualFundingRequest({
+    $core.String? archiveId,
+  }) {
+    final result = VerifyPerpetualFundingRequest._();
+    if (archiveId != null) result.archiveId = archiveId;
+    return result;
+  }
+
+  VerifyPerpetualFundingRequest._();
+
+  factory VerifyPerpetualFundingRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      VerifyPerpetualFundingRequest()..mergeFromBuffer(data, registry);
+  factory VerifyPerpetualFundingRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      VerifyPerpetualFundingRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'VerifyPerpetualFundingRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: VerifyPerpetualFundingRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'archiveId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VerifyPerpetualFundingRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VerifyPerpetualFundingRequest copyWith(
+          void Function(VerifyPerpetualFundingRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as VerifyPerpetualFundingRequest))
+          as VerifyPerpetualFundingRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use VerifyPerpetualFundingRequest() / VerifyPerpetualFundingRequest.new instead')
+  static VerifyPerpetualFundingRequest create() =>
+      VerifyPerpetualFundingRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      VerifyPerpetualFundingRequest._();
+  @$core.override
+  VerifyPerpetualFundingRequest createEmptyInstance() =>
+      VerifyPerpetualFundingRequest._();
+  @$core.pragma('dart2js:noInline')
+  static VerifyPerpetualFundingRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<VerifyPerpetualFundingRequest>(
+          VerifyPerpetualFundingRequest.$_createMessage);
+  static VerifyPerpetualFundingRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get archiveId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set archiveId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasArchiveId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearArchiveId() => $_clearField(1);
+}
+
+class VerifyPerpetualFundingResponse extends $pb.GeneratedMessage {
+  factory VerifyPerpetualFundingResponse({
+    PerpetualFundingEvidence? fundingEvidence,
+  }) {
+    final result = VerifyPerpetualFundingResponse._();
+    if (fundingEvidence != null) result.fundingEvidence = fundingEvidence;
+    return result;
+  }
+
+  VerifyPerpetualFundingResponse._();
+
+  factory VerifyPerpetualFundingResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      VerifyPerpetualFundingResponse()..mergeFromBuffer(data, registry);
+  factory VerifyPerpetualFundingResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      VerifyPerpetualFundingResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'VerifyPerpetualFundingResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: VerifyPerpetualFundingResponse.$_createMessage)
+    ..aOM<PerpetualFundingEvidence>(1, _omitFieldNames ? '' : 'fundingEvidence',
+        subBuilder: PerpetualFundingEvidence.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VerifyPerpetualFundingResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VerifyPerpetualFundingResponse copyWith(
+          void Function(VerifyPerpetualFundingResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as VerifyPerpetualFundingResponse))
+          as VerifyPerpetualFundingResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use VerifyPerpetualFundingResponse() / VerifyPerpetualFundingResponse.new instead')
+  static VerifyPerpetualFundingResponse create() =>
+      VerifyPerpetualFundingResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      VerifyPerpetualFundingResponse._();
+  @$core.override
+  VerifyPerpetualFundingResponse createEmptyInstance() =>
+      VerifyPerpetualFundingResponse._();
+  @$core.pragma('dart2js:noInline')
+  static VerifyPerpetualFundingResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<VerifyPerpetualFundingResponse>(
+          VerifyPerpetualFundingResponse.$_createMessage);
+  static VerifyPerpetualFundingResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  PerpetualFundingEvidence get fundingEvidence => $_getN(0);
+  @$pb.TagNumber(1)
+  set fundingEvidence(PerpetualFundingEvidence value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasFundingEvidence() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearFundingEvidence() => $_clearField(1);
+  @$pb.TagNumber(1)
+  PerpetualFundingEvidence ensureFundingEvidence() => $_ensure(0);
+}
+
+class PerpetualFundingEvidence extends $pb.GeneratedMessage {
+  factory PerpetualFundingEvidence({
+    $core.String? id,
+    $core.int? settlementCount,
+    $core.String? sourceSha256,
+    $fixnum.Int64? verifiedAtUnixMs,
+  }) {
+    final result = PerpetualFundingEvidence._();
+    if (id != null) result.id = id;
+    if (settlementCount != null) result.settlementCount = settlementCount;
+    if (sourceSha256 != null) result.sourceSha256 = sourceSha256;
+    if (verifiedAtUnixMs != null) result.verifiedAtUnixMs = verifiedAtUnixMs;
+    return result;
+  }
+
+  PerpetualFundingEvidence._();
+
+  factory PerpetualFundingEvidence.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualFundingEvidence()..mergeFromBuffer(data, registry);
+  factory PerpetualFundingEvidence.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PerpetualFundingEvidence()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PerpetualFundingEvidence',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'lab.v1'),
+      createEmptyInstance: PerpetualFundingEvidence.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aI(2, _omitFieldNames ? '' : 'settlementCount')
+    ..aOS(3, _omitFieldNames ? '' : 'sourceSha256')
+    ..aInt64(4, _omitFieldNames ? '' : 'verifiedAtUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualFundingEvidence clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PerpetualFundingEvidence copyWith(
+          void Function(PerpetualFundingEvidence) updates) =>
+      super.copyWith((message) => updates(message as PerpetualFundingEvidence))
+          as PerpetualFundingEvidence;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PerpetualFundingEvidence() / PerpetualFundingEvidence.new instead')
+  static PerpetualFundingEvidence create() => PerpetualFundingEvidence._();
+  static $pb.GeneratedMessage $_createMessage() => PerpetualFundingEvidence._();
+  @$core.override
+  PerpetualFundingEvidence createEmptyInstance() =>
+      PerpetualFundingEvidence._();
+  @$core.pragma('dart2js:noInline')
+  static PerpetualFundingEvidence getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PerpetualFundingEvidence>(
+          PerpetualFundingEvidence.$_createMessage);
+  static PerpetualFundingEvidence? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get settlementCount => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set settlementCount($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSettlementCount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSettlementCount() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sourceSha256 => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sourceSha256($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSourceSha256() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSourceSha256() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get verifiedAtUnixMs => $_getI64(3);
+  @$pb.TagNumber(4)
+  set verifiedAtUnixMs($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasVerifiedAtUnixMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearVerifiedAtUnixMs() => $_clearField(4);
+}
+
 /// DataService: datasets, coverage, quality issues, live feed, archive import.
 class DataServiceApi {
   final $pb.RpcClient _client;
@@ -2062,6 +2302,10 @@ class DataServiceApi {
           $pb.ClientContext? ctx, ImportPerpetualMonthRequest request) =>
       _client.invoke<ImportPerpetualMonthResponse>(ctx, 'DataService',
           'ImportPerpetualMonth', request, ImportPerpetualMonthResponse());
+  $async.Future<VerifyPerpetualFundingResponse> verifyPerpetualFunding(
+          $pb.ClientContext? ctx, VerifyPerpetualFundingRequest request) =>
+      _client.invoke<VerifyPerpetualFundingResponse>(ctx, 'DataService',
+          'VerifyPerpetualFunding', request, VerifyPerpetualFundingResponse());
 }
 
 const $core.bool _omitFieldNames =

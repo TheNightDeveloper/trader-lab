@@ -51,6 +51,9 @@ const (
 	// DataServiceImportPerpetualMonthProcedure is the fully-qualified name of the DataService's
 	// ImportPerpetualMonth RPC.
 	DataServiceImportPerpetualMonthProcedure = "/lab.v1.DataService/ImportPerpetualMonth"
+	// DataServiceVerifyPerpetualFundingProcedure is the fully-qualified name of the DataService's
+	// VerifyPerpetualFunding RPC.
+	DataServiceVerifyPerpetualFundingProcedure = "/lab.v1.DataService/VerifyPerpetualFunding"
 )
 
 // DataServiceClient is a client for the lab.v1.DataService service.
@@ -64,6 +67,7 @@ type DataServiceClient interface {
 	Import(context.Context, *connect.Request[v1.ImportRequest]) (*connect.ServerStreamForClient[v1.ImportResponse], error)
 	GetPerpetualMonth(context.Context, *connect.Request[v1.GetPerpetualMonthRequest]) (*connect.Response[v1.GetPerpetualMonthResponse], error)
 	ImportPerpetualMonth(context.Context, *connect.Request[v1.ImportPerpetualMonthRequest]) (*connect.Response[v1.ImportPerpetualMonthResponse], error)
+	VerifyPerpetualFunding(context.Context, *connect.Request[v1.VerifyPerpetualFundingRequest]) (*connect.Response[v1.VerifyPerpetualFundingResponse], error)
 }
 
 // NewDataServiceClient constructs a client for the lab.v1.DataService service. By default, it uses
@@ -119,18 +123,25 @@ func NewDataServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(dataServiceMethods.ByName("ImportPerpetualMonth")),
 			connect.WithClientOptions(opts...),
 		),
+		verifyPerpetualFunding: connect.NewClient[v1.VerifyPerpetualFundingRequest, v1.VerifyPerpetualFundingResponse](
+			httpClient,
+			baseURL+DataServiceVerifyPerpetualFundingProcedure,
+			connect.WithSchema(dataServiceMethods.ByName("VerifyPerpetualFunding")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // dataServiceClient implements DataServiceClient.
 type dataServiceClient struct {
-	getOverview          *connect.Client[v1.GetOverviewRequest, v1.GetOverviewResponse]
-	listDatasets         *connect.Client[v1.ListDatasetsRequest, v1.ListDatasetsResponse]
-	getCoverage          *connect.Client[v1.GetCoverageRequest, v1.GetCoverageResponse]
-	listQualityIssues    *connect.Client[v1.ListQualityIssuesRequest, v1.ListQualityIssuesResponse]
-	_import              *connect.Client[v1.ImportRequest, v1.ImportResponse]
-	getPerpetualMonth    *connect.Client[v1.GetPerpetualMonthRequest, v1.GetPerpetualMonthResponse]
-	importPerpetualMonth *connect.Client[v1.ImportPerpetualMonthRequest, v1.ImportPerpetualMonthResponse]
+	getOverview            *connect.Client[v1.GetOverviewRequest, v1.GetOverviewResponse]
+	listDatasets           *connect.Client[v1.ListDatasetsRequest, v1.ListDatasetsResponse]
+	getCoverage            *connect.Client[v1.GetCoverageRequest, v1.GetCoverageResponse]
+	listQualityIssues      *connect.Client[v1.ListQualityIssuesRequest, v1.ListQualityIssuesResponse]
+	_import                *connect.Client[v1.ImportRequest, v1.ImportResponse]
+	getPerpetualMonth      *connect.Client[v1.GetPerpetualMonthRequest, v1.GetPerpetualMonthResponse]
+	importPerpetualMonth   *connect.Client[v1.ImportPerpetualMonthRequest, v1.ImportPerpetualMonthResponse]
+	verifyPerpetualFunding *connect.Client[v1.VerifyPerpetualFundingRequest, v1.VerifyPerpetualFundingResponse]
 }
 
 // GetOverview calls lab.v1.DataService.GetOverview.
@@ -168,6 +179,11 @@ func (c *dataServiceClient) ImportPerpetualMonth(ctx context.Context, req *conne
 	return c.importPerpetualMonth.CallUnary(ctx, req)
 }
 
+// VerifyPerpetualFunding calls lab.v1.DataService.VerifyPerpetualFunding.
+func (c *dataServiceClient) VerifyPerpetualFunding(ctx context.Context, req *connect.Request[v1.VerifyPerpetualFundingRequest]) (*connect.Response[v1.VerifyPerpetualFundingResponse], error) {
+	return c.verifyPerpetualFunding.CallUnary(ctx, req)
+}
+
 // DataServiceHandler is an implementation of the lab.v1.DataService service.
 type DataServiceHandler interface {
 	GetOverview(context.Context, *connect.Request[v1.GetOverviewRequest]) (*connect.Response[v1.GetOverviewResponse], error)
@@ -179,6 +195,7 @@ type DataServiceHandler interface {
 	Import(context.Context, *connect.Request[v1.ImportRequest], *connect.ServerStream[v1.ImportResponse]) error
 	GetPerpetualMonth(context.Context, *connect.Request[v1.GetPerpetualMonthRequest]) (*connect.Response[v1.GetPerpetualMonthResponse], error)
 	ImportPerpetualMonth(context.Context, *connect.Request[v1.ImportPerpetualMonthRequest]) (*connect.Response[v1.ImportPerpetualMonthResponse], error)
+	VerifyPerpetualFunding(context.Context, *connect.Request[v1.VerifyPerpetualFundingRequest]) (*connect.Response[v1.VerifyPerpetualFundingResponse], error)
 }
 
 // NewDataServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -230,6 +247,12 @@ func NewDataServiceHandler(svc DataServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(dataServiceMethods.ByName("ImportPerpetualMonth")),
 		connect.WithHandlerOptions(opts...),
 	)
+	dataServiceVerifyPerpetualFundingHandler := connect.NewUnaryHandler(
+		DataServiceVerifyPerpetualFundingProcedure,
+		svc.VerifyPerpetualFunding,
+		connect.WithSchema(dataServiceMethods.ByName("VerifyPerpetualFunding")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/lab.v1.DataService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case DataServiceGetOverviewProcedure:
@@ -246,6 +269,8 @@ func NewDataServiceHandler(svc DataServiceHandler, opts ...connect.HandlerOption
 			dataServiceGetPerpetualMonthHandler.ServeHTTP(w, r)
 		case DataServiceImportPerpetualMonthProcedure:
 			dataServiceImportPerpetualMonthHandler.ServeHTTP(w, r)
+		case DataServiceVerifyPerpetualFundingProcedure:
+			dataServiceVerifyPerpetualFundingHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -281,4 +306,8 @@ func (UnimplementedDataServiceHandler) GetPerpetualMonth(context.Context, *conne
 
 func (UnimplementedDataServiceHandler) ImportPerpetualMonth(context.Context, *connect.Request[v1.ImportPerpetualMonthRequest]) (*connect.Response[v1.ImportPerpetualMonthResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.DataService.ImportPerpetualMonth is not implemented"))
+}
+
+func (UnimplementedDataServiceHandler) VerifyPerpetualFunding(context.Context, *connect.Request[v1.VerifyPerpetualFundingRequest]) (*connect.Response[v1.VerifyPerpetualFundingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.DataService.VerifyPerpetualFunding is not implemented"))
 }

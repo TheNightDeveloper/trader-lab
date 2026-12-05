@@ -61,4 +61,11 @@ abstract final class DataService {
     labv1data.ImportPerpetualMonthRequest.new,
     labv1data.ImportPerpetualMonthResponse.new,
   );
+
+  static const verifyPerpetualFunding = connect.Spec(
+    '/$name/VerifyPerpetualFunding',
+    connect.StreamType.unary,
+    labv1data.VerifyPerpetualFundingRequest.new,
+    labv1data.VerifyPerpetualFundingResponse.new,
+  );
 }

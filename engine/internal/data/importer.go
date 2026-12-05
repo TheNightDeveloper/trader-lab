@@ -16,12 +16,13 @@ import (
 
 // Importer loads Binance archive files into candles.
 type Importer struct {
-	Store   *store.Store
-	HTTP    *http.Client
-	BaseURL string        // ArchiveBaseURL in production
-	Delay   time.Duration // ingest delay: AvailableAt = close + Delay
-	Clock   clock.Clock
-	Memory  *jobs.Memory // the process-owned budget, also used by research jobs
+	Store          *store.Store
+	HTTP           *http.Client
+	BaseURL        string        // ArchiveBaseURL in production
+	FuturesBaseURL string        // public USD-M settlement history
+	Delay          time.Duration // ingest delay: AvailableAt = close + Delay
+	Clock          clock.Clock
+	Memory         *jobs.Memory // the process-owned budget, also used by research jobs
 }
 
 // Covers one downloaded ZIP, bounded CSV parsing, cleaning and database projections.

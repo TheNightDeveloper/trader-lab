@@ -35,6 +35,8 @@ abstract class DataServiceBase extends $pb.GeneratedService {
       $pb.ServerContext ctx, $2.GetPerpetualMonthRequest request);
   $async.Future<$2.ImportPerpetualMonthResponse> importPerpetualMonth(
       $pb.ServerContext ctx, $2.ImportPerpetualMonthRequest request);
+  $async.Future<$2.VerifyPerpetualFundingResponse> verifyPerpetualFunding(
+      $pb.ServerContext ctx, $2.VerifyPerpetualFundingRequest request);
 
   $pb.GeneratedMessage createRequest($core.String methodName) {
     switch (methodName) {
@@ -52,6 +54,8 @@ abstract class DataServiceBase extends $pb.GeneratedService {
         return $2.GetPerpetualMonthRequest();
       case 'ImportPerpetualMonth':
         return $2.ImportPerpetualMonthRequest();
+      case 'VerifyPerpetualFunding':
+        return $2.VerifyPerpetualFundingRequest();
       default:
         throw $core.ArgumentError('Unknown method: $methodName');
     }
@@ -75,6 +79,9 @@ abstract class DataServiceBase extends $pb.GeneratedService {
       case 'ImportPerpetualMonth':
         return importPerpetualMonth(
             ctx, request as $2.ImportPerpetualMonthRequest);
+      case 'VerifyPerpetualFunding':
+        return verifyPerpetualFunding(
+            ctx, request as $2.VerifyPerpetualFundingRequest);
       default:
         throw $core.ArgumentError('Unknown method: $methodName');
     }

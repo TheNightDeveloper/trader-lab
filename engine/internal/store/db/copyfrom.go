@@ -179,6 +179,41 @@ func (q *Queries) CopyPerpetualFundingRates(ctx context.Context, arg []CopyPerpe
 	return q.db.CopyFrom(ctx, []string{"perpetual_funding_rates"}, []string{"month_id", "reported_at", "interval_hours", "rate"}, &iteratorForCopyPerpetualFundingRates{rows: arg})
 }
 
+// iteratorForCopyPerpetualFundingSettlements implements pgx.CopyFromSource.
+type iteratorForCopyPerpetualFundingSettlements struct {
+	rows                 []CopyPerpetualFundingSettlementsParams
+	skippedFirstNextCall bool
+}
+
+func (r *iteratorForCopyPerpetualFundingSettlements) Next() bool {
+	if len(r.rows) == 0 {
+		return false
+	}
+	if !r.skippedFirstNextCall {
+		r.skippedFirstNextCall = true
+		return true
+	}
+	r.rows = r.rows[1:]
+	return len(r.rows) > 0
+}
+
+func (r iteratorForCopyPerpetualFundingSettlements) Values() ([]interface{}, error) {
+	return []interface{}{
+		r.rows[0].EvidenceID,
+		r.rows[0].SettledAt,
+		r.rows[0].Rate,
+		r.rows[0].Mark,
+	}, nil
+}
+
+func (r iteratorForCopyPerpetualFundingSettlements) Err() error {
+	return nil
+}
+
+func (q *Queries) CopyPerpetualFundingSettlements(ctx context.Context, arg []CopyPerpetualFundingSettlementsParams) (int64, error) {
+	return q.db.CopyFrom(ctx, []string{"perpetual_funding_settlements"}, []string{"evidence_id", "settled_at", "rate", "mark"}, &iteratorForCopyPerpetualFundingSettlements{rows: arg})
+}
+
 // iteratorForCopyPerpetualMinutes implements pgx.CopyFromSource.
 type iteratorForCopyPerpetualMinutes struct {
 	rows                 []CopyPerpetualMinutesParams

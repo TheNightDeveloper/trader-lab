@@ -656,3 +656,13 @@ retains all verified minutes.
 
 Scheduled archive rates describe rate coverage. Historical replay requires
 separate settlement-price evidence and an effective-dated tier schedule.
+
+## ADR-072 Bind funding settlement evidence to its archive version
+
+Verification reads Binance's public USD-M Funding Rate History for one
+archived month. It requires matching UTC funding slots and rates with a
+positive settlement mark for every slot. Matching uses the same one-second
+tolerance as archive validation. The stored settlement timestamp comes from
+the history response. The archive identity and response digest pin a separate
+immutable snapshot so failed checks and later archive corrections cannot
+change the provenance of an earlier verification.

@@ -412,6 +412,14 @@ const GetPerpetualMonthResponse$json = {
       '5': 9,
       '10': 'replayRestriction'
     },
+    {
+      '1': 'funding_evidence',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualFundingEvidence',
+      '10': 'fundingEvidence'
+    },
   ],
 };
 
@@ -420,7 +428,8 @@ final $typed_data.Uint8List getPerpetualMonthResponseDescriptor = $convert.base6
     'ChlHZXRQZXJwZXR1YWxNb250aFJlc3BvbnNlEjIKB2FyY2hpdmUYASABKAsyGC5sYWIudjEuUG'
     'VycGV0dWFsQXJjaGl2ZVIHYXJjaGl2ZRI+CgxkYWlseV9jbG9zZXMYAiADKAsyGy5sYWIudjEu'
     'UGVycGV0dWFsRGFpbHlDbG9zZVILZGFpbHlDbG9zZXMSLQoScmVwbGF5X3Jlc3RyaWN0aW9uGA'
-    'MgASgJUhFyZXBsYXlSZXN0cmljdGlvbg==');
+    'MgASgJUhFyZXBsYXlSZXN0cmljdGlvbhJLChBmdW5kaW5nX2V2aWRlbmNlGAQgASgLMiAubGFi'
+    'LnYxLlBlcnBldHVhbEZ1bmRpbmdFdmlkZW5jZVIPZnVuZGluZ0V2aWRlbmNl');
 
 @$core.Deprecated('Use importPerpetualMonthRequestDescriptor instead')
 const ImportPerpetualMonthRequest$json = {
@@ -503,6 +512,65 @@ final $typed_data.Uint8List perpetualDailyCloseDescriptor = $convert.base64Decod
     'RBdFVuaXhNcxIhCgRsYXN0GAIgASgLMg0ubGFiLnYxLk1vbmV5UgRsYXN0EiEKBG1hcmsYAyAB'
     'KAsyDS5sYWIudjEuTW9uZXlSBG1hcms=');
 
+@$core.Deprecated('Use verifyPerpetualFundingRequestDescriptor instead')
+const VerifyPerpetualFundingRequest$json = {
+  '1': 'VerifyPerpetualFundingRequest',
+  '2': [
+    {'1': 'archive_id', '3': 1, '4': 1, '5': 9, '10': 'archiveId'},
+  ],
+};
+
+/// Descriptor for `VerifyPerpetualFundingRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List verifyPerpetualFundingRequestDescriptor =
+    $convert.base64Decode(
+        'Ch1WZXJpZnlQZXJwZXR1YWxGdW5kaW5nUmVxdWVzdBIdCgphcmNoaXZlX2lkGAEgASgJUglhcm'
+        'NoaXZlSWQ=');
+
+@$core.Deprecated('Use verifyPerpetualFundingResponseDescriptor instead')
+const VerifyPerpetualFundingResponse$json = {
+  '1': 'VerifyPerpetualFundingResponse',
+  '2': [
+    {
+      '1': 'funding_evidence',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.lab.v1.PerpetualFundingEvidence',
+      '10': 'fundingEvidence'
+    },
+  ],
+};
+
+/// Descriptor for `VerifyPerpetualFundingResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List verifyPerpetualFundingResponseDescriptor =
+    $convert.base64Decode(
+        'Ch5WZXJpZnlQZXJwZXR1YWxGdW5kaW5nUmVzcG9uc2USSwoQZnVuZGluZ19ldmlkZW5jZRgBIA'
+        'EoCzIgLmxhYi52MS5QZXJwZXR1YWxGdW5kaW5nRXZpZGVuY2VSD2Z1bmRpbmdFdmlkZW5jZQ==');
+
+@$core.Deprecated('Use perpetualFundingEvidenceDescriptor instead')
+const PerpetualFundingEvidence$json = {
+  '1': 'PerpetualFundingEvidence',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'settlement_count', '3': 2, '4': 1, '5': 5, '10': 'settlementCount'},
+    {'1': 'source_sha256', '3': 3, '4': 1, '5': 9, '10': 'sourceSha256'},
+    {
+      '1': 'verified_at_unix_ms',
+      '3': 4,
+      '4': 1,
+      '5': 3,
+      '10': 'verifiedAtUnixMs'
+    },
+  ],
+};
+
+/// Descriptor for `PerpetualFundingEvidence`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List perpetualFundingEvidenceDescriptor = $convert.base64Decode(
+    'ChhQZXJwZXR1YWxGdW5kaW5nRXZpZGVuY2USDgoCaWQYASABKAlSAmlkEikKEHNldHRsZW1lbn'
+    'RfY291bnQYAiABKAVSD3NldHRsZW1lbnRDb3VudBIjCg1zb3VyY2Vfc2hhMjU2GAMgASgJUgxz'
+    'b3VyY2VTaGEyNTYSLQoTdmVyaWZpZWRfYXRfdW5peF9tcxgEIAEoA1IQdmVyaWZpZWRBdFVuaX'
+    'hNcw==');
+
 const $core.Map<$core.String, $core.dynamic> DataServiceBase$json = {
   '1': 'DataService',
   '2': [
@@ -542,6 +610,11 @@ const $core.Map<$core.String, $core.dynamic> DataServiceBase$json = {
       '2': '.lab.v1.ImportPerpetualMonthRequest',
       '3': '.lab.v1.ImportPerpetualMonthResponse'
     },
+    {
+      '1': 'VerifyPerpetualFunding',
+      '2': '.lab.v1.VerifyPerpetualFundingRequest',
+      '3': '.lab.v1.VerifyPerpetualFundingResponse'
+    },
   ],
 };
 
@@ -570,8 +643,11 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
   '.lab.v1.PerpetualArchive': PerpetualArchive$json,
   '.lab.v1.PerpetualDailyClose': PerpetualDailyClose$json,
   '.lab.v1.Money': $1.Money$json,
+  '.lab.v1.PerpetualFundingEvidence': PerpetualFundingEvidence$json,
   '.lab.v1.ImportPerpetualMonthRequest': ImportPerpetualMonthRequest$json,
   '.lab.v1.ImportPerpetualMonthResponse': ImportPerpetualMonthResponse$json,
+  '.lab.v1.VerifyPerpetualFundingRequest': VerifyPerpetualFundingRequest$json,
+  '.lab.v1.VerifyPerpetualFundingResponse': VerifyPerpetualFundingResponse$json,
 };
 
 /// Descriptor for `DataService`. Decode as a `google.protobuf.ServiceDescriptorProto`.
@@ -586,4 +662,6 @@ final $typed_data.Uint8List dataServiceDescriptor = $convert.base64Decode(
     'BlcnBldHVhbE1vbnRoEiAubGFiLnYxLkdldFBlcnBldHVhbE1vbnRoUmVxdWVzdBohLmxhYi52'
     'MS5HZXRQZXJwZXR1YWxNb250aFJlc3BvbnNlEmEKFEltcG9ydFBlcnBldHVhbE1vbnRoEiMubG'
     'FiLnYxLkltcG9ydFBlcnBldHVhbE1vbnRoUmVxdWVzdBokLmxhYi52MS5JbXBvcnRQZXJwZXR1'
-    'YWxNb250aFJlc3BvbnNl');
+    'YWxNb250aFJlc3BvbnNlEmcKFlZlcmlmeVBlcnBldHVhbEZ1bmRpbmcSJS5sYWIudjEuVmVyaW'
+    'Z5UGVycGV0dWFsRnVuZGluZ1JlcXVlc3QaJi5sYWIudjEuVmVyaWZ5UGVycGV0dWFsRnVuZGlu'
+    'Z1Jlc3BvbnNl');
