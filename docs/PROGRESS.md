@@ -2,6 +2,20 @@
 
 Update at the end of every session.
 
+## P5 Product eligibility and restore (2026-12-06)
+
+The library shows the Spot Long capability on built-in algorithms and
+saved rules. The existing Spot Paper gate still rejects the separately
+identified BTCUSDT perpetual. The local restore drill now compares
+the five perpetual archive and Funding tables against the source. It
+restored a synthetic January archive with 44,640 minutes and 93 settlements.
+
+The public Binance Funding History endpoint returned HTTP 451 again in
+this environment. The reviewed maintenance tiers cover January 2024.
+Automated perpetual strategy runs and a durable derivatives Paper adapter
+are open. The live Paper soak and ledger restore drill require verified
+forward market data and applicable margin rules.
+
 ## P5 Perpetual risk sizing (2026-12-06)
 
 The archive replay can size a position from an account loss budget, an

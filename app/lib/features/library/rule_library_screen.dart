@@ -187,6 +187,8 @@ class _RuleDetailsState extends State<_RuleDetails> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Text(L10n.of(context).strategySpotLong, style: AppText.label),
+              const SizedBox(height: AppSpace.sm),
               DefaultTabController(
                 length: 4,
                 child: TabBar(

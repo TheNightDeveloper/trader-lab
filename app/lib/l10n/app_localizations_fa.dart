@@ -1372,6 +1372,9 @@ class L10nFa extends L10n {
   String get issueOutage => 'قطعی';
 
   @override
+  String get strategySpotLong => 'اسپات · موقعیت خرید (Long)';
+
+  @override
   String get perpRiskSize => 'محاسبهٔ مقدار از بودجهٔ زیان';
 
   @override

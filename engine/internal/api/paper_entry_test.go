@@ -5,6 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
+	"tradinglab/engine/internal/instrument"
 	"tradinglab/engine/internal/store/db"
 )
 
@@ -32,4 +33,11 @@ func TestPaperExecutionSpecSurvivesSpotFilterChange(t *testing.T) {
 	newer, ok := paperExecutionSpecAt(spotKey(current), current)
 	require.True(t, ok)
 	require.Equal(t, current, newer)
+}
+
+func TestPaperSpotRejectsPerpetualInstrument(t *testing.T) {
+	_, supported := paperSpotSpec("BTCUSDT")
+	require.True(t, supported)
+	_, supported = paperSpotSpec(instrument.BinanceUSDMBTC)
+	require.False(t, supported)
 }

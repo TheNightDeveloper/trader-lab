@@ -263,6 +263,8 @@ class _Detail extends ConsumerWidget {
           Mono(a.id, style: AppText.mono.copyWith(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: AppSpace.xs),
           Text(a.description, style: AppText.body.copyWith(color: AppColors.textSecondary)),
+          const SizedBox(height: AppSpace.sm),
+          Text(l.strategySpotLong, style: AppText.label),
           if (current != null) ...[
             const SizedBox(height: AppSpace.lg),
             Text(l.libRecipe, style: AppText.sectionTitle),

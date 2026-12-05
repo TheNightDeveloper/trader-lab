@@ -2583,6 +2583,12 @@ abstract class L10n {
   /// **'قطعی'**
   String get issueOutage;
 
+  /// No description provided for @strategySpotLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'اسپات · موقعیت خرید (Long)'**
+  String get strategySpotLong;
+
   /// No description provided for @perpRiskSize.
   ///
   /// In fa, this message translates to:

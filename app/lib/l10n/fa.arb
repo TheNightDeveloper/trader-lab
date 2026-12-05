@@ -510,6 +510,7 @@
   "issueZeroVolume": "حجم صفر",
   "issueCorrection": "اصلاح منبع",
   "issueOutage": "قطعی",
+  "strategySpotLong": "اسپات · موقعیت خرید (Long)",
   "perpRiskSize": "محاسبهٔ مقدار از بودجهٔ زیان",
   "perpRiskHelp": "حد ضرر با Mark فعال می‌شود. قیمت فرضی خروج Last و کارمزد در برآورد زیان لحاظ می‌شوند. Funding و شکاف قیمت در بازپخش جداگانه اثر می‌گذارند.",
   "perpRiskBudget": "بودجهٔ زیان · USDT",
