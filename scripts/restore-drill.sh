@@ -40,7 +40,9 @@ go run ./cmd/verifydb -db "postgres://drill@127.0.0.1:$PORT/lab?sslmode=disable"
 # reported, not compared. (Skipped when restoring an older dump file.)
 if [ -z "${1:-}" ]; then
   for t in datasets reports trades fills decisions experiments attempts learning_cycles \
-    cycle_candidates model_artifacts promotions lifecycle_events fx_rates algorithm_versions; do
+    cycle_candidates model_artifacts promotions lifecycle_events fx_rates algorithm_versions \
+    perpetual_months perpetual_minutes perpetual_funding_rates perpetual_funding_evidence \
+    perpetual_funding_settlements; do
     a=$(grep "^table $t " "$work/source.txt" || true)
     b=$(grep "^table $t " "$work/restored.txt" || true)
     if [ "$a" != "$b" ]; then
