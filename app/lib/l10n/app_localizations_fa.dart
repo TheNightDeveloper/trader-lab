@@ -1418,6 +1418,21 @@ class L10nFa extends L10n {
   String get perpArchiveMark => 'Mark';
 
   @override
+  String get perpMarginSchedule => 'طبقات تاریخی مارجین';
+
+  @override
+  String get perpMarginNotionalCap => 'سقف ارزش اسمی';
+
+  @override
+  String get perpMarginMaxLeverage => 'حداکثر اهرم اولیه';
+
+  @override
+  String get perpMarginMaintenanceRate => 'نرخ مارجین نگهداری';
+
+  @override
+  String get perpMarginMaintenanceAtCap => 'مارجین نگهداری در سقف';
+
+  @override
   String get dataImport => 'واردسازی تاریخچه';
 
   @override

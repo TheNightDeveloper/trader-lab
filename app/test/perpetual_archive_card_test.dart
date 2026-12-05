@@ -43,7 +43,33 @@ void main() {
       settlementCount: 87,
     );
     final transport = FakeTransport({
-      'GetPerpetualMonth': (_) {
+      'GetPerpetualMonth': (input) {
+        if ((input as GetPerpetualMonthRequest).month == '2024-01') {
+          return GetPerpetualMonthResponse(
+            archive: PerpetualArchive(id: 'january', minutesPerSeries: 44640),
+            marginSchedule: PerpetualMarginSchedule(
+              revision: 'historical-margin-revision',
+              fromUnixMs: Int64(DateTime.utc(2024, 1).millisecondsSinceEpoch),
+              untilUnixMs: Int64(DateTime.utc(2024, 2).millisecondsSinceEpoch),
+              tiers: [
+                PerpetualMarginTier(
+                  notionalCap: Money(
+                    units: '5000000000000',
+                    asset: 'USDT',
+                    scale: 8,
+                  ),
+                  maxInitialLeverage: 125,
+                  maintenanceRate: Decimal(units: '4000', scale: 6),
+                  marginAtCap: Money(
+                    units: '20000000000',
+                    asset: 'USDT',
+                    scale: 8,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
         if (!imported) return GetPerpetualMonthResponse();
         if (verificationAttempts == 2) archive.fundingEvidence = funding;
         return archive;
@@ -129,6 +155,18 @@ void main() {
           .map((req) => req.archiveId),
       everyElement(archive.archive.id),
     );
+    final margin = find.text('طبقات تاریخی مارجین');
+    expect(margin, findsNothing);
+    await tester.ensureVisible(month);
+    await tester.enterText(month, '2024-01');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(margin);
+    await tester.tap(margin);
+    await tester.pumpAndSettle();
+    expect(find.text('2024-01-01 → 2024-01-31 UTC'), findsOneWidget);
+    expect(find.text('125×'), findsOneWidget);
+    expect(find.text('0.4 %'), findsOneWidget);
+    expect(find.text('200 USDT'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

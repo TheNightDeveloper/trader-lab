@@ -2673,6 +2673,36 @@ abstract class L10n {
   /// **'Mark'**
   String get perpArchiveMark;
 
+  /// No description provided for @perpMarginSchedule.
+  ///
+  /// In fa, this message translates to:
+  /// **'طبقات تاریخی مارجین'**
+  String get perpMarginSchedule;
+
+  /// No description provided for @perpMarginNotionalCap.
+  ///
+  /// In fa, this message translates to:
+  /// **'سقف ارزش اسمی'**
+  String get perpMarginNotionalCap;
+
+  /// No description provided for @perpMarginMaxLeverage.
+  ///
+  /// In fa, this message translates to:
+  /// **'حداکثر اهرم اولیه'**
+  String get perpMarginMaxLeverage;
+
+  /// No description provided for @perpMarginMaintenanceRate.
+  ///
+  /// In fa, this message translates to:
+  /// **'نرخ مارجین نگهداری'**
+  String get perpMarginMaintenanceRate;
+
+  /// No description provided for @perpMarginMaintenanceAtCap.
+  ///
+  /// In fa, this message translates to:
+  /// **'مارجین نگهداری در سقف'**
+  String get perpMarginMaintenanceAtCap;
+
   /// No description provided for @dataImport.
   ///
   /// In fa, this message translates to:

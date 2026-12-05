@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/api/engine.dart';
 import '../../core/format.dart';
+import '../../core/metric.dart';
 import '../../core/money.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/charts.dart';
@@ -238,6 +239,8 @@ class _Coverage extends StatelessWidget {
         ),
         if (reply.replayRestriction.isNotEmpty)
           WarningBanner(reply.replayRestriction),
+        if (reply.hasMarginSchedule())
+          _MarginScheduleTable(reply.marginSchedule),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: OutlinedButton(
@@ -278,6 +281,63 @@ class _Coverage extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+class _MarginScheduleTable extends StatelessWidget {
+  const _MarginScheduleTable(this.schedule);
+
+  final PerpetualMarginSchedule schedule;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final from = fmtDate(utcMs(schedule.fromUnixMs));
+    final through = fmtDate(
+      utcMs(schedule.untilUnixMs).subtract(const Duration(milliseconds: 1)),
+    );
+    return Material(
+      key: ValueKey(schedule.revision),
+      type: MaterialType.transparency,
+      child: ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        title: Text(l.perpMarginSchedule),
+        subtitle: Mono('$from → $through UTC'),
+        children: [
+          DataTableBox(
+            minWidth: 540,
+            columns: [
+              l.perpMarginNotionalCap,
+              l.perpMarginMaxLeverage,
+              l.perpMarginMaintenanceRate,
+              l.perpMarginMaintenanceAtCap,
+            ],
+            rows: [
+              for (final tier in schedule.tiers)
+                [
+                  Num(
+                    moneyValue(tier.notionalCap),
+                    unit: tier.notionalCap.asset,
+                  ),
+                  Mono('${tier.maxInitialLeverage}×'),
+                  Num(fractionToPct(tier.maintenanceRate), unit: '%'),
+                  Num(
+                    moneyValue(tier.marginAtCap),
+                    unit: tier.marginAtCap.asset,
+                  ),
+                ],
+            ],
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Tooltip(
+              message: schedule.revision,
+              child: Mono(shortHash(schedule.revision, prefix: '')),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

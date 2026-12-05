@@ -2,6 +2,17 @@
 
 Update at the end of every session.
 
+## P5 BTCUSDT maintenance margin schedule (2026-12-06)
+
+January 2024 BTCUSDT USD-M archives show the dated margin table, maximum
+initial leverage and maintenance margin at each inclusive notional cap. The
+engine computes maintenance in fixed-point USDT and serves the content
+revision for an archive only when the complete month is covered.
+
+January is the first bounded window reconstructed from the published Binance
+notices. Other months have no tier coverage in this catalog. Funding marks
+and a simulation policy are still required for liquidation-aware replay.
+
 ## P5 Funding settlement evidence (2026-12-05)
 
 The perpetual archive card can verify the selected archive version against
