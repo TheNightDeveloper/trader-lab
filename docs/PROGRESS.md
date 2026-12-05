@@ -2,6 +2,25 @@
 
 Update at the end of every session.
 
+## P5 Funding settlement evidence (2026-12-05)
+
+The perpetual archive card can verify the selected archive version against
+Binance Funding Rate History. The engine retains the source's timestamps and
+settlement mark prices only after the complete month matches the archived
+slots and rates. The UI displays the verified settlement count. A corrected
+archive needs evidence linked to its own version.
+
+The external endpoint returned HTTP 451 from this environment. Local Connect
+and PostgreSQL fixtures exercise successful verification, idempotency,
+partial history and archive-revision isolation. Effective-dated maintenance
+tiers remain a prerequisite for exact liquidation-aware replay.
+
+Binance's [January 2024 notice](https://www.binance.com/en/support/announcement/detail/d75c5ca94f704e96a6a4e55ffddfd65d)
+and [May 2024 notice](https://www.binance.com/en/support/announcement/detail/aa735cd2d8bd4e7bb092179cf086e486)
+give matching BTCUSDT tables at the two ends of a candidate historical window.
+Before registering that window, verify intervening changes. The notices also
+specify that the updates preserve the terms of positions opened beforehand.
+
 ## P5 Perpetual archive import and coverage (2026-12-05)
 
 The Data screen imports a closed UTC month of Binance USDⓈ-M BTCUSDT into

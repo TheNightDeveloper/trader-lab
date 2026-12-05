@@ -13,7 +13,7 @@ import 'package:trading_lab/l10n/lab_localizations.dart';
 import 'fake_transport.dart';
 
 void main() {
-  testWidgets('loads a closed UTC month and displays separate prices', (
+  testWidgets('loads a closed UTC month and verifies its settlement coverage', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
@@ -37,12 +37,25 @@ void main() {
       replayRestriction: 'سابقهٔ مارجین لازم است',
     );
     var imported = false;
+    var verificationAttempts = 0;
+    final funding = PerpetualFundingEvidence(
+      id: 'settlements',
+      settlementCount: 87,
+    );
     final transport = FakeTransport({
-      'GetPerpetualMonth': (_) =>
-          imported ? archive : GetPerpetualMonthResponse(),
+      'GetPerpetualMonth': (_) {
+        if (!imported) return GetPerpetualMonthResponse();
+        if (verificationAttempts == 2) archive.fundingEvidence = funding;
+        return archive;
+      },
       'ImportPerpetualMonth': (_) {
         imported = true;
         return ImportPerpetualMonthResponse(archive: archive.archive);
+      },
+      'VerifyPerpetualFunding': (_) {
+        if (++verificationAttempts == 1)
+          throw Exception('تاریخچه در دسترس نیست');
+        return VerifyPerpetualFundingResponse(fundingEvidence: funding);
       },
     });
     await tester.pumpWidget(
@@ -92,6 +105,30 @@ void main() {
     expect(chart.series.map((s) => s.label), ['Last', 'Mark']);
     expect(chart.series.map((s) => s.points.single.$2), [100, 99]);
     expect(chart.series[1].dashed, isTrue);
+
+    final verify = find.widgetWithText(
+      OutlinedButton,
+      'تطبیق قیمت تسویهٔ Funding',
+    );
+    await tester.ensureVisible(verify);
+    await tester.tap(verify);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('تاریخچه در دسترس نیست'), findsOneWidget);
+    expect(find.text('تسویهٔ Funding تأییدشده'), findsNothing);
+    expect(find.byType(EquityChart), findsOneWidget);
+
+    final retry = find.text('تلاش دوباره');
+    await tester.ensureVisible(retry);
+    await tester.tap(retry);
+    await tester.pumpAndSettle();
+    expect(find.text('تسویهٔ Funding تأییدشده'), findsOneWidget);
+    expect(transport.calls['VerifyPerpetualFunding'], hasLength(2));
+    expect(
+      transport.calls['VerifyPerpetualFunding']!
+          .cast<VerifyPerpetualFundingRequest>()
+          .map((req) => req.archiveId),
+      everyElement(archive.archive.id),
+    );
     expect(tester.takeException(), isNull);
   });
 }

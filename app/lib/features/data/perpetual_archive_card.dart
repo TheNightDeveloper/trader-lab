@@ -61,8 +61,9 @@ class PerpetualArchiveCard extends ConsumerStatefulWidget {
 
 class _PerpetualArchiveCardState extends ConsumerState<PerpetualArchiveCard> {
   late final TextEditingController _month;
-  CancelableSignal? _import;
-  Object? _error;
+  CancelableSignal? _pending;
+  bool _verifying = false;
+  ({Object error, String? archiveId})? _failure;
 
   DateTime get _now => (widget.today ?? DateTime.now()).toUtc();
 
@@ -78,33 +79,46 @@ class _PerpetualArchiveCardState extends ConsumerState<PerpetualArchiveCard> {
 
   @override
   void dispose() {
-    _import?.cancel();
+    _pending?.cancel();
     _month.dispose();
     super.dispose();
   }
 
-  Future<void> _download(String month) async {
-    if (_import != null) return;
+  Future<void> _load(String month, {String? archiveId}) async {
+    if (_pending != null) return;
     final signal = CancelableSignal();
     setState(() {
-      _import = signal;
-      _error = null;
+      _pending = signal;
+      _verifying = archiveId != null;
+      _failure = null;
     });
     try {
       final client = ref.read(dataClientProvider);
-      await _request(
-        signal,
-        const Duration(minutes: 3, seconds: 5),
-        () => client.importPerpetualMonth(
-          ImportPerpetualMonthRequest(month: month),
-          signal: signal,
-        ),
-      );
+      if (archiveId == null) {
+        await _request(
+          signal,
+          const Duration(minutes: 3, seconds: 5),
+          () => client.importPerpetualMonth(
+            ImportPerpetualMonthRequest(month: month),
+            signal: signal,
+          ),
+        );
+      } else {
+        await _request(
+          signal,
+          const Duration(seconds: 50),
+          () => client.verifyPerpetualFunding(
+            VerifyPerpetualFundingRequest(archiveId: archiveId),
+            signal: signal,
+          ),
+        );
+      }
       if (mounted) ref.invalidate(_perpetualMonth(month));
     } catch (error) {
-      if (mounted) setState(() => _error = error);
+      if (mounted)
+        setState(() => _failure = (error: error, archiveId: archiveId));
     } finally {
-      if (mounted) setState(() => _import = null);
+      if (mounted) setState(() => _pending = null);
     }
   }
 
@@ -116,7 +130,7 @@ class _PerpetualArchiveCardState extends ConsumerState<PerpetualArchiveCard> {
     final now = _now;
     final valid =
         date != null && date.isBefore(DateTime.utc(now.year, now.month));
-    final busy = _import != null;
+    final busy = _pending != null;
     return SectionCard(
       title: l.perpArchiveTitle,
       child: Column(
@@ -144,28 +158,41 @@ class _PerpetualArchiveCardState extends ConsumerState<PerpetualArchiveCard> {
                         ? null
                         : l.perpArchiveMonthError,
                   ),
-                  onChanged: (_) => setState(() => _error = null),
+                  onChanged: (_) => setState(() => _failure = null),
                 ),
               ),
               FilledButton(
-                onPressed: valid && !busy ? () => _download(month) : null,
+                onPressed: valid && !busy ? () => _load(month) : null,
                 child: Text(l.perpArchiveImport),
               ),
             ],
           ),
           if (busy) ...[
             const LinearProgressIndicator(),
-            Semantics(liveRegion: true, child: Text(l.perpArchiveImporting)),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _verifying ? l.perpFundingVerifying : l.perpArchiveImporting,
+              ),
+            ),
           ],
-          if (_error case final error?)
-            ErrorBox(error: error, onRetry: () => _download(month)),
+          if (_failure case final failure?)
+            ErrorBox(
+              error: failure.error,
+              onRetry: () => _load(month, archiveId: failure.archiveId),
+            ),
           if (valid)
             AsyncSection(
               value: ref.watch(_perpetualMonth(month)),
               skeleton: Text(l.perpArchiveLoading),
               onRetry: () => ref.invalidate(_perpetualMonth(month)),
               builder: (reply) => reply.hasArchive()
-                  ? _Coverage(reply)
+                  ? _Coverage(
+                      reply,
+                      onVerify: busy
+                          ? null
+                          : () => _load(month, archiveId: reply.archive.id),
+                    )
                   : EmptyState(l.perpArchiveEmpty),
             ),
         ],
@@ -175,9 +202,10 @@ class _PerpetualArchiveCardState extends ConsumerState<PerpetualArchiveCard> {
 }
 
 class _Coverage extends StatelessWidget {
-  const _Coverage(this.reply);
+  const _Coverage(this.reply, {required this.onVerify});
 
   final GetPerpetualMonthResponse reply;
+  final VoidCallback? onVerify;
 
   @override
   Widget build(BuildContext context) {
@@ -200,11 +228,23 @@ class _Coverage extends StatelessWidget {
                 label: l.perpArchiveFundingRates,
                 value: Mono('${archive.fundingRates}'),
               ),
+              if (reply.hasFundingEvidence())
+                StatCard(
+                  label: l.perpFundingVerifiedCount,
+                  value: Mono('${reply.fundingEvidence.settlementCount}'),
+                ),
             ],
           ),
         ),
         if (reply.replayRestriction.isNotEmpty)
           WarningBanner(reply.replayRestriction),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton(
+            onPressed: onVerify,
+            child: Text(l.perpFundingVerify),
+          ),
+        ),
         if (reply.dailyCloses.isNotEmpty) ...[
           Text(l.perpArchiveDailyCloses, style: AppText.sectionTitle),
           EquityChart(

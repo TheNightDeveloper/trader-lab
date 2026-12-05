@@ -1400,6 +1400,15 @@ class L10nFa extends L10n {
   String get perpArchiveFundingRates => 'رکورد نرخ Funding';
 
   @override
+  String get perpFundingVerify => 'تطبیق قیمت تسویهٔ Funding';
+
+  @override
+  String get perpFundingVerifying => 'در حال تطبیق قیمت‌های تسویه…';
+
+  @override
+  String get perpFundingVerifiedCount => 'تسویهٔ Funding تأییدشده';
+
+  @override
   String get perpArchiveDailyCloses => 'قیمت بسته‌شدن هر روز (USDT، UTC)';
 
   @override

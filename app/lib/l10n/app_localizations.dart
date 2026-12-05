@@ -2637,6 +2637,24 @@ abstract class L10n {
   /// **'رکورد نرخ Funding'**
   String get perpArchiveFundingRates;
 
+  /// No description provided for @perpFundingVerify.
+  ///
+  /// In fa, this message translates to:
+  /// **'تطبیق قیمت تسویهٔ Funding'**
+  String get perpFundingVerify;
+
+  /// No description provided for @perpFundingVerifying.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال تطبیق قیمت‌های تسویه…'**
+  String get perpFundingVerifying;
+
+  /// No description provided for @perpFundingVerifiedCount.
+  ///
+  /// In fa, this message translates to:
+  /// **'تسویهٔ Funding تأییدشده'**
+  String get perpFundingVerifiedCount;
+
   /// No description provided for @perpArchiveDailyCloses.
   ///
   /// In fa, this message translates to:
