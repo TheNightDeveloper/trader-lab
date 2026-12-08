@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:decimal/decimal.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/tokens.dart';
@@ -8,23 +9,37 @@ import '../../core/widgets/num.dart';
 import '../../gen/lab/v1/assistant.pb.dart';
 import '../../l10n/app_localizations.dart';
 import '../assistant/assistant_request_card.dart';
+import '../assistant/ai_agent_screen.dart';
+import '../assistant/ai_model_picker.dart';
 import 'rule_editor.dart';
 
-class AssistantDraftDialog extends StatefulWidget {
+class AssistantDraftDialog extends ConsumerStatefulWidget {
   const AssistantDraftDialog({super.key});
 
   @override
-  State<AssistantDraftDialog> createState() => _AssistantDraftDialogState();
+  ConsumerState<AssistantDraftDialog> createState() =>
+      _AssistantDraftDialogState();
 }
 
-class _AssistantDraftDialogState extends State<AssistantDraftDialog> {
+class _AssistantDraftDialogState extends ConsumerState<AssistantDraftDialog> {
   String _description = '';
+  AiModelKey? _model;
   int _revision = 0;
 
   @override
   Widget build(BuildContext context) {
     final l = L10n.of(context);
-    final description = _description.trim();
+    final description = _description;
+    final settingsState = ref.watch(aiAgentSettingsProvider);
+    final settings = settingsState.value;
+    final useAgent = settings?.enabled == true;
+    final choices = useAgent ? aiModelChoices(settings!) : <AiModelChoice>[];
+    final selected =
+        _model ??
+        (useAgent && settings!.hasDefaultSelection()
+            ? aiModelKey(settings.defaultSelection)
+            : null);
+    final choice = choices.where((value) => value.$1 == selected).firstOrNull;
     return AlertDialog(
       title: Text(l.assistantDraftTitle),
       scrollable: true,
@@ -48,16 +63,37 @@ class _AssistantDraftDialogState extends State<AssistantDraftDialog> {
             ),
             Text(l.assistantDraftExample, style: AppText.caption),
             const SizedBox(height: AppSpace.md),
+            if (useAgent)
+              AiModelPicker(
+                choices: choices,
+                selected: {if (choice != null) choice.$1},
+                limit: 1,
+                onChanged: (value) => setState(() {
+                  _model = value.firstOrNull;
+                  _revision++;
+                }),
+              ),
+            if (choice != null)
+              Text(choice.$3, textDirection: TextDirection.ltr),
             AssistantRequestCard<DraftStrategyResponse>(
               // Editing discards a proposal for the old text and cancels its request.
-              key: ValueKey(_revision),
-              disclosure: l.assistantDraftDisclosure,
+              key: ValueKey((_revision, choice)),
+              disclosure: useAgent
+                  ? l.aiAgentDraftDisclosure
+                  : l.assistantDraftDisclosure,
               requestLabel: l.assistantDraftSubmit,
               timeout: const Duration(seconds: 30),
               connected:
-                  description.isNotEmpty && description.runes.length <= 1200,
+                  (useAgent
+                      ? choice != null
+                      : legacyAssistantReady(settingsState)) &&
+                  description.trim().isNotEmpty &&
+                  description.runes.length <= 1200,
               request: (client, signal) => client.draftStrategy(
-                DraftStrategyRequest(description: description),
+                DraftStrategyRequest(
+                  description: description,
+                  selectedModel: choice == null ? null : aiModelRef(choice.$1),
+                ),
                 signal: signal,
               ),
               result: (reply) => _DraftProposal(reply: reply),
@@ -136,12 +172,15 @@ class _DraftProposal extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AppSpace.sm),
-        AssistantUsage(
-          model: reply.model,
-          cached: false,
-          input: reply.inputTokens,
-          output: reply.outputTokens,
-        ),
+        if (reply.usageUnknown)
+          Text(l.aiAgentUnknownUsage, style: AppText.caption)
+        else
+          AssistantUsage(
+            model: reply.model,
+            cached: false,
+            input: reply.inputTokens,
+            output: reply.outputTokens,
+          ),
       ],
     );
   }

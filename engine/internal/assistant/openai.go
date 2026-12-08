@@ -10,12 +10,21 @@ import (
 )
 
 type OpenAI struct {
-	key    string
-	client *http.Client
+	key, model string
+	client     *http.Client
+	avalAI     bool
 }
 
 func NewOpenAI(key string) *OpenAI {
-	return &OpenAI{key: key, client: &http.Client{
+	return newChat(key, Model, nil)
+}
+
+func newChat(key, model string, client *http.Client) *OpenAI {
+	if client == nil {
+		client = http.DefaultClient
+	}
+	return &OpenAI{key: key, model: model, client: &http.Client{
+		Transport: client.Transport,
 		// The paid request and its credentials belong to one fixed endpoint.
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 	}}
@@ -37,11 +46,11 @@ func (p *OpenAI) Explain(ctx context.Context, request Request) (string, *Usage, 
 		MaxCompletion  int32           `json:"max_completion_tokens"`
 		ResponseFormat json.RawMessage `json:"response_format"`
 		Store          bool            `json:"store"`
-	}{Model, []message{{"system", request.prompt}, {"user", string(input)}}, request.MaxOutput(), request.schema(), false})
+	}{p.model, []message{{"system", request.prompt}, {"user", string(input)}}, request.MaxOutput(), request.schema(), false})
 	if err != nil {
 		return "", nil, err
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://api.openai.com/v1/chat/completions", bytes.NewReader(body))
+	req, err := p.chatRequest(ctx, body)
 	if err != nil {
 		return "", nil, err
 	}
@@ -71,8 +80,22 @@ func (p *OpenAI) Explain(ctx context.Context, request Request) (string, *Usage, 
 	if len(payload) > maxResponse || json.Unmarshal(payload, &result) != nil {
 		return "", nil, ErrInvalidOutput
 	}
-	if result.Model != Model || len(result.Choices) != 1 || result.Choices[0].Finish != "stop" || result.Choices[0].Message.Role != "assistant" {
+	if result.Model != p.model || len(result.Choices) != 1 || result.Choices[0].Message.Role != "assistant" {
+		return "", result.Usage, ErrInvalidOutput
+	}
+	if result.Choices[0].Finish == "length" {
+		return "", result.Usage, ErrOutputLimit
+	}
+	if result.Choices[0].Finish != "stop" {
 		return "", result.Usage, ErrInvalidOutput
 	}
 	return result.Choices[0].Message.Content, result.Usage, nil
+}
+
+func (p *OpenAI) chatRequest(ctx context.Context, body []byte) (*http.Request, error) {
+	// Keep both paid destinations fixed so the release gate can verify them.
+	if p.avalAI {
+		return http.NewRequestWithContext(ctx, http.MethodPost, "https://api.avalai.ir/v1/chat/completions", bytes.NewReader(body))
+	}
+	return http.NewRequestWithContext(ctx, http.MethodPost, "https://api.openai.com/v1/chat/completions", bytes.NewReader(body))
 }

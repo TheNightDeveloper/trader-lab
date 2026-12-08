@@ -43,6 +43,33 @@ func TestConfigLoopbackOnly(t *testing.T) {
 	}
 }
 
+func TestAssistantRouteRequiresLoopbackHostAndOrigin(t *testing.T) {
+	called := 0
+	r := localAssistantRoute("/assistant", http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		called++
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	for _, trial := range []struct {
+		host, origin string
+		status       int
+	}{
+		{"127.0.0.1:8080", "http://localhost:5000", http.StatusNoContent},
+		{"[::1]:8080", "", http.StatusNoContent},
+		{"evil.example", "", http.StatusForbidden},
+		{"127.0.0.1:8080", "https://evil.example", http.StatusForbidden},
+		{"127.0.0.1:8080", "null", http.StatusForbidden},
+	} {
+		req := httptest.NewRequest(http.MethodPost, "http://"+trial.host+r.path, nil)
+		if trial.origin != "" {
+			req.Header.Set("Origin", trial.origin)
+		}
+		response := httptest.NewRecorder()
+		r.h.ServeHTTP(response, req)
+		require.Equal(t, trial.status, response.Code)
+	}
+	require.Equal(t, 2, called)
+}
+
 func TestLoadConfigMissingFileUsesDefaults(t *testing.T) {
 	c, err := loadConfig(filepath.Join(t.TempDir(), "none.json"))
 	require.NoError(t, err)

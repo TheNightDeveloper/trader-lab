@@ -3005,6 +3005,196 @@ class L10nFa extends L10n {
   String get save => 'ذخیره';
 
   @override
+  String get navAiAgent => 'AI Agent';
+
+  @override
+  String get aiAgentSubtitle => 'مدیریت اتصال‌ها، مدل‌ها و سقف روزانهٔ تحلیل';
+
+  @override
+  String get aiAgentKey => 'کلید API';
+
+  @override
+  String get aiAgentKeyReady => 'کلید در موتور ثبت شده است.';
+
+  @override
+  String get aiAgentKeyMissing => 'کلید ثبت نشده است.';
+
+  @override
+  String get aiAgentEncryptionMissing =>
+      'راز رمزگذاری TRADINGLAB_AI_AGENT_ENCRYPTION_KEY را در محیط موتور تنظیم کنید.';
+
+  @override
+  String get aiAgentSaveKey => 'بررسی و ثبت کلید';
+
+  @override
+  String get aiAgentRemoveKey => 'حذف کلید';
+
+  @override
+  String get aiAgentConfirmRemove =>
+      'با حذف کلید، AvalAI غیرفعال می‌شود و انتخاب مدل‌ها پاک می‌شود.';
+
+  @override
+  String get aiAgentTestConnection => 'تست اتصال و دریافت مدل‌ها';
+
+  @override
+  String get aiAgentConnected => 'فهرست مدل‌ها دریافت شد.';
+
+  @override
+  String get aiAgentNoModels => 'مدلی در فهرست اتصال پیدا نشد.';
+
+  @override
+  String get aiAgentSaved => 'تنظیمات ذخیره شد.';
+
+  @override
+  String get aiAgentEnable => 'فعال‌سازی AI Agent برای درخواست‌های دستی';
+
+  @override
+  String get aiAgentDefaultModel => 'مدل پیش‌فرض';
+
+  @override
+  String get aiAgentAllowedModels => 'مدل‌های مجاز';
+
+  @override
+  String get aiAgentSearchModels => 'جست‌وجوی مدل‌ها';
+
+  @override
+  String get aiAgentDaily => 'سقف درخواست پولی در روز UTC';
+
+  @override
+  String get aiAgentDailyHelp =>
+      'با سقف صفر، فقط نتیجه‌های موجود در کش قابل دریافت‌اند.';
+
+  @override
+  String get aiAgentDraftDisclosure =>
+      'متن پیش‌نویس به مدل و مقصد انتخاب‌شده ارسال می‌شود.';
+
+  @override
+  String get aiAgentAnalysisDisclosure =>
+      'شواهد ثبت‌شده به مقصد مدل‌های انتخابی ارسال می‌شوند. هر مدل ممکن است یک درخواست از سهمیهٔ اتصال خود مصرف کند.';
+
+  @override
+  String get aiAgentAddConnection => 'افزودن اتصال';
+
+  @override
+  String get aiAgentEditConnection => 'ویرایش اتصال';
+
+  @override
+  String get aiAgentDeleteConnection => 'حذف اتصال';
+
+  @override
+  String get aiAgentConfirmDeleteConnection =>
+      'کلید و تنظیمات این اتصال حذف می‌شوند.';
+
+  @override
+  String get aiAgentConnectionName => 'نام اتصال';
+
+  @override
+  String get aiAgentConnectionsEmpty => 'هنوز اتصالی ثبت نشده است.';
+
+  @override
+  String get aiAgentProtocol => 'نوع API';
+
+  @override
+  String get aiAgentBaseUrl => 'آدرس پایهٔ HTTPS';
+
+  @override
+  String get aiAgentPreset => 'تنظیم آماده';
+
+  @override
+  String get aiAgentCustom => 'سفارشی';
+
+  @override
+  String get aiAgentEnableConnection => 'فعال‌سازی اتصال';
+
+  @override
+  String get aiAgentConnectionEnabled => 'فعال';
+
+  @override
+  String get aiAgentConnectionDisabled => 'غیرفعال';
+
+  @override
+  String get aiAgentCatalogUnverified =>
+      'فهرست مدل‌ها تأیید نشده است. می‌توانید شناسهٔ مدل را دستی وارد کنید.';
+
+  @override
+  String get aiAgentManualModel => 'شناسهٔ مدل';
+
+  @override
+  String get aiAgentAddModel => 'افزودن مدل';
+
+  @override
+  String get aiAgentRemoveModel => 'حذف مدل';
+
+  @override
+  String get aiAgentJsonMode => 'JSON ساده';
+
+  @override
+  String get aiAgentLegacyTokenLimit => 'ارسال سقف با max_tokens';
+
+  @override
+  String get aiAgentUnknownUsage => 'مصرف توکن نامشخص است.';
+
+  @override
+  String get aiAgentSelectModels => 'یک تا سه مدل برای تحلیل انتخاب کنید.';
+
+  @override
+  String get aiAgentRunAnalysis => 'اجرای تحلیل';
+
+  @override
+  String get aiAgentCompareModels => 'مقایسهٔ مدل‌ها';
+
+  @override
+  String get aiAgentConfirmAnalysis =>
+      'اجرای تحلیل با مدل‌های انتخابی را تأیید می‌کنید؟';
+
+  @override
+  String get aiAgentConfirmExtended =>
+      'مدل به سقف خروجی رسید. اجرای دوباره با سقف ۲۰۴۸ توکن ممکن است یک درخواست دیگر از سهمیه مصرف کند.';
+
+  @override
+  String get aiAgentExtendedRetry => 'اجرای دوباره با سقف بیشتر';
+
+  @override
+  String get aiAgentOutputLimit => 'پاسخ مدل به سقف توکن رسید و کامل نشد.';
+
+  @override
+  String get aiAgentFollowUp => 'بررسی بعدی';
+
+  @override
+  String get aiAgentEvidence => 'شواهد ثبت‌شده';
+
+  @override
+  String get aiAgentMissing => 'داده موجود نیست';
+
+  @override
+  String get aiAgentNoEvidence =>
+      'هیچ معیار معتبر خارج از نمونه برای تحلیل مدل ثبت نشده است.';
+
+  @override
+  String get aiAgentReturn => 'بازده خارج از نمونه';
+
+  @override
+  String get aiAgentDrawdown => 'افت سرمایه';
+
+  @override
+  String get aiAgentClosedTrades => 'معاملات بسته';
+
+  @override
+  String get aiAgentInsufficientSample => 'نمونهٔ ناکافی';
+
+  @override
+  String get aiAgentCandleOpen => 'باز';
+
+  @override
+  String get aiAgentCandleHigh => 'بیشینه';
+
+  @override
+  String get aiAgentCandleLow => 'کمینه';
+
+  @override
+  String get aiAgentCandleClose => 'بسته';
+
+  @override
   String get libLearningNote =>
       'الگوریتم یادگیرنده: در چرخه یادگیری آموزش و آزموده می‌شود، نه در آزمایش.';
 

@@ -90,9 +90,36 @@ The engine reads `engine.json` from its working directory (`engine/engine.json` 
 | `research_share` | Concurrent research slots as a percentage of CPU count (1..100); this is not an OS CPU quota |
 | `research_memory_mib` | Shared conservative active-work budget, default 1024 MiB, valid 16..65536; exhaustion rejects the job with a reason |
 | `live_symbols` | Pairs kept current from the REST mirror; `[]` turns live data off |
-| `assistant_daily_requests` | Maximum paid assistant attempts per UTC day. Default `0` disables inference |
+| `assistant_daily_requests` | Maximum paid OpenAI assistant attempts per UTC day. Default `0` disables OpenAI inference |
 
-To enable explanations, set a positive `assistant_daily_requests` and provide
+### AI Agent connections
+
+For a step-by-step guide with the Persian UI labels, see the [AI Agent user guide](AI_AGENT_FA.md).
+
+Set `TRADINGLAB_AI_AGENT_ENCRYPTION_KEY` in the engine process environment to a
+base64-encoded random 32-byte value, then start the engine. Generate the secret
+once and keep it outside the repository and database backup. Use the same
+secret on restart or restore so the engine can read the stored keys. An existing
+AvalAI setup keeps its connection, key, model choices and request history.
+Use the same secret value. The old `TRADINGLAB_AVALAI_ENCRYPTION_KEY` name is
+also accepted.
+
+On **AI Agent**, add a Chat Completions, Claude or Gemini connection. For
+Chat Completions, choose a preset or enter the provider's public HTTPS base URL.
+Open the saved connection to fetch its catalog or type in model IDs. For
+compatible models that require JSON mode or the older `max_tokens` parameter,
+enable the matching option on the model. Set a cap and enable the connection.
+Choose a default model and enable AI Agent for interactive requests.
+
+Open a report, the report comparison page, or a saved market opportunity to
+compare up to three models across connections. Each fresh attempt uses its own
+connection's quota, including provider errors and canceled attempts. Caps
+reset at midnight UTC. Strategy drafts also support these model selections.
+
+### OpenAI fallback and Shadow
+
+For interactive use when AI Agent is disabled, or for Shadow, set a positive
+`assistant_daily_requests` and provide
 `TRADINGLAB_ASSISTANT_API_KEY` in the engine process environment before starting
 it. The first adapter uses the pinned `gpt-4.1-mini-2025-04-14` model. An explicit
 explanation request sends the instrument symbol, recorded rule-match category,
@@ -111,7 +138,7 @@ before inference. When assumptions differ, it returns the differences locally.
 In **کتابخانهٔ قواعد → پیش‌نویس از متن**, include the entry and exit
 conditions, base candle interval and capital share as a percentage. Write
 periods and thresholds in digits. Submitting sends the typed description to
-OpenAI under the same quota. A complete draft opens in the standard rule editor
+the selected provider under its quota. A complete draft opens in the standard rule editor
 for review and an explicit save. For ambiguous text, edit the description with
 the requested details and submit again.
 

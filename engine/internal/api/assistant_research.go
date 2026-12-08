@@ -34,13 +34,28 @@ var researchMetrics = [...]struct {
 
 func (a *Assistant) ReviewReports(ctx context.Context, req *connect.Request[labv1.ReviewReportsRequest]) (*connect.Response[labv1.ReviewReportsResponse], error) {
 	ids := req.Msg.GetReportIds()
+	response, comparables, err := a.reportEvidence(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	if response.Focus == labv1.ResearchFocus_RESEARCH_FOCUS_ASSUMPTIONS {
+		return connect.NewResponse(response), nil
+	}
+	route, err := a.manualAssistant(ctx, req.Msg.GetModelId(), req.Msg.SelectedModel)
+	if err != nil {
+		return nil, err
+	}
+	return a.reviewReportMetrics(ctx, route, ids, comparables, response)
+}
+
+func (a *Assistant) reportEvidence(ctx context.Context, ids []string) (*labv1.ReviewReportsResponse, []eval.Comparable, error) {
 	if len(ids) < 1 || len(ids) > 6 {
-		return nil, invalid("یک تا شش گزارش انتخاب کنید")
+		return nil, nil, invalid("یک تا شش گزارش انتخاب کنید")
 	}
 	seen := make(map[string]bool, len(ids))
 	for _, id := range ids {
 		if len(id) == 0 || len(id) > 128 || strings.TrimSpace(id) != id || strings.ContainsRune(id, 0) || seen[id] {
-			return nil, invalid("شناسه‌های گزارش باید معتبر و یکتا باشند")
+			return nil, nil, invalid("شناسه‌های گزارش باید معتبر و یکتا باشند")
 		}
 		seen[id] = true
 	}
@@ -50,16 +65,16 @@ func (a *Assistant) ReviewReports(ctx context.Context, req *connect.Request[labv
 	for _, id := range ids {
 		row, err := a.Store.GetReportResearchEvidence(ctx, id)
 		if errors.Is(err, pgx.ErrNoRows) {
-			return nil, reportErr(fmt.Errorf("%w: %s", report.ErrNotFound, id))
+			return nil, nil, reportErr(fmt.Errorf("%w: %s", report.ErrNotFound, id))
 		}
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		var spec eval.Spec
 		var split eval.Split
 		var values []metrics.Metric
 		if err := errors.Join(json.Unmarshal(row.Spec, &spec), json.Unmarshal(row.Split, &split), json.Unmarshal(row.Metrics, &values)); err != nil {
-			return nil, fmt.Errorf("decode report %q research evidence: %w", id, err)
+			return nil, nil, fmt.Errorf("decode report %q research evidence: %w", id, err)
 		}
 		comparables = append(comparables, comparableReport(id, spec, split, values))
 		response.References = append(response.References, &labv1.ResearchReference{ReportId: id, Title: row.Title, OosWindow: windowP(split.OOS)})
@@ -78,22 +93,27 @@ func (a *Assistant) ReviewReports(ctx context.Context, req *connect.Request[labv
 		// Mismatched runs get a deterministic explanation without paying for inference.
 		if len(response.BlockingAssumptions) > 0 {
 			response.Focus = labv1.ResearchFocus_RESEARCH_FOCUS_ASSUMPTIONS
-			return connect.NewResponse(response), nil
 		}
 	}
-	return a.reviewReportMetrics(ctx, ids, comparables, response)
+	return response, comparables, nil
 }
 
-func (a *Assistant) reviewReportMetrics(ctx context.Context, ids []string, comparables []eval.Comparable, response *labv1.ReviewReportsResponse) (*connect.Response[labv1.ReviewReportsResponse], error) {
+func reportMetric(column eval.Comparable, index int) (metrics.Metric, bool) {
+	candidate := researchMetrics[index]
+	value, _ := metrics.Get(column.Metrics, candidate.key)
+	return value, value.Valid && value.Unit == candidate.unit && value.Scale == candidate.scale
+}
+
+func (a *Assistant) reviewReportMetrics(ctx context.Context, route assistantRoute, ids []string, comparables []eval.Comparable, response *labv1.ReviewReportsResponse) (*connect.Response[labv1.ReviewReportsResponse], error) {
 	columns := make([]map[string]string, len(ids))
 	for i := range columns {
 		columns[i] = make(map[string]string, len(researchMetrics))
 	}
 	var focus []string
-	for _, candidate := range researchMetrics {
+	for j, candidate := range researchMetrics {
 		available := false
 		for i, column := range comparables {
-			if value, _ := metrics.Get(column.Metrics, candidate.key); value.Valid && value.Unit == candidate.unit && value.Scale == candidate.scale {
+			if value, ok := reportMetric(column, j); ok {
 				available = true
 				columns[i][candidate.key] = strconv.FormatInt(value.V, 10)
 			}
@@ -113,7 +133,7 @@ func (a *Assistant) reviewReportMetrics(ctx context.Context, ids []string, compa
 	// Report IDs stay local. They bind the ordered model input to its sources for cache and audit.
 	sources, _ := json.Marshal(ids)
 	digest := fmt.Sprintf("%x", sha256.Sum256(append(append(sources, '\n'), input...)))
-	selection, err := a.explain(ctx, db.ReserveAssistantRunParams{ReportIds: ids, EvidenceSha256: digest}, request)
+	selection, err := a.infer(ctx, route, db.ReserveAssistantRunParams{ReportIds: ids, EvidenceSha256: digest}, request)
 	if err != nil {
 		return nil, err
 	}
@@ -129,7 +149,7 @@ func (a *Assistant) reviewReportMetrics(ctx context.Context, ids []string, compa
 			response.References[i].Metric = metricP(value)
 		}
 	}
-	response.Model = assistant.Model
+	response.Model = selection.model
 	response.InputTokens, response.OutputTokens, response.Cached = selection.input, selection.output, selection.cached
 	return connect.NewResponse(response), nil
 }

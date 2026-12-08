@@ -15,18 +15,22 @@ import (
 )
 
 func (a *Assistant) DraftStrategy(ctx context.Context, req *connect.Request[labv1.DraftStrategyRequest]) (*connect.Response[labv1.DraftStrategyResponse], error) {
-	description := strings.TrimSpace(req.Msg.GetDescription())
-	if description == "" || len(description) > 4_800 || !utf8.ValidString(description) || utf8.RuneCountInString(description) > 1_200 || strings.ContainsRune(description, 0) {
+	description := req.Msg.GetDescription()
+	if strings.TrimSpace(description) == "" || len(description) > 4_800 || !utf8.ValidString(description) || utf8.RuneCountInString(description) > 1_200 || strings.ContainsRune(description, 0) {
 		return nil, invalid("توضیح استراتژی باید بین ۱ تا ۱۲۰۰ نویسه باشد")
 	}
 	// A digest deduplicates an in-flight request without storing the description or draft.
 	digest := fmt.Sprintf("%x", sha256.Sum256([]byte(description)))
-	result, err := a.explain(ctx, db.ReserveAssistantRunParams{EvidenceSha256: digest, RuleDraft: true}, assistant.Draft(description))
+	route, err := a.manualAssistant(ctx, req.Msg.GetModelId(), req.Msg.SelectedModel)
+	if err != nil {
+		return nil, err
+	}
+	result, err := a.infer(ctx, route, db.ReserveAssistantRunParams{EvidenceSha256: digest, RuleDraft: true}, assistant.Draft(description))
 	if err != nil {
 		return nil, err
 	}
 	response := &labv1.DraftStrategyResponse{DefinitionJson: result.Draft.Definition, LookbackBars: int32(result.Draft.Lookback),
-		Model: assistant.Model, InputTokens: result.input, OutputTokens: result.output}
+		Model: result.model, InputTokens: result.input, OutputTokens: result.output, UsageUnknown: result.usageUnknown}
 	for _, question := range result.Draft.Questions {
 		response.Questions = append(response.Questions, draftQuestionP[question])
 	}

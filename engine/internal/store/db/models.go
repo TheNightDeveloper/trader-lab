@@ -43,6 +43,8 @@ type AssistantRun struct {
 	ReportIds      []string
 	RuleDraft      bool
 	ShadowHourID   *int64
+	Provider       string
+	AnalysisJson   string
 }
 
 type Attempt struct {

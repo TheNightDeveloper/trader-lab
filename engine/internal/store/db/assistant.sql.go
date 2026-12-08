@@ -28,8 +28,25 @@ func (q *Queries) CountAssistantRuns(ctx context.Context, arg CountAssistantRuns
 	return count, err
 }
 
+const countProviderAssistantRuns = `-- name: CountProviderAssistantRuns :one
+SELECT count(*) FROM assistant_runs WHERE started_at >= $1 AND started_at < $2 AND provider = $3
+`
+
+type CountProviderAssistantRunsParams struct {
+	DayStart time.Time
+	DayEnd   time.Time
+	Provider string
+}
+
+func (q *Queries) CountProviderAssistantRuns(ctx context.Context, arg CountProviderAssistantRunsParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countProviderAssistantRuns, arg.DayStart, arg.DayEnd, arg.Provider)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const finishAssistantRun = `-- name: FinishAssistantRun :execrows
-UPDATE assistant_runs SET status = $2, focus = $3, input_tokens = $4, output_tokens = $5, latency_ms = $6
+UPDATE assistant_runs SET status = $2, focus = $3, input_tokens = $4, output_tokens = $5, latency_ms = $6, analysis_json = $7
 WHERE id = $1 AND status = 'running'
 `
 
@@ -40,6 +57,7 @@ type FinishAssistantRunParams struct {
 	InputTokens  pgtype.Int4
 	OutputTokens pgtype.Int4
 	LatencyMs    *int64
+	AnalysisJson string
 }
 
 func (q *Queries) FinishAssistantRun(ctx context.Context, arg FinishAssistantRunParams) (int64, error) {
@@ -50,11 +68,42 @@ func (q *Queries) FinishAssistantRun(ctx context.Context, arg FinishAssistantRun
 		arg.InputTokens,
 		arg.OutputTokens,
 		arg.LatencyMs,
+		arg.AnalysisJson,
 	)
 	if err != nil {
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const hasLimitedAssistantRun = `-- name: HasLimitedAssistantRun :one
+SELECT EXISTS (
+    SELECT 1 FROM assistant_runs
+    WHERE coalesce(opportunity_id, 0) = $1::bigint
+        AND evidence_sha256 = $2 AND model = $3 AND prompt_version = $4
+        AND provider = $5 AND status = 'output_limit'
+)
+`
+
+type HasLimitedAssistantRunParams struct {
+	OpportunityID  int64
+	EvidenceSha256 string
+	Model          string
+	PromptVersion  string
+	Provider       string
+}
+
+func (q *Queries) HasLimitedAssistantRun(ctx context.Context, arg HasLimitedAssistantRunParams) (bool, error) {
+	row := q.db.QueryRow(ctx, hasLimitedAssistantRun,
+		arg.OpportunityID,
+		arg.EvidenceSha256,
+		arg.Model,
+		arg.PromptVersion,
+		arg.Provider,
+	)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
 }
 
 const interruptAssistantRuns = `-- name: InterruptAssistantRuns :exec
@@ -78,9 +127,9 @@ func (q *Queries) LockAssistantBudget(ctx context.Context) error {
 }
 
 const reserveAssistantRun = `-- name: ReserveAssistantRun :one
-INSERT INTO assistant_runs (opportunity_id, report_ids, evidence_sha256, model, prompt_version, started_at, rule_draft, shadow_hour_id)
+INSERT INTO assistant_runs (opportunity_id, report_ids, evidence_sha256, model, prompt_version, started_at, rule_draft, shadow_hour_id, provider)
 VALUES (nullif($1::bigint, 0), $2::text[], $3, $4, $5, $6,
-    $7, nullif($8::bigint, 0)) RETURNING id
+    $7, nullif($8::bigint, 0), $9) RETURNING id
 `
 
 type ReserveAssistantRunParams struct {
@@ -92,6 +141,7 @@ type ReserveAssistantRunParams struct {
 	StartedAt      time.Time
 	RuleDraft      bool
 	ShadowHourID   int64
+	Provider       string
 }
 
 func (q *Queries) ReserveAssistantRun(ctx context.Context, arg ReserveAssistantRunParams) (int64, error) {
@@ -104,6 +154,7 @@ func (q *Queries) ReserveAssistantRun(ctx context.Context, arg ReserveAssistantR
 		arg.StartedAt,
 		arg.RuleDraft,
 		arg.ShadowHourID,
+		arg.Provider,
 	)
 	var id int64
 	err := row.Scan(&id)
@@ -111,9 +162,10 @@ func (q *Queries) ReserveAssistantRun(ctx context.Context, arg ReserveAssistantR
 }
 
 const reusableAssistantRun = `-- name: ReusableAssistantRun :one
-SELECT id, opportunity_id, evidence_sha256, model, prompt_version, started_at, latency_ms, status, focus, input_tokens, output_tokens, report_ids, rule_draft, shadow_hour_id FROM assistant_runs
+SELECT id, opportunity_id, evidence_sha256, model, prompt_version, started_at, latency_ms, status, focus, input_tokens, output_tokens, report_ids, rule_draft, shadow_hour_id, provider, analysis_json FROM assistant_runs
 WHERE coalesce(opportunity_id, 0) = $1::bigint
     AND evidence_sha256 = $2 AND model = $3 AND prompt_version = $4
+    AND provider = $5
     AND status IN ('running', 'succeeded')
     AND (NOT rule_draft OR status = 'running')
 ORDER BY id DESC LIMIT 1
@@ -124,6 +176,7 @@ type ReusableAssistantRunParams struct {
 	EvidenceSha256 string
 	Model          string
 	PromptVersion  string
+	Provider       string
 }
 
 func (q *Queries) ReusableAssistantRun(ctx context.Context, arg ReusableAssistantRunParams) (AssistantRun, error) {
@@ -132,6 +185,7 @@ func (q *Queries) ReusableAssistantRun(ctx context.Context, arg ReusableAssistan
 		arg.EvidenceSha256,
 		arg.Model,
 		arg.PromptVersion,
+		arg.Provider,
 	)
 	var i AssistantRun
 	err := row.Scan(
@@ -149,6 +203,8 @@ func (q *Queries) ReusableAssistantRun(ctx context.Context, arg ReusableAssistan
 		&i.ReportIds,
 		&i.RuleDraft,
 		&i.ShadowHourID,
+		&i.Provider,
+		&i.AnalysisJson,
 	)
 	return i, err
 }

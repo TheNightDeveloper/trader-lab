@@ -12,10 +12,23 @@ service AssistantService {
   rpc ReviewReports(ReviewReportsRequest) returns (ReviewReportsResponse);
   // Convert user text to an editable, validated draft or clarification questions.
   rpc DraftStrategy(DraftStrategyRequest) returns (DraftStrategyResponse);
+  rpc GetAiAgentSettings(GetAiAgentSettingsRequest) returns (GetAiAgentSettingsResponse);
+  rpc SetAvalAiKey(SetAvalAiKeyRequest) returns (SetAvalAiKeyResponse);
+  rpc ListAvalAiModels(ListAvalAiModelsRequest) returns (ListAvalAiModelsResponse);
+  rpc UpdateAiAgentSettings(UpdateAiAgentSettingsRequest) returns (UpdateAiAgentSettingsResponse);
+  rpc SaveAiConnection(SaveAiConnectionRequest) returns (SaveAiConnectionResponse);
+  rpc DeleteAiConnection(DeleteAiConnectionRequest) returns (DeleteAiConnectionResponse);
+  rpc ListAiConnectionModels(ListAiConnectionModelsRequest) returns (ListAiConnectionModelsResponse);
+  rpc SetAiAgentDefault(SetAiAgentDefaultRequest) returns (SetAiAgentDefaultResponse);
+  // Both methods use one engine-owned evidence snapshot for all selected models.
+  rpc AnalyzeReports(AnalyzeReportsRequest) returns (AnalyzeReportsResponse);
+  rpc AnalyzeOpportunity(AnalyzeOpportunityRequest) returns (AnalyzeOpportunityResponse);
 }
 
 message DraftStrategyRequest {
   string description = 1;
+  string model_id = 2;
+  AiModelRef selected_model = 3;
 }
 
 enum DraftQuestion {
@@ -36,11 +49,14 @@ message DraftStrategyResponse {
   string model = 4;
   int32 input_tokens = 5;
   int32 output_tokens = 6;
+  bool usage_unknown = 7;
 }
 
 message ReviewReportsRequest {
   // The first report is the baseline for the engine's comparability checks.
   repeated string report_ids = 1;
+  string model_id = 2;
+  AiModelRef selected_model = 3;
 }
 
 enum ResearchFocus {
@@ -80,6 +96,8 @@ enum ExplanationFocus {
 
 message ExplainOpportunityRequest {
   int64 opportunity_id = 1;
+  string model_id = 2;
+  AiModelRef selected_model = 3;
 }
 
 message ExplainOpportunityResponse {
@@ -98,4 +116,158 @@ message ExplainOpportunityResponse {
   // Candidate Paper levels come from the verified signal candle.
   Money paper_stop = 12;
   Money paper_take_profit = 13;
+}
+
+message GetAiAgentSettingsRequest {}
+message GetAiAgentSettingsResponse { AiAgentSettings settings = 1; }
+
+message AiAgentSettings {
+  bool key_configured = 1;
+  bool encryption_ready = 2;
+  bool enabled = 3;
+  string default_model = 4;
+  repeated string allowed_models = 5;
+  int32 daily_requests = 6;
+  repeated AiConnection connections = 7;
+  AiModelRef default_selection = 8;
+  bool legacy_available = 9;
+}
+
+enum AiProtocol {
+  AI_PROTOCOL_UNSPECIFIED = 0;
+  AI_PROTOCOL_CHAT_COMPLETIONS = 1;
+  AI_PROTOCOL_CLAUDE = 2;
+  AI_PROTOCOL_GEMINI = 3;
+}
+
+message AiModelRef {
+  string connection_id = 1;
+  string model_id = 2;
+}
+
+message AiConnectionModel {
+  string id = 1;
+  bool json_mode = 2;
+  bool legacy_token_limit = 3;
+}
+
+message AiConnection {
+  string id = 1;
+  string name = 2;
+  AiProtocol protocol = 3;
+  string base_url = 4;
+  bool enabled = 5;
+  int32 daily_requests = 6;
+  repeated AiConnectionModel models = 7;
+  bool key_configured = 8;
+  // A catalog response alone does not confirm access to every listed model.
+  bool catalog_available = 9;
+}
+
+message SaveAiConnectionRequest {
+  AiConnection connection = 1;
+  // Empty leaves the stored key in place when editing an existing connection.
+  string api_key = 2;
+}
+message SaveAiConnectionResponse { AiAgentSettings settings = 1; }
+message DeleteAiConnectionRequest { string connection_id = 1; }
+message DeleteAiConnectionResponse { AiAgentSettings settings = 1; }
+message ListAiConnectionModelsRequest { string connection_id = 1; }
+message ListAiConnectionModelsResponse {
+  repeated string model_ids = 1;
+  bool catalog_available = 2;
+}
+message SetAiAgentDefaultRequest {
+  bool enabled = 1;
+  AiModelRef model = 2;
+}
+message SetAiAgentDefaultResponse { AiAgentSettings settings = 1; }
+
+message SetAvalAiKeyRequest {
+  oneof change {
+    string api_key = 1;
+    bool remove = 2;
+  }
+}
+message SetAvalAiKeyResponse { AiAgentSettings settings = 1; }
+
+message ListAvalAiModelsRequest {}
+
+message ListAvalAiModelsResponse {
+  repeated string model_ids = 1;
+}
+
+message UpdateAiAgentSettingsRequest {
+  bool enabled = 1;
+  string default_model = 2;
+  repeated string allowed_models = 3;
+  int32 daily_requests = 4;
+}
+message UpdateAiAgentSettingsResponse { AiAgentSettings settings = 1; }
+
+message AnalysisModels {
+  repeated string model_ids = 1;
+  // Explicit retry for one model whose earlier output reached its token limit.
+  bool extended_output = 2;
+  repeated AiModelRef selected_models = 3;
+}
+
+message AnalyzeReportsRequest {
+  repeated string report_ids = 1;
+  AnalysisModels models = 2;
+}
+
+message AnalyzeOpportunityRequest {
+  int64 opportunity_id = 1;
+  AnalysisModels models = 2;
+}
+
+message ReportAnalysisEvidence {
+  ResearchReference report = 1;
+  repeated Metric metrics = 2;
+  bool insufficient_sample = 3;
+}
+
+message AnalyzeReportsResponse {
+  repeated ReportAnalysisEvidence evidence = 1;
+  repeated Assumption blocking_assumptions = 2;
+  optional int32 minimum_closed_trades = 3;
+  repeated ModelAnalysis analyses = 4;
+}
+
+message AnalyzeOpportunityResponse {
+  ExplainOpportunityResponse evidence = 1;
+  Money open = 2;
+  Money high = 3;
+  Money low = 4;
+  string symbol = 5;
+  repeated ModelAnalysis analyses = 6;
+}
+
+// A point can cite only evidence references issued by the engine for this request.
+message AnalysisPoint {
+  string text = 1;
+  repeated string evidence_refs = 2;
+}
+
+enum AnalysisStatus {
+  ANALYSIS_STATUS_UNSPECIFIED = 0;
+  ANALYSIS_STATUS_SUCCEEDED = 1;
+  ANALYSIS_STATUS_OUTPUT_LIMIT = 2;
+  ANALYSIS_STATUS_QUOTA = 3;
+  ANALYSIS_STATUS_IN_PROGRESS = 4;
+  ANALYSIS_STATUS_UNAVAILABLE = 5;
+}
+
+message ModelAnalysis {
+  string model_id = 1;
+  AnalysisStatus status = 2;
+  repeated AnalysisPoint findings = 3;
+  AnalysisPoint follow_up = 4;
+  int32 input_tokens = 5;
+  int32 output_tokens = 6;
+  bool cached = 7;
+  AiModelRef selection = 8;
+  string connection_name = 9;
+  bool usage_unknown = 10;
 }

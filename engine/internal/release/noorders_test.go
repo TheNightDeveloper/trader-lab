@@ -77,9 +77,10 @@ func isGet(e ast.Expr) bool {
 
 const assistantAdapter = "../../internal/assistant/openai.go"
 
-// Permit just the literal inference POST. The rest of the adapter is still scanned.
+// Permit only the two literal inference endpoints. The rest of the adapter is scanned.
 func isAssistantInference(name string, call *ast.SelectorExpr, args []ast.Expr) bool {
-	if filepath.ToSlash(filepath.Clean(name)) != assistantAdapter || call.Sel.Name != "NewRequestWithContext" || len(args) != 4 {
+	file := filepath.ToSlash(filepath.Clean(name))
+	if call.Sel.Name != "NewRequestWithContext" || len(args) != 4 {
 		return false
 	}
 	pkg, ok := call.X.(*ast.Ident)
@@ -91,12 +92,31 @@ func isAssistantInference(name string, call *ast.SelectorExpr, args []ast.Expr) 
 		return false
 	}
 	methodPkg, ok := method.X.(*ast.Ident)
+	if !ok || methodPkg.Name != "http" {
+		return false
+	}
+	if file == "../../internal/assistant/managed.go" {
+		// Managed inference URLs come only from the fixed protocol operations
+		// on a validated base. Endpoint and protocol tests exercise this path.
+		target, ok := args[2].(*ast.CallExpr)
+		if !ok || len(target.Args) != 0 {
+			return false
+		}
+		method, ok := target.Fun.(*ast.SelectorExpr)
+		if !ok || method.Sel.Name != "inferenceURL" {
+			return false
+		}
+		receiver, ok := method.X.(*ast.Ident)
+		return ok && receiver.Name == "p"
+	}
 	endpoint, literal := args[2].(*ast.BasicLit)
-	return ok && methodPkg.Name == "http" && literal && endpoint.Value == `"https://api.openai.com/v1/chat/completions"`
+	return file == assistantAdapter && literal &&
+		(endpoint.Value == `"https://api.openai.com/v1/chat/completions"` ||
+			endpoint.Value == `"https://api.avalai.ir/v1/chat/completions"`)
 }
 
-// Release gate: outbound requests are GETs or the pinned assistant inference
-// POST. Order and account endpoints, signed requests, and order RPCs stay banned.
+// Release gate: outbound requests are GETs or pinned assistant inference
+// POSTs. Order and account endpoints, signed requests, and order RPCs stay banned.
 func TestNoCodePathCanSendARealOrder(t *testing.T) {
 	root := filepath.Join("..", "..")
 	files := 0
@@ -159,6 +179,12 @@ func f() { http.NewRequestWithContext(ctx, http.MethodPost, "https://api.openai.
 	v, err = violations(assistantAdapter, strings.Replace(src, "https://api.openai.com/v1/chat/completions", "https://api.binance.com/api/v3/order", 1))
 	require.NoError(t, err)
 	require.Len(t, v, 2)
+	v, err = violations(assistantAdapter, strings.ReplaceAll(src, "api.openai.com", "api.avalai.ir"))
+	require.NoError(t, err)
+	require.Empty(t, v)
+	v, err = violations(assistantAdapter, strings.ReplaceAll(src, "api.openai.com", "api.avalai.ir.example.com"))
+	require.NoError(t, err)
+	require.Len(t, v, 1)
 }
 
 func TestFundingHistoryExceptionIsReadOnlyAndScoped(t *testing.T) {

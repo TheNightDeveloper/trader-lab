@@ -42,7 +42,9 @@ abstract final class Dest {
   static final dailyReview = NavDest('/daily-review', (l) => l.navDailyReview, (l) => l.screenDailyReviewSub);
   static final settings = NavDest('/settings', (l) => l.navSettings, (l) => l.screenSettingsSub);
 
-  static final all = [home, library, builder, queue, reports, compare, pnl, learning, shadow, chart, data, market, paper, dailyReview, settings];
+  static final aiAgent = NavDest('/ai-agent', (l) => l.navAiAgent, (l) => l.aiAgentSubtitle);
+
+  static final all = [home, library, builder, queue, reports, compare, pnl, learning, shadow, chart, data, market, paper, dailyReview, settings, aiAgent];
 
   /// Published routes grouped by the tasks available in the research workspace.
   static final sidebar = <NavEntry>[
@@ -65,6 +67,7 @@ abstract final class Dest {
     NavHeader((l) => l.navGroupControl),
     NavLink(data),
     NavLink(settings),
+    NavLink(aiAgent),
   ];
 
   /// Destination for a location; the longest matching path wins.

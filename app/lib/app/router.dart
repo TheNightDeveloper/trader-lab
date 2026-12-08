@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/theme/tokens.dart';
+import '../features/assistant/ai_agent_screen.dart';
 import '../features/chart/chart_screen.dart';
 import '../features/data/data_screen.dart';
 import '../features/experiments/builder_screen.dart';
@@ -171,6 +172,10 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
         GoRoute(
           path: Dest.settings.path,
           pageBuilder: (context, state) => _page(context, state, const SettingsScreen()),
+        ),
+        GoRoute(
+          path: Dest.aiAgent.path,
+          pageBuilder: (context, state) => _page(context, state, const AiAgentScreen()),
         ),
       ],
     ),

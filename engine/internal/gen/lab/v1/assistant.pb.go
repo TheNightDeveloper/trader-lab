@@ -189,9 +189,121 @@ func (ExplanationFocus) EnumDescriptor() ([]byte, []int) {
 	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{2}
 }
 
+type AiProtocol int32
+
+const (
+	AiProtocol_AI_PROTOCOL_UNSPECIFIED      AiProtocol = 0
+	AiProtocol_AI_PROTOCOL_CHAT_COMPLETIONS AiProtocol = 1
+	AiProtocol_AI_PROTOCOL_CLAUDE           AiProtocol = 2
+	AiProtocol_AI_PROTOCOL_GEMINI           AiProtocol = 3
+)
+
+// Enum value maps for AiProtocol.
+var (
+	AiProtocol_name = map[int32]string{
+		0: "AI_PROTOCOL_UNSPECIFIED",
+		1: "AI_PROTOCOL_CHAT_COMPLETIONS",
+		2: "AI_PROTOCOL_CLAUDE",
+		3: "AI_PROTOCOL_GEMINI",
+	}
+	AiProtocol_value = map[string]int32{
+		"AI_PROTOCOL_UNSPECIFIED":      0,
+		"AI_PROTOCOL_CHAT_COMPLETIONS": 1,
+		"AI_PROTOCOL_CLAUDE":           2,
+		"AI_PROTOCOL_GEMINI":           3,
+	}
+)
+
+func (x AiProtocol) Enum() *AiProtocol {
+	p := new(AiProtocol)
+	*p = x
+	return p
+}
+
+func (x AiProtocol) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AiProtocol) Descriptor() protoreflect.EnumDescriptor {
+	return file_lab_v1_assistant_proto_enumTypes[3].Descriptor()
+}
+
+func (AiProtocol) Type() protoreflect.EnumType {
+	return &file_lab_v1_assistant_proto_enumTypes[3]
+}
+
+func (x AiProtocol) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AiProtocol.Descriptor instead.
+func (AiProtocol) EnumDescriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{3}
+}
+
+type AnalysisStatus int32
+
+const (
+	AnalysisStatus_ANALYSIS_STATUS_UNSPECIFIED  AnalysisStatus = 0
+	AnalysisStatus_ANALYSIS_STATUS_SUCCEEDED    AnalysisStatus = 1
+	AnalysisStatus_ANALYSIS_STATUS_OUTPUT_LIMIT AnalysisStatus = 2
+	AnalysisStatus_ANALYSIS_STATUS_QUOTA        AnalysisStatus = 3
+	AnalysisStatus_ANALYSIS_STATUS_IN_PROGRESS  AnalysisStatus = 4
+	AnalysisStatus_ANALYSIS_STATUS_UNAVAILABLE  AnalysisStatus = 5
+)
+
+// Enum value maps for AnalysisStatus.
+var (
+	AnalysisStatus_name = map[int32]string{
+		0: "ANALYSIS_STATUS_UNSPECIFIED",
+		1: "ANALYSIS_STATUS_SUCCEEDED",
+		2: "ANALYSIS_STATUS_OUTPUT_LIMIT",
+		3: "ANALYSIS_STATUS_QUOTA",
+		4: "ANALYSIS_STATUS_IN_PROGRESS",
+		5: "ANALYSIS_STATUS_UNAVAILABLE",
+	}
+	AnalysisStatus_value = map[string]int32{
+		"ANALYSIS_STATUS_UNSPECIFIED":  0,
+		"ANALYSIS_STATUS_SUCCEEDED":    1,
+		"ANALYSIS_STATUS_OUTPUT_LIMIT": 2,
+		"ANALYSIS_STATUS_QUOTA":        3,
+		"ANALYSIS_STATUS_IN_PROGRESS":  4,
+		"ANALYSIS_STATUS_UNAVAILABLE":  5,
+	}
+)
+
+func (x AnalysisStatus) Enum() *AnalysisStatus {
+	p := new(AnalysisStatus)
+	*p = x
+	return p
+}
+
+func (x AnalysisStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AnalysisStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_lab_v1_assistant_proto_enumTypes[4].Descriptor()
+}
+
+func (AnalysisStatus) Type() protoreflect.EnumType {
+	return &file_lab_v1_assistant_proto_enumTypes[4]
+}
+
+func (x AnalysisStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AnalysisStatus.Descriptor instead.
+func (AnalysisStatus) EnumDescriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{4}
+}
+
 type DraftStrategyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Description   string                 `protobuf:"bytes,1,opt,name=description,proto3" json:"description,omitempty"`
+	ModelId       string                 `protobuf:"bytes,2,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
+	SelectedModel *AiModelRef            `protobuf:"bytes,3,opt,name=selected_model,json=selectedModel,proto3" json:"selected_model,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -233,6 +345,20 @@ func (x *DraftStrategyRequest) GetDescription() string {
 	return ""
 }
 
+func (x *DraftStrategyRequest) GetModelId() string {
+	if x != nil {
+		return x.ModelId
+	}
+	return ""
+}
+
+func (x *DraftStrategyRequest) GetSelectedModel() *AiModelRef {
+	if x != nil {
+		return x.SelectedModel
+	}
+	return nil
+}
+
 type DraftStrategyResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Canonical rules/v1 JSON is present only when the draft validates.
@@ -242,6 +368,7 @@ type DraftStrategyResponse struct {
 	Model          string          `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
 	InputTokens    int32           `protobuf:"varint,5,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
 	OutputTokens   int32           `protobuf:"varint,6,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
+	UsageUnknown   bool            `protobuf:"varint,7,opt,name=usage_unknown,json=usageUnknown,proto3" json:"usage_unknown,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -318,10 +445,19 @@ func (x *DraftStrategyResponse) GetOutputTokens() int32 {
 	return 0
 }
 
+func (x *DraftStrategyResponse) GetUsageUnknown() bool {
+	if x != nil {
+		return x.UsageUnknown
+	}
+	return false
+}
+
 type ReviewReportsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The first report is the baseline for the engine's comparability checks.
-	ReportIds     []string `protobuf:"bytes,1,rep,name=report_ids,json=reportIds,proto3" json:"report_ids,omitempty"`
+	ReportIds     []string    `protobuf:"bytes,1,rep,name=report_ids,json=reportIds,proto3" json:"report_ids,omitempty"`
+	ModelId       string      `protobuf:"bytes,2,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
+	SelectedModel *AiModelRef `protobuf:"bytes,3,opt,name=selected_model,json=selectedModel,proto3" json:"selected_model,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -359,6 +495,20 @@ func (*ReviewReportsRequest) Descriptor() ([]byte, []int) {
 func (x *ReviewReportsRequest) GetReportIds() []string {
 	if x != nil {
 		return x.ReportIds
+	}
+	return nil
+}
+
+func (x *ReviewReportsRequest) GetModelId() string {
+	if x != nil {
+		return x.ModelId
+	}
+	return ""
+}
+
+func (x *ReviewReportsRequest) GetSelectedModel() *AiModelRef {
+	if x != nil {
+		return x.SelectedModel
 	}
 	return nil
 }
@@ -536,6 +686,8 @@ func (x *ReviewReportsResponse) GetCached() bool {
 type ExplainOpportunityRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OpportunityId int64                  `protobuf:"varint,1,opt,name=opportunity_id,json=opportunityId,proto3" json:"opportunity_id,omitempty"`
+	ModelId       string                 `protobuf:"bytes,2,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
+	SelectedModel *AiModelRef            `protobuf:"bytes,3,opt,name=selected_model,json=selectedModel,proto3" json:"selected_model,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -575,6 +727,20 @@ func (x *ExplainOpportunityRequest) GetOpportunityId() int64 {
 		return x.OpportunityId
 	}
 	return 0
+}
+
+func (x *ExplainOpportunityRequest) GetModelId() string {
+	if x != nil {
+		return x.ModelId
+	}
+	return ""
+}
+
+func (x *ExplainOpportunityRequest) GetSelectedModel() *AiModelRef {
+	if x != nil {
+		return x.SelectedModel
+	}
+	return nil
 }
 
 type ExplainOpportunityResponse struct {
@@ -719,23 +885,1678 @@ func (x *ExplainOpportunityResponse) GetPaperTakeProfit() *Money {
 	return nil
 }
 
+type GetAiAgentSettingsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAiAgentSettingsRequest) Reset() {
+	*x = GetAiAgentSettingsRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAiAgentSettingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAiAgentSettingsRequest) ProtoMessage() {}
+
+func (x *GetAiAgentSettingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAiAgentSettingsRequest.ProtoReflect.Descriptor instead.
+func (*GetAiAgentSettingsRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{7}
+}
+
+type GetAiAgentSettingsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *AiAgentSettings       `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAiAgentSettingsResponse) Reset() {
+	*x = GetAiAgentSettingsResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAiAgentSettingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAiAgentSettingsResponse) ProtoMessage() {}
+
+func (x *GetAiAgentSettingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAiAgentSettingsResponse.ProtoReflect.Descriptor instead.
+func (*GetAiAgentSettingsResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetAiAgentSettingsResponse) GetSettings() *AiAgentSettings {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type AiAgentSettings struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	KeyConfigured    bool                   `protobuf:"varint,1,opt,name=key_configured,json=keyConfigured,proto3" json:"key_configured,omitempty"`
+	EncryptionReady  bool                   `protobuf:"varint,2,opt,name=encryption_ready,json=encryptionReady,proto3" json:"encryption_ready,omitempty"`
+	Enabled          bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	DefaultModel     string                 `protobuf:"bytes,4,opt,name=default_model,json=defaultModel,proto3" json:"default_model,omitempty"`
+	AllowedModels    []string               `protobuf:"bytes,5,rep,name=allowed_models,json=allowedModels,proto3" json:"allowed_models,omitempty"`
+	DailyRequests    int32                  `protobuf:"varint,6,opt,name=daily_requests,json=dailyRequests,proto3" json:"daily_requests,omitempty"`
+	Connections      []*AiConnection        `protobuf:"bytes,7,rep,name=connections,proto3" json:"connections,omitempty"`
+	DefaultSelection *AiModelRef            `protobuf:"bytes,8,opt,name=default_selection,json=defaultSelection,proto3" json:"default_selection,omitempty"`
+	LegacyAvailable  bool                   `protobuf:"varint,9,opt,name=legacy_available,json=legacyAvailable,proto3" json:"legacy_available,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AiAgentSettings) Reset() {
+	*x = AiAgentSettings{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiAgentSettings) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiAgentSettings) ProtoMessage() {}
+
+func (x *AiAgentSettings) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiAgentSettings.ProtoReflect.Descriptor instead.
+func (*AiAgentSettings) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AiAgentSettings) GetKeyConfigured() bool {
+	if x != nil {
+		return x.KeyConfigured
+	}
+	return false
+}
+
+func (x *AiAgentSettings) GetEncryptionReady() bool {
+	if x != nil {
+		return x.EncryptionReady
+	}
+	return false
+}
+
+func (x *AiAgentSettings) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *AiAgentSettings) GetDefaultModel() string {
+	if x != nil {
+		return x.DefaultModel
+	}
+	return ""
+}
+
+func (x *AiAgentSettings) GetAllowedModels() []string {
+	if x != nil {
+		return x.AllowedModels
+	}
+	return nil
+}
+
+func (x *AiAgentSettings) GetDailyRequests() int32 {
+	if x != nil {
+		return x.DailyRequests
+	}
+	return 0
+}
+
+func (x *AiAgentSettings) GetConnections() []*AiConnection {
+	if x != nil {
+		return x.Connections
+	}
+	return nil
+}
+
+func (x *AiAgentSettings) GetDefaultSelection() *AiModelRef {
+	if x != nil {
+		return x.DefaultSelection
+	}
+	return nil
+}
+
+func (x *AiAgentSettings) GetLegacyAvailable() bool {
+	if x != nil {
+		return x.LegacyAvailable
+	}
+	return false
+}
+
+type AiModelRef struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ConnectionId  string                 `protobuf:"bytes,1,opt,name=connection_id,json=connectionId,proto3" json:"connection_id,omitempty"`
+	ModelId       string                 `protobuf:"bytes,2,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AiModelRef) Reset() {
+	*x = AiModelRef{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiModelRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiModelRef) ProtoMessage() {}
+
+func (x *AiModelRef) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiModelRef.ProtoReflect.Descriptor instead.
+func (*AiModelRef) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *AiModelRef) GetConnectionId() string {
+	if x != nil {
+		return x.ConnectionId
+	}
+	return ""
+}
+
+func (x *AiModelRef) GetModelId() string {
+	if x != nil {
+		return x.ModelId
+	}
+	return ""
+}
+
+type AiConnectionModel struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	JsonMode         bool                   `protobuf:"varint,2,opt,name=json_mode,json=jsonMode,proto3" json:"json_mode,omitempty"`
+	LegacyTokenLimit bool                   `protobuf:"varint,3,opt,name=legacy_token_limit,json=legacyTokenLimit,proto3" json:"legacy_token_limit,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AiConnectionModel) Reset() {
+	*x = AiConnectionModel{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiConnectionModel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiConnectionModel) ProtoMessage() {}
+
+func (x *AiConnectionModel) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiConnectionModel.ProtoReflect.Descriptor instead.
+func (*AiConnectionModel) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *AiConnectionModel) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AiConnectionModel) GetJsonMode() bool {
+	if x != nil {
+		return x.JsonMode
+	}
+	return false
+}
+
+func (x *AiConnectionModel) GetLegacyTokenLimit() bool {
+	if x != nil {
+		return x.LegacyTokenLimit
+	}
+	return false
+}
+
+type AiConnection struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Protocol      AiProtocol             `protobuf:"varint,3,opt,name=protocol,proto3,enum=lab.v1.AiProtocol" json:"protocol,omitempty"`
+	BaseUrl       string                 `protobuf:"bytes,4,opt,name=base_url,json=baseUrl,proto3" json:"base_url,omitempty"`
+	Enabled       bool                   `protobuf:"varint,5,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	DailyRequests int32                  `protobuf:"varint,6,opt,name=daily_requests,json=dailyRequests,proto3" json:"daily_requests,omitempty"`
+	Models        []*AiConnectionModel   `protobuf:"bytes,7,rep,name=models,proto3" json:"models,omitempty"`
+	KeyConfigured bool                   `protobuf:"varint,8,opt,name=key_configured,json=keyConfigured,proto3" json:"key_configured,omitempty"`
+	// A catalog response alone does not confirm access to every listed model.
+	CatalogAvailable bool `protobuf:"varint,9,opt,name=catalog_available,json=catalogAvailable,proto3" json:"catalog_available,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AiConnection) Reset() {
+	*x = AiConnection{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AiConnection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AiConnection) ProtoMessage() {}
+
+func (x *AiConnection) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AiConnection.ProtoReflect.Descriptor instead.
+func (*AiConnection) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *AiConnection) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AiConnection) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AiConnection) GetProtocol() AiProtocol {
+	if x != nil {
+		return x.Protocol
+	}
+	return AiProtocol_AI_PROTOCOL_UNSPECIFIED
+}
+
+func (x *AiConnection) GetBaseUrl() string {
+	if x != nil {
+		return x.BaseUrl
+	}
+	return ""
+}
+
+func (x *AiConnection) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *AiConnection) GetDailyRequests() int32 {
+	if x != nil {
+		return x.DailyRequests
+	}
+	return 0
+}
+
+func (x *AiConnection) GetModels() []*AiConnectionModel {
+	if x != nil {
+		return x.Models
+	}
+	return nil
+}
+
+func (x *AiConnection) GetKeyConfigured() bool {
+	if x != nil {
+		return x.KeyConfigured
+	}
+	return false
+}
+
+func (x *AiConnection) GetCatalogAvailable() bool {
+	if x != nil {
+		return x.CatalogAvailable
+	}
+	return false
+}
+
+type SaveAiConnectionRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Connection *AiConnection          `protobuf:"bytes,1,opt,name=connection,proto3" json:"connection,omitempty"`
+	// Empty leaves the stored key in place when editing an existing connection.
+	ApiKey        string `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveAiConnectionRequest) Reset() {
+	*x = SaveAiConnectionRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveAiConnectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveAiConnectionRequest) ProtoMessage() {}
+
+func (x *SaveAiConnectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveAiConnectionRequest.ProtoReflect.Descriptor instead.
+func (*SaveAiConnectionRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *SaveAiConnectionRequest) GetConnection() *AiConnection {
+	if x != nil {
+		return x.Connection
+	}
+	return nil
+}
+
+func (x *SaveAiConnectionRequest) GetApiKey() string {
+	if x != nil {
+		return x.ApiKey
+	}
+	return ""
+}
+
+type SaveAiConnectionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *AiAgentSettings       `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveAiConnectionResponse) Reset() {
+	*x = SaveAiConnectionResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveAiConnectionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveAiConnectionResponse) ProtoMessage() {}
+
+func (x *SaveAiConnectionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveAiConnectionResponse.ProtoReflect.Descriptor instead.
+func (*SaveAiConnectionResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *SaveAiConnectionResponse) GetSettings() *AiAgentSettings {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type DeleteAiConnectionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ConnectionId  string                 `protobuf:"bytes,1,opt,name=connection_id,json=connectionId,proto3" json:"connection_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteAiConnectionRequest) Reset() {
+	*x = DeleteAiConnectionRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteAiConnectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteAiConnectionRequest) ProtoMessage() {}
+
+func (x *DeleteAiConnectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteAiConnectionRequest.ProtoReflect.Descriptor instead.
+func (*DeleteAiConnectionRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *DeleteAiConnectionRequest) GetConnectionId() string {
+	if x != nil {
+		return x.ConnectionId
+	}
+	return ""
+}
+
+type DeleteAiConnectionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *AiAgentSettings       `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteAiConnectionResponse) Reset() {
+	*x = DeleteAiConnectionResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteAiConnectionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteAiConnectionResponse) ProtoMessage() {}
+
+func (x *DeleteAiConnectionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteAiConnectionResponse.ProtoReflect.Descriptor instead.
+func (*DeleteAiConnectionResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *DeleteAiConnectionResponse) GetSettings() *AiAgentSettings {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type ListAiConnectionModelsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ConnectionId  string                 `protobuf:"bytes,1,opt,name=connection_id,json=connectionId,proto3" json:"connection_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAiConnectionModelsRequest) Reset() {
+	*x = ListAiConnectionModelsRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAiConnectionModelsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAiConnectionModelsRequest) ProtoMessage() {}
+
+func (x *ListAiConnectionModelsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAiConnectionModelsRequest.ProtoReflect.Descriptor instead.
+func (*ListAiConnectionModelsRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListAiConnectionModelsRequest) GetConnectionId() string {
+	if x != nil {
+		return x.ConnectionId
+	}
+	return ""
+}
+
+type ListAiConnectionModelsResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ModelIds         []string               `protobuf:"bytes,1,rep,name=model_ids,json=modelIds,proto3" json:"model_ids,omitempty"`
+	CatalogAvailable bool                   `protobuf:"varint,2,opt,name=catalog_available,json=catalogAvailable,proto3" json:"catalog_available,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ListAiConnectionModelsResponse) Reset() {
+	*x = ListAiConnectionModelsResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAiConnectionModelsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAiConnectionModelsResponse) ProtoMessage() {}
+
+func (x *ListAiConnectionModelsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAiConnectionModelsResponse.ProtoReflect.Descriptor instead.
+func (*ListAiConnectionModelsResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ListAiConnectionModelsResponse) GetModelIds() []string {
+	if x != nil {
+		return x.ModelIds
+	}
+	return nil
+}
+
+func (x *ListAiConnectionModelsResponse) GetCatalogAvailable() bool {
+	if x != nil {
+		return x.CatalogAvailable
+	}
+	return false
+}
+
+type SetAiAgentDefaultRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Enabled       bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Model         *AiModelRef            `protobuf:"bytes,2,opt,name=model,proto3" json:"model,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetAiAgentDefaultRequest) Reset() {
+	*x = SetAiAgentDefaultRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetAiAgentDefaultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetAiAgentDefaultRequest) ProtoMessage() {}
+
+func (x *SetAiAgentDefaultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetAiAgentDefaultRequest.ProtoReflect.Descriptor instead.
+func (*SetAiAgentDefaultRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *SetAiAgentDefaultRequest) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *SetAiAgentDefaultRequest) GetModel() *AiModelRef {
+	if x != nil {
+		return x.Model
+	}
+	return nil
+}
+
+type SetAiAgentDefaultResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *AiAgentSettings       `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetAiAgentDefaultResponse) Reset() {
+	*x = SetAiAgentDefaultResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetAiAgentDefaultResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetAiAgentDefaultResponse) ProtoMessage() {}
+
+func (x *SetAiAgentDefaultResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetAiAgentDefaultResponse.ProtoReflect.Descriptor instead.
+func (*SetAiAgentDefaultResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *SetAiAgentDefaultResponse) GetSettings() *AiAgentSettings {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type SetAvalAiKeyRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Change:
+	//
+	//	*SetAvalAiKeyRequest_ApiKey
+	//	*SetAvalAiKeyRequest_Remove
+	Change        isSetAvalAiKeyRequest_Change `protobuf_oneof:"change"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetAvalAiKeyRequest) Reset() {
+	*x = SetAvalAiKeyRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetAvalAiKeyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetAvalAiKeyRequest) ProtoMessage() {}
+
+func (x *SetAvalAiKeyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetAvalAiKeyRequest.ProtoReflect.Descriptor instead.
+func (*SetAvalAiKeyRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *SetAvalAiKeyRequest) GetChange() isSetAvalAiKeyRequest_Change {
+	if x != nil {
+		return x.Change
+	}
+	return nil
+}
+
+func (x *SetAvalAiKeyRequest) GetApiKey() string {
+	if x != nil {
+		if x, ok := x.Change.(*SetAvalAiKeyRequest_ApiKey); ok {
+			return x.ApiKey
+		}
+	}
+	return ""
+}
+
+func (x *SetAvalAiKeyRequest) GetRemove() bool {
+	if x != nil {
+		if x, ok := x.Change.(*SetAvalAiKeyRequest_Remove); ok {
+			return x.Remove
+		}
+	}
+	return false
+}
+
+type isSetAvalAiKeyRequest_Change interface {
+	isSetAvalAiKeyRequest_Change()
+}
+
+type SetAvalAiKeyRequest_ApiKey struct {
+	ApiKey string `protobuf:"bytes,1,opt,name=api_key,json=apiKey,proto3,oneof"`
+}
+
+type SetAvalAiKeyRequest_Remove struct {
+	Remove bool `protobuf:"varint,2,opt,name=remove,proto3,oneof"`
+}
+
+func (*SetAvalAiKeyRequest_ApiKey) isSetAvalAiKeyRequest_Change() {}
+
+func (*SetAvalAiKeyRequest_Remove) isSetAvalAiKeyRequest_Change() {}
+
+type SetAvalAiKeyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *AiAgentSettings       `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetAvalAiKeyResponse) Reset() {
+	*x = SetAvalAiKeyResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetAvalAiKeyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetAvalAiKeyResponse) ProtoMessage() {}
+
+func (x *SetAvalAiKeyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetAvalAiKeyResponse.ProtoReflect.Descriptor instead.
+func (*SetAvalAiKeyResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *SetAvalAiKeyResponse) GetSettings() *AiAgentSettings {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type ListAvalAiModelsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAvalAiModelsRequest) Reset() {
+	*x = ListAvalAiModelsRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAvalAiModelsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAvalAiModelsRequest) ProtoMessage() {}
+
+func (x *ListAvalAiModelsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAvalAiModelsRequest.ProtoReflect.Descriptor instead.
+func (*ListAvalAiModelsRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{23}
+}
+
+type ListAvalAiModelsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ModelIds      []string               `protobuf:"bytes,1,rep,name=model_ids,json=modelIds,proto3" json:"model_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAvalAiModelsResponse) Reset() {
+	*x = ListAvalAiModelsResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAvalAiModelsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAvalAiModelsResponse) ProtoMessage() {}
+
+func (x *ListAvalAiModelsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAvalAiModelsResponse.ProtoReflect.Descriptor instead.
+func (*ListAvalAiModelsResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ListAvalAiModelsResponse) GetModelIds() []string {
+	if x != nil {
+		return x.ModelIds
+	}
+	return nil
+}
+
+type UpdateAiAgentSettingsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Enabled       bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	DefaultModel  string                 `protobuf:"bytes,2,opt,name=default_model,json=defaultModel,proto3" json:"default_model,omitempty"`
+	AllowedModels []string               `protobuf:"bytes,3,rep,name=allowed_models,json=allowedModels,proto3" json:"allowed_models,omitempty"`
+	DailyRequests int32                  `protobuf:"varint,4,opt,name=daily_requests,json=dailyRequests,proto3" json:"daily_requests,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateAiAgentSettingsRequest) Reset() {
+	*x = UpdateAiAgentSettingsRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateAiAgentSettingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateAiAgentSettingsRequest) ProtoMessage() {}
+
+func (x *UpdateAiAgentSettingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateAiAgentSettingsRequest.ProtoReflect.Descriptor instead.
+func (*UpdateAiAgentSettingsRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *UpdateAiAgentSettingsRequest) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *UpdateAiAgentSettingsRequest) GetDefaultModel() string {
+	if x != nil {
+		return x.DefaultModel
+	}
+	return ""
+}
+
+func (x *UpdateAiAgentSettingsRequest) GetAllowedModels() []string {
+	if x != nil {
+		return x.AllowedModels
+	}
+	return nil
+}
+
+func (x *UpdateAiAgentSettingsRequest) GetDailyRequests() int32 {
+	if x != nil {
+		return x.DailyRequests
+	}
+	return 0
+}
+
+type UpdateAiAgentSettingsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *AiAgentSettings       `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateAiAgentSettingsResponse) Reset() {
+	*x = UpdateAiAgentSettingsResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateAiAgentSettingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateAiAgentSettingsResponse) ProtoMessage() {}
+
+func (x *UpdateAiAgentSettingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateAiAgentSettingsResponse.ProtoReflect.Descriptor instead.
+func (*UpdateAiAgentSettingsResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *UpdateAiAgentSettingsResponse) GetSettings() *AiAgentSettings {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type AnalysisModels struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ModelIds []string               `protobuf:"bytes,1,rep,name=model_ids,json=modelIds,proto3" json:"model_ids,omitempty"`
+	// Explicit retry for one model whose earlier output reached its token limit.
+	ExtendedOutput bool          `protobuf:"varint,2,opt,name=extended_output,json=extendedOutput,proto3" json:"extended_output,omitempty"`
+	SelectedModels []*AiModelRef `protobuf:"bytes,3,rep,name=selected_models,json=selectedModels,proto3" json:"selected_models,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AnalysisModels) Reset() {
+	*x = AnalysisModels{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisModels) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisModels) ProtoMessage() {}
+
+func (x *AnalysisModels) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisModels.ProtoReflect.Descriptor instead.
+func (*AnalysisModels) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *AnalysisModels) GetModelIds() []string {
+	if x != nil {
+		return x.ModelIds
+	}
+	return nil
+}
+
+func (x *AnalysisModels) GetExtendedOutput() bool {
+	if x != nil {
+		return x.ExtendedOutput
+	}
+	return false
+}
+
+func (x *AnalysisModels) GetSelectedModels() []*AiModelRef {
+	if x != nil {
+		return x.SelectedModels
+	}
+	return nil
+}
+
+type AnalyzeReportsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReportIds     []string               `protobuf:"bytes,1,rep,name=report_ids,json=reportIds,proto3" json:"report_ids,omitempty"`
+	Models        *AnalysisModels        `protobuf:"bytes,2,opt,name=models,proto3" json:"models,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalyzeReportsRequest) Reset() {
+	*x = AnalyzeReportsRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalyzeReportsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalyzeReportsRequest) ProtoMessage() {}
+
+func (x *AnalyzeReportsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalyzeReportsRequest.ProtoReflect.Descriptor instead.
+func (*AnalyzeReportsRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *AnalyzeReportsRequest) GetReportIds() []string {
+	if x != nil {
+		return x.ReportIds
+	}
+	return nil
+}
+
+func (x *AnalyzeReportsRequest) GetModels() *AnalysisModels {
+	if x != nil {
+		return x.Models
+	}
+	return nil
+}
+
+type AnalyzeOpportunityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OpportunityId int64                  `protobuf:"varint,1,opt,name=opportunity_id,json=opportunityId,proto3" json:"opportunity_id,omitempty"`
+	Models        *AnalysisModels        `protobuf:"bytes,2,opt,name=models,proto3" json:"models,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalyzeOpportunityRequest) Reset() {
+	*x = AnalyzeOpportunityRequest{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalyzeOpportunityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalyzeOpportunityRequest) ProtoMessage() {}
+
+func (x *AnalyzeOpportunityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalyzeOpportunityRequest.ProtoReflect.Descriptor instead.
+func (*AnalyzeOpportunityRequest) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *AnalyzeOpportunityRequest) GetOpportunityId() int64 {
+	if x != nil {
+		return x.OpportunityId
+	}
+	return 0
+}
+
+func (x *AnalyzeOpportunityRequest) GetModels() *AnalysisModels {
+	if x != nil {
+		return x.Models
+	}
+	return nil
+}
+
+type ReportAnalysisEvidence struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Report             *ResearchReference     `protobuf:"bytes,1,opt,name=report,proto3" json:"report,omitempty"`
+	Metrics            []*Metric              `protobuf:"bytes,2,rep,name=metrics,proto3" json:"metrics,omitempty"`
+	InsufficientSample bool                   `protobuf:"varint,3,opt,name=insufficient_sample,json=insufficientSample,proto3" json:"insufficient_sample,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ReportAnalysisEvidence) Reset() {
+	*x = ReportAnalysisEvidence{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportAnalysisEvidence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportAnalysisEvidence) ProtoMessage() {}
+
+func (x *ReportAnalysisEvidence) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportAnalysisEvidence.ProtoReflect.Descriptor instead.
+func (*ReportAnalysisEvidence) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ReportAnalysisEvidence) GetReport() *ResearchReference {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+func (x *ReportAnalysisEvidence) GetMetrics() []*Metric {
+	if x != nil {
+		return x.Metrics
+	}
+	return nil
+}
+
+func (x *ReportAnalysisEvidence) GetInsufficientSample() bool {
+	if x != nil {
+		return x.InsufficientSample
+	}
+	return false
+}
+
+type AnalyzeReportsResponse struct {
+	state               protoimpl.MessageState    `protogen:"open.v1"`
+	Evidence            []*ReportAnalysisEvidence `protobuf:"bytes,1,rep,name=evidence,proto3" json:"evidence,omitempty"`
+	BlockingAssumptions []*Assumption             `protobuf:"bytes,2,rep,name=blocking_assumptions,json=blockingAssumptions,proto3" json:"blocking_assumptions,omitempty"`
+	MinimumClosedTrades *int32                    `protobuf:"varint,3,opt,name=minimum_closed_trades,json=minimumClosedTrades,proto3,oneof" json:"minimum_closed_trades,omitempty"`
+	Analyses            []*ModelAnalysis          `protobuf:"bytes,4,rep,name=analyses,proto3" json:"analyses,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *AnalyzeReportsResponse) Reset() {
+	*x = AnalyzeReportsResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalyzeReportsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalyzeReportsResponse) ProtoMessage() {}
+
+func (x *AnalyzeReportsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalyzeReportsResponse.ProtoReflect.Descriptor instead.
+func (*AnalyzeReportsResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *AnalyzeReportsResponse) GetEvidence() []*ReportAnalysisEvidence {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+func (x *AnalyzeReportsResponse) GetBlockingAssumptions() []*Assumption {
+	if x != nil {
+		return x.BlockingAssumptions
+	}
+	return nil
+}
+
+func (x *AnalyzeReportsResponse) GetMinimumClosedTrades() int32 {
+	if x != nil && x.MinimumClosedTrades != nil {
+		return *x.MinimumClosedTrades
+	}
+	return 0
+}
+
+func (x *AnalyzeReportsResponse) GetAnalyses() []*ModelAnalysis {
+	if x != nil {
+		return x.Analyses
+	}
+	return nil
+}
+
+type AnalyzeOpportunityResponse struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Evidence      *ExplainOpportunityResponse `protobuf:"bytes,1,opt,name=evidence,proto3" json:"evidence,omitempty"`
+	Open          *Money                      `protobuf:"bytes,2,opt,name=open,proto3" json:"open,omitempty"`
+	High          *Money                      `protobuf:"bytes,3,opt,name=high,proto3" json:"high,omitempty"`
+	Low           *Money                      `protobuf:"bytes,4,opt,name=low,proto3" json:"low,omitempty"`
+	Symbol        string                      `protobuf:"bytes,5,opt,name=symbol,proto3" json:"symbol,omitempty"`
+	Analyses      []*ModelAnalysis            `protobuf:"bytes,6,rep,name=analyses,proto3" json:"analyses,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalyzeOpportunityResponse) Reset() {
+	*x = AnalyzeOpportunityResponse{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalyzeOpportunityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalyzeOpportunityResponse) ProtoMessage() {}
+
+func (x *AnalyzeOpportunityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalyzeOpportunityResponse.ProtoReflect.Descriptor instead.
+func (*AnalyzeOpportunityResponse) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *AnalyzeOpportunityResponse) GetEvidence() *ExplainOpportunityResponse {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+func (x *AnalyzeOpportunityResponse) GetOpen() *Money {
+	if x != nil {
+		return x.Open
+	}
+	return nil
+}
+
+func (x *AnalyzeOpportunityResponse) GetHigh() *Money {
+	if x != nil {
+		return x.High
+	}
+	return nil
+}
+
+func (x *AnalyzeOpportunityResponse) GetLow() *Money {
+	if x != nil {
+		return x.Low
+	}
+	return nil
+}
+
+func (x *AnalyzeOpportunityResponse) GetSymbol() string {
+	if x != nil {
+		return x.Symbol
+	}
+	return ""
+}
+
+func (x *AnalyzeOpportunityResponse) GetAnalyses() []*ModelAnalysis {
+	if x != nil {
+		return x.Analyses
+	}
+	return nil
+}
+
+// A point can cite only evidence references issued by the engine for this request.
+type AnalysisPoint struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
+	EvidenceRefs  []string               `protobuf:"bytes,2,rep,name=evidence_refs,json=evidenceRefs,proto3" json:"evidence_refs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisPoint) Reset() {
+	*x = AnalysisPoint{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisPoint) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisPoint) ProtoMessage() {}
+
+func (x *AnalysisPoint) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisPoint.ProtoReflect.Descriptor instead.
+func (*AnalysisPoint) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *AnalysisPoint) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *AnalysisPoint) GetEvidenceRefs() []string {
+	if x != nil {
+		return x.EvidenceRefs
+	}
+	return nil
+}
+
+type ModelAnalysis struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ModelId        string                 `protobuf:"bytes,1,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
+	Status         AnalysisStatus         `protobuf:"varint,2,opt,name=status,proto3,enum=lab.v1.AnalysisStatus" json:"status,omitempty"`
+	Findings       []*AnalysisPoint       `protobuf:"bytes,3,rep,name=findings,proto3" json:"findings,omitempty"`
+	FollowUp       *AnalysisPoint         `protobuf:"bytes,4,opt,name=follow_up,json=followUp,proto3" json:"follow_up,omitempty"`
+	InputTokens    int32                  `protobuf:"varint,5,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
+	OutputTokens   int32                  `protobuf:"varint,6,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
+	Cached         bool                   `protobuf:"varint,7,opt,name=cached,proto3" json:"cached,omitempty"`
+	Selection      *AiModelRef            `protobuf:"bytes,8,opt,name=selection,proto3" json:"selection,omitempty"`
+	ConnectionName string                 `protobuf:"bytes,9,opt,name=connection_name,json=connectionName,proto3" json:"connection_name,omitempty"`
+	UsageUnknown   bool                   `protobuf:"varint,10,opt,name=usage_unknown,json=usageUnknown,proto3" json:"usage_unknown,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ModelAnalysis) Reset() {
+	*x = ModelAnalysis{}
+	mi := &file_lab_v1_assistant_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ModelAnalysis) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ModelAnalysis) ProtoMessage() {}
+
+func (x *ModelAnalysis) ProtoReflect() protoreflect.Message {
+	mi := &file_lab_v1_assistant_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ModelAnalysis.ProtoReflect.Descriptor instead.
+func (*ModelAnalysis) Descriptor() ([]byte, []int) {
+	return file_lab_v1_assistant_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ModelAnalysis) GetModelId() string {
+	if x != nil {
+		return x.ModelId
+	}
+	return ""
+}
+
+func (x *ModelAnalysis) GetStatus() AnalysisStatus {
+	if x != nil {
+		return x.Status
+	}
+	return AnalysisStatus_ANALYSIS_STATUS_UNSPECIFIED
+}
+
+func (x *ModelAnalysis) GetFindings() []*AnalysisPoint {
+	if x != nil {
+		return x.Findings
+	}
+	return nil
+}
+
+func (x *ModelAnalysis) GetFollowUp() *AnalysisPoint {
+	if x != nil {
+		return x.FollowUp
+	}
+	return nil
+}
+
+func (x *ModelAnalysis) GetInputTokens() int32 {
+	if x != nil {
+		return x.InputTokens
+	}
+	return 0
+}
+
+func (x *ModelAnalysis) GetOutputTokens() int32 {
+	if x != nil {
+		return x.OutputTokens
+	}
+	return 0
+}
+
+func (x *ModelAnalysis) GetCached() bool {
+	if x != nil {
+		return x.Cached
+	}
+	return false
+}
+
+func (x *ModelAnalysis) GetSelection() *AiModelRef {
+	if x != nil {
+		return x.Selection
+	}
+	return nil
+}
+
+func (x *ModelAnalysis) GetConnectionName() string {
+	if x != nil {
+		return x.ConnectionName
+	}
+	return ""
+}
+
+func (x *ModelAnalysis) GetUsageUnknown() bool {
+	if x != nil {
+		return x.UsageUnknown
+	}
+	return false
+}
+
 var File_lab_v1_assistant_proto protoreflect.FileDescriptor
 
 const file_lab_v1_assistant_proto_rawDesc = "" +
 	"\n" +
-	"\x16lab/v1/assistant.proto\x12\x06lab.v1\x1a\x13lab/v1/common.proto\x1a\x13lab/v1/report.proto\"8\n" +
+	"\x16lab/v1/assistant.proto\x12\x06lab.v1\x1a\x13lab/v1/common.proto\x1a\x13lab/v1/report.proto\"\x8e\x01\n" +
 	"\x14DraftStrategyRequest\x12 \n" +
-	"\vdescription\x18\x01 \x01(\tR\vdescription\"\xf8\x01\n" +
+	"\vdescription\x18\x01 \x01(\tR\vdescription\x12\x19\n" +
+	"\bmodel_id\x18\x02 \x01(\tR\amodelId\x129\n" +
+	"\x0eselected_model\x18\x03 \x01(\v2\x12.lab.v1.AiModelRefR\rselectedModel\"\x9d\x02\n" +
 	"\x15DraftStrategyResponse\x12'\n" +
 	"\x0fdefinition_json\x18\x01 \x01(\tR\x0edefinitionJson\x12#\n" +
 	"\rlookback_bars\x18\x02 \x01(\x05R\flookbackBars\x123\n" +
 	"\tquestions\x18\x03 \x03(\x0e2\x15.lab.v1.DraftQuestionR\tquestions\x12\x14\n" +
 	"\x05model\x18\x04 \x01(\tR\x05model\x12!\n" +
 	"\finput_tokens\x18\x05 \x01(\x05R\vinputTokens\x12#\n" +
-	"\routput_tokens\x18\x06 \x01(\x05R\foutputTokens\"5\n" +
+	"\routput_tokens\x18\x06 \x01(\x05R\foutputTokens\x12#\n" +
+	"\rusage_unknown\x18\a \x01(\bR\fusageUnknown\"\x8b\x01\n" +
 	"\x14ReviewReportsRequest\x12\x1d\n" +
 	"\n" +
-	"report_ids\x18\x01 \x03(\tR\treportIds\"\x9d\x01\n" +
+	"report_ids\x18\x01 \x03(\tR\treportIds\x12\x19\n" +
+	"\bmodel_id\x18\x02 \x01(\tR\amodelId\x129\n" +
+	"\x0eselected_model\x18\x03 \x01(\v2\x12.lab.v1.AiModelRefR\rselectedModel\"\x9d\x01\n" +
 	"\x11ResearchReference\x12\x1b\n" +
 	"\treport_id\x18\x01 \x01(\tR\breportId\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12-\n" +
@@ -753,9 +2574,11 @@ const file_lab_v1_assistant_proto_rawDesc = "" +
 	"\finput_tokens\x18\x06 \x01(\x05R\vinputTokens\x12#\n" +
 	"\routput_tokens\x18\a \x01(\x05R\foutputTokens\x12\x16\n" +
 	"\x06cached\x18\b \x01(\bR\x06cachedB\x18\n" +
-	"\x16_minimum_closed_trades\"B\n" +
+	"\x16_minimum_closed_trades\"\x98\x01\n" +
 	"\x19ExplainOpportunityRequest\x12%\n" +
-	"\x0eopportunity_id\x18\x01 \x01(\x03R\ropportunityId\"\xa5\x04\n" +
+	"\x0eopportunity_id\x18\x01 \x01(\x03R\ropportunityId\x12\x19\n" +
+	"\bmodel_id\x18\x02 \x01(\tR\amodelId\x129\n" +
+	"\x0eselected_model\x18\x03 \x01(\v2\x12.lab.v1.AiModelRefR\rselectedModel\"\xa5\x04\n" +
 	"\x1aExplainOpportunityResponse\x12.\n" +
 	"\x05focus\x18\x01 \x01(\x0e2\x18.lab.v1.ExplanationFocusR\x05focus\x12&\n" +
 	"\x0frule_version_id\x18\x02 \x01(\x03R\rruleVersionId\x12\x1b\n" +
@@ -771,7 +2594,118 @@ const file_lab_v1_assistant_proto_rawDesc = "" +
 	"\x06cached\x18\v \x01(\bR\x06cached\x12,\n" +
 	"\n" +
 	"paper_stop\x18\f \x01(\v2\r.lab.v1.MoneyR\tpaperStop\x129\n" +
-	"\x11paper_take_profit\x18\r \x01(\v2\r.lab.v1.MoneyR\x0fpaperTakeProfit*\xdc\x01\n" +
+	"\x11paper_take_profit\x18\r \x01(\v2\r.lab.v1.MoneyR\x0fpaperTakeProfit\"\x1b\n" +
+	"\x19GetAiAgentSettingsRequest\"Q\n" +
+	"\x1aGetAiAgentSettingsResponse\x123\n" +
+	"\bsettings\x18\x01 \x01(\v2\x17.lab.v1.AiAgentSettingsR\bsettings\"\x94\x03\n" +
+	"\x0fAiAgentSettings\x12%\n" +
+	"\x0ekey_configured\x18\x01 \x01(\bR\rkeyConfigured\x12)\n" +
+	"\x10encryption_ready\x18\x02 \x01(\bR\x0fencryptionReady\x12\x18\n" +
+	"\aenabled\x18\x03 \x01(\bR\aenabled\x12#\n" +
+	"\rdefault_model\x18\x04 \x01(\tR\fdefaultModel\x12%\n" +
+	"\x0eallowed_models\x18\x05 \x03(\tR\rallowedModels\x12%\n" +
+	"\x0edaily_requests\x18\x06 \x01(\x05R\rdailyRequests\x126\n" +
+	"\vconnections\x18\a \x03(\v2\x14.lab.v1.AiConnectionR\vconnections\x12?\n" +
+	"\x11default_selection\x18\b \x01(\v2\x12.lab.v1.AiModelRefR\x10defaultSelection\x12)\n" +
+	"\x10legacy_available\x18\t \x01(\bR\x0flegacyAvailable\"L\n" +
+	"\n" +
+	"AiModelRef\x12#\n" +
+	"\rconnection_id\x18\x01 \x01(\tR\fconnectionId\x12\x19\n" +
+	"\bmodel_id\x18\x02 \x01(\tR\amodelId\"n\n" +
+	"\x11AiConnectionModel\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\tjson_mode\x18\x02 \x01(\bR\bjsonMode\x12,\n" +
+	"\x12legacy_token_limit\x18\x03 \x01(\bR\x10legacyTokenLimit\"\xc5\x02\n" +
+	"\fAiConnection\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +
+	"\bprotocol\x18\x03 \x01(\x0e2\x12.lab.v1.AiProtocolR\bprotocol\x12\x19\n" +
+	"\bbase_url\x18\x04 \x01(\tR\abaseUrl\x12\x18\n" +
+	"\aenabled\x18\x05 \x01(\bR\aenabled\x12%\n" +
+	"\x0edaily_requests\x18\x06 \x01(\x05R\rdailyRequests\x121\n" +
+	"\x06models\x18\a \x03(\v2\x19.lab.v1.AiConnectionModelR\x06models\x12%\n" +
+	"\x0ekey_configured\x18\b \x01(\bR\rkeyConfigured\x12+\n" +
+	"\x11catalog_available\x18\t \x01(\bR\x10catalogAvailable\"h\n" +
+	"\x17SaveAiConnectionRequest\x124\n" +
+	"\n" +
+	"connection\x18\x01 \x01(\v2\x14.lab.v1.AiConnectionR\n" +
+	"connection\x12\x17\n" +
+	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"O\n" +
+	"\x18SaveAiConnectionResponse\x123\n" +
+	"\bsettings\x18\x01 \x01(\v2\x17.lab.v1.AiAgentSettingsR\bsettings\"@\n" +
+	"\x19DeleteAiConnectionRequest\x12#\n" +
+	"\rconnection_id\x18\x01 \x01(\tR\fconnectionId\"Q\n" +
+	"\x1aDeleteAiConnectionResponse\x123\n" +
+	"\bsettings\x18\x01 \x01(\v2\x17.lab.v1.AiAgentSettingsR\bsettings\"D\n" +
+	"\x1dListAiConnectionModelsRequest\x12#\n" +
+	"\rconnection_id\x18\x01 \x01(\tR\fconnectionId\"j\n" +
+	"\x1eListAiConnectionModelsResponse\x12\x1b\n" +
+	"\tmodel_ids\x18\x01 \x03(\tR\bmodelIds\x12+\n" +
+	"\x11catalog_available\x18\x02 \x01(\bR\x10catalogAvailable\"^\n" +
+	"\x18SetAiAgentDefaultRequest\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\x12(\n" +
+	"\x05model\x18\x02 \x01(\v2\x12.lab.v1.AiModelRefR\x05model\"P\n" +
+	"\x19SetAiAgentDefaultResponse\x123\n" +
+	"\bsettings\x18\x01 \x01(\v2\x17.lab.v1.AiAgentSettingsR\bsettings\"T\n" +
+	"\x13SetAvalAiKeyRequest\x12\x19\n" +
+	"\aapi_key\x18\x01 \x01(\tH\x00R\x06apiKey\x12\x18\n" +
+	"\x06remove\x18\x02 \x01(\bH\x00R\x06removeB\b\n" +
+	"\x06change\"K\n" +
+	"\x14SetAvalAiKeyResponse\x123\n" +
+	"\bsettings\x18\x01 \x01(\v2\x17.lab.v1.AiAgentSettingsR\bsettings\"\x19\n" +
+	"\x17ListAvalAiModelsRequest\"7\n" +
+	"\x18ListAvalAiModelsResponse\x12\x1b\n" +
+	"\tmodel_ids\x18\x01 \x03(\tR\bmodelIds\"\xab\x01\n" +
+	"\x1cUpdateAiAgentSettingsRequest\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\x12#\n" +
+	"\rdefault_model\x18\x02 \x01(\tR\fdefaultModel\x12%\n" +
+	"\x0eallowed_models\x18\x03 \x03(\tR\rallowedModels\x12%\n" +
+	"\x0edaily_requests\x18\x04 \x01(\x05R\rdailyRequests\"T\n" +
+	"\x1dUpdateAiAgentSettingsResponse\x123\n" +
+	"\bsettings\x18\x01 \x01(\v2\x17.lab.v1.AiAgentSettingsR\bsettings\"\x93\x01\n" +
+	"\x0eAnalysisModels\x12\x1b\n" +
+	"\tmodel_ids\x18\x01 \x03(\tR\bmodelIds\x12'\n" +
+	"\x0fextended_output\x18\x02 \x01(\bR\x0eextendedOutput\x12;\n" +
+	"\x0fselected_models\x18\x03 \x03(\v2\x12.lab.v1.AiModelRefR\x0eselectedModels\"f\n" +
+	"\x15AnalyzeReportsRequest\x12\x1d\n" +
+	"\n" +
+	"report_ids\x18\x01 \x03(\tR\treportIds\x12.\n" +
+	"\x06models\x18\x02 \x01(\v2\x16.lab.v1.AnalysisModelsR\x06models\"r\n" +
+	"\x19AnalyzeOpportunityRequest\x12%\n" +
+	"\x0eopportunity_id\x18\x01 \x01(\x03R\ropportunityId\x12.\n" +
+	"\x06models\x18\x02 \x01(\v2\x16.lab.v1.AnalysisModelsR\x06models\"\xa6\x01\n" +
+	"\x16ReportAnalysisEvidence\x121\n" +
+	"\x06report\x18\x01 \x01(\v2\x19.lab.v1.ResearchReferenceR\x06report\x12(\n" +
+	"\ametrics\x18\x02 \x03(\v2\x0e.lab.v1.MetricR\ametrics\x12/\n" +
+	"\x13insufficient_sample\x18\x03 \x01(\bR\x12insufficientSample\"\xa1\x02\n" +
+	"\x16AnalyzeReportsResponse\x12:\n" +
+	"\bevidence\x18\x01 \x03(\v2\x1e.lab.v1.ReportAnalysisEvidenceR\bevidence\x12E\n" +
+	"\x14blocking_assumptions\x18\x02 \x03(\v2\x12.lab.v1.AssumptionR\x13blockingAssumptions\x127\n" +
+	"\x15minimum_closed_trades\x18\x03 \x01(\x05H\x00R\x13minimumClosedTrades\x88\x01\x01\x121\n" +
+	"\banalyses\x18\x04 \x03(\v2\x15.lab.v1.ModelAnalysisR\banalysesB\x18\n" +
+	"\x16_minimum_closed_trades\"\x8e\x02\n" +
+	"\x1aAnalyzeOpportunityResponse\x12>\n" +
+	"\bevidence\x18\x01 \x01(\v2\".lab.v1.ExplainOpportunityResponseR\bevidence\x12!\n" +
+	"\x04open\x18\x02 \x01(\v2\r.lab.v1.MoneyR\x04open\x12!\n" +
+	"\x04high\x18\x03 \x01(\v2\r.lab.v1.MoneyR\x04high\x12\x1f\n" +
+	"\x03low\x18\x04 \x01(\v2\r.lab.v1.MoneyR\x03low\x12\x16\n" +
+	"\x06symbol\x18\x05 \x01(\tR\x06symbol\x121\n" +
+	"\banalyses\x18\x06 \x03(\v2\x15.lab.v1.ModelAnalysisR\banalyses\"H\n" +
+	"\rAnalysisPoint\x12\x12\n" +
+	"\x04text\x18\x01 \x01(\tR\x04text\x12#\n" +
+	"\revidence_refs\x18\x02 \x03(\tR\fevidenceRefs\"\xa1\x03\n" +
+	"\rModelAnalysis\x12\x19\n" +
+	"\bmodel_id\x18\x01 \x01(\tR\amodelId\x12.\n" +
+	"\x06status\x18\x02 \x01(\x0e2\x16.lab.v1.AnalysisStatusR\x06status\x121\n" +
+	"\bfindings\x18\x03 \x03(\v2\x15.lab.v1.AnalysisPointR\bfindings\x122\n" +
+	"\tfollow_up\x18\x04 \x01(\v2\x15.lab.v1.AnalysisPointR\bfollowUp\x12!\n" +
+	"\finput_tokens\x18\x05 \x01(\x05R\vinputTokens\x12#\n" +
+	"\routput_tokens\x18\x06 \x01(\x05R\foutputTokens\x12\x16\n" +
+	"\x06cached\x18\a \x01(\bR\x06cached\x120\n" +
+	"\tselection\x18\b \x01(\v2\x12.lab.v1.AiModelRefR\tselection\x12'\n" +
+	"\x0fconnection_name\x18\t \x01(\tR\x0econnectionName\x12#\n" +
+	"\rusage_unknown\x18\n" +
+	" \x01(\bR\fusageUnknown*\xdc\x01\n" +
 	"\rDraftQuestion\x12\x1e\n" +
 	"\x1aDRAFT_QUESTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14DRAFT_QUESTION_ENTRY\x10\x01\x12\x17\n" +
@@ -790,11 +2724,34 @@ const file_lab_v1_assistant_proto_rawDesc = "" +
 	"\x1dEXPLANATION_FOCUS_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16EXPLANATION_FOCUS_RULE\x10\x01\x12\x1e\n" +
 	"\x1aEXPLANATION_FOCUS_SNAPSHOT\x10\x02\x12\x1c\n" +
-	"\x18EXPLANATION_FOCUS_REPORT\x10\x032\x8b\x02\n" +
+	"\x18EXPLANATION_FOCUS_REPORT\x10\x03*{\n" +
+	"\n" +
+	"AiProtocol\x12\x1b\n" +
+	"\x17AI_PROTOCOL_UNSPECIFIED\x10\x00\x12 \n" +
+	"\x1cAI_PROTOCOL_CHAT_COMPLETIONS\x10\x01\x12\x16\n" +
+	"\x12AI_PROTOCOL_CLAUDE\x10\x02\x12\x16\n" +
+	"\x12AI_PROTOCOL_GEMINI\x10\x03*\xcf\x01\n" +
+	"\x0eAnalysisStatus\x12\x1f\n" +
+	"\x1bANALYSIS_STATUS_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19ANALYSIS_STATUS_SUCCEEDED\x10\x01\x12 \n" +
+	"\x1cANALYSIS_STATUS_OUTPUT_LIMIT\x10\x02\x12\x19\n" +
+	"\x15ANALYSIS_STATUS_QUOTA\x10\x03\x12\x1f\n" +
+	"\x1bANALYSIS_STATUS_IN_PROGRESS\x10\x04\x12\x1f\n" +
+	"\x1bANALYSIS_STATUS_UNAVAILABLE\x10\x052\x95\t\n" +
 	"\x10AssistantService\x12[\n" +
 	"\x12ExplainOpportunity\x12!.lab.v1.ExplainOpportunityRequest\x1a\".lab.v1.ExplainOpportunityResponse\x12L\n" +
 	"\rReviewReports\x12\x1c.lab.v1.ReviewReportsRequest\x1a\x1d.lab.v1.ReviewReportsResponse\x12L\n" +
-	"\rDraftStrategy\x12\x1c.lab.v1.DraftStrategyRequest\x1a\x1d.lab.v1.DraftStrategyResponseB\x82\x01\n" +
+	"\rDraftStrategy\x12\x1c.lab.v1.DraftStrategyRequest\x1a\x1d.lab.v1.DraftStrategyResponse\x12[\n" +
+	"\x12GetAiAgentSettings\x12!.lab.v1.GetAiAgentSettingsRequest\x1a\".lab.v1.GetAiAgentSettingsResponse\x12I\n" +
+	"\fSetAvalAiKey\x12\x1b.lab.v1.SetAvalAiKeyRequest\x1a\x1c.lab.v1.SetAvalAiKeyResponse\x12U\n" +
+	"\x10ListAvalAiModels\x12\x1f.lab.v1.ListAvalAiModelsRequest\x1a .lab.v1.ListAvalAiModelsResponse\x12d\n" +
+	"\x15UpdateAiAgentSettings\x12$.lab.v1.UpdateAiAgentSettingsRequest\x1a%.lab.v1.UpdateAiAgentSettingsResponse\x12U\n" +
+	"\x10SaveAiConnection\x12\x1f.lab.v1.SaveAiConnectionRequest\x1a .lab.v1.SaveAiConnectionResponse\x12[\n" +
+	"\x12DeleteAiConnection\x12!.lab.v1.DeleteAiConnectionRequest\x1a\".lab.v1.DeleteAiConnectionResponse\x12g\n" +
+	"\x16ListAiConnectionModels\x12%.lab.v1.ListAiConnectionModelsRequest\x1a&.lab.v1.ListAiConnectionModelsResponse\x12X\n" +
+	"\x11SetAiAgentDefault\x12 .lab.v1.SetAiAgentDefaultRequest\x1a!.lab.v1.SetAiAgentDefaultResponse\x12O\n" +
+	"\x0eAnalyzeReports\x12\x1d.lab.v1.AnalyzeReportsRequest\x1a\x1e.lab.v1.AnalyzeReportsResponse\x12[\n" +
+	"\x12AnalyzeOpportunity\x12!.lab.v1.AnalyzeOpportunityRequest\x1a\".lab.v1.AnalyzeOpportunityResponseB\x82\x01\n" +
 	"\n" +
 	"com.lab.v1B\x0eAssistantProtoP\x01Z+tradinglab/engine/internal/gen/lab/v1;labv1\xa2\x02\x03LXX\xaa\x02\x06Lab.V1\xca\x02\x06Lab\\V1\xe2\x02\x12Lab\\V1\\GPBMetadata\xea\x02\aLab::V1b\x06proto3"
 
@@ -810,46 +2767,128 @@ func file_lab_v1_assistant_proto_rawDescGZIP() []byte {
 	return file_lab_v1_assistant_proto_rawDescData
 }
 
-var file_lab_v1_assistant_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_lab_v1_assistant_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_lab_v1_assistant_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_lab_v1_assistant_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_lab_v1_assistant_proto_goTypes = []any{
-	(DraftQuestion)(0),                 // 0: lab.v1.DraftQuestion
-	(ResearchFocus)(0),                 // 1: lab.v1.ResearchFocus
-	(ExplanationFocus)(0),              // 2: lab.v1.ExplanationFocus
-	(*DraftStrategyRequest)(nil),       // 3: lab.v1.DraftStrategyRequest
-	(*DraftStrategyResponse)(nil),      // 4: lab.v1.DraftStrategyResponse
-	(*ReviewReportsRequest)(nil),       // 5: lab.v1.ReviewReportsRequest
-	(*ResearchReference)(nil),          // 6: lab.v1.ResearchReference
-	(*ReviewReportsResponse)(nil),      // 7: lab.v1.ReviewReportsResponse
-	(*ExplainOpportunityRequest)(nil),  // 8: lab.v1.ExplainOpportunityRequest
-	(*ExplainOpportunityResponse)(nil), // 9: lab.v1.ExplainOpportunityResponse
-	(*Window)(nil),                     // 10: lab.v1.Window
-	(*Metric)(nil),                     // 11: lab.v1.Metric
-	(*Assumption)(nil),                 // 12: lab.v1.Assumption
-	(*Money)(nil),                      // 13: lab.v1.Money
+	(DraftQuestion)(0),                     // 0: lab.v1.DraftQuestion
+	(ResearchFocus)(0),                     // 1: lab.v1.ResearchFocus
+	(ExplanationFocus)(0),                  // 2: lab.v1.ExplanationFocus
+	(AiProtocol)(0),                        // 3: lab.v1.AiProtocol
+	(AnalysisStatus)(0),                    // 4: lab.v1.AnalysisStatus
+	(*DraftStrategyRequest)(nil),           // 5: lab.v1.DraftStrategyRequest
+	(*DraftStrategyResponse)(nil),          // 6: lab.v1.DraftStrategyResponse
+	(*ReviewReportsRequest)(nil),           // 7: lab.v1.ReviewReportsRequest
+	(*ResearchReference)(nil),              // 8: lab.v1.ResearchReference
+	(*ReviewReportsResponse)(nil),          // 9: lab.v1.ReviewReportsResponse
+	(*ExplainOpportunityRequest)(nil),      // 10: lab.v1.ExplainOpportunityRequest
+	(*ExplainOpportunityResponse)(nil),     // 11: lab.v1.ExplainOpportunityResponse
+	(*GetAiAgentSettingsRequest)(nil),      // 12: lab.v1.GetAiAgentSettingsRequest
+	(*GetAiAgentSettingsResponse)(nil),     // 13: lab.v1.GetAiAgentSettingsResponse
+	(*AiAgentSettings)(nil),                // 14: lab.v1.AiAgentSettings
+	(*AiModelRef)(nil),                     // 15: lab.v1.AiModelRef
+	(*AiConnectionModel)(nil),              // 16: lab.v1.AiConnectionModel
+	(*AiConnection)(nil),                   // 17: lab.v1.AiConnection
+	(*SaveAiConnectionRequest)(nil),        // 18: lab.v1.SaveAiConnectionRequest
+	(*SaveAiConnectionResponse)(nil),       // 19: lab.v1.SaveAiConnectionResponse
+	(*DeleteAiConnectionRequest)(nil),      // 20: lab.v1.DeleteAiConnectionRequest
+	(*DeleteAiConnectionResponse)(nil),     // 21: lab.v1.DeleteAiConnectionResponse
+	(*ListAiConnectionModelsRequest)(nil),  // 22: lab.v1.ListAiConnectionModelsRequest
+	(*ListAiConnectionModelsResponse)(nil), // 23: lab.v1.ListAiConnectionModelsResponse
+	(*SetAiAgentDefaultRequest)(nil),       // 24: lab.v1.SetAiAgentDefaultRequest
+	(*SetAiAgentDefaultResponse)(nil),      // 25: lab.v1.SetAiAgentDefaultResponse
+	(*SetAvalAiKeyRequest)(nil),            // 26: lab.v1.SetAvalAiKeyRequest
+	(*SetAvalAiKeyResponse)(nil),           // 27: lab.v1.SetAvalAiKeyResponse
+	(*ListAvalAiModelsRequest)(nil),        // 28: lab.v1.ListAvalAiModelsRequest
+	(*ListAvalAiModelsResponse)(nil),       // 29: lab.v1.ListAvalAiModelsResponse
+	(*UpdateAiAgentSettingsRequest)(nil),   // 30: lab.v1.UpdateAiAgentSettingsRequest
+	(*UpdateAiAgentSettingsResponse)(nil),  // 31: lab.v1.UpdateAiAgentSettingsResponse
+	(*AnalysisModels)(nil),                 // 32: lab.v1.AnalysisModels
+	(*AnalyzeReportsRequest)(nil),          // 33: lab.v1.AnalyzeReportsRequest
+	(*AnalyzeOpportunityRequest)(nil),      // 34: lab.v1.AnalyzeOpportunityRequest
+	(*ReportAnalysisEvidence)(nil),         // 35: lab.v1.ReportAnalysisEvidence
+	(*AnalyzeReportsResponse)(nil),         // 36: lab.v1.AnalyzeReportsResponse
+	(*AnalyzeOpportunityResponse)(nil),     // 37: lab.v1.AnalyzeOpportunityResponse
+	(*AnalysisPoint)(nil),                  // 38: lab.v1.AnalysisPoint
+	(*ModelAnalysis)(nil),                  // 39: lab.v1.ModelAnalysis
+	(*Window)(nil),                         // 40: lab.v1.Window
+	(*Metric)(nil),                         // 41: lab.v1.Metric
+	(*Assumption)(nil),                     // 42: lab.v1.Assumption
+	(*Money)(nil),                          // 43: lab.v1.Money
 }
 var file_lab_v1_assistant_proto_depIdxs = []int32{
-	0,  // 0: lab.v1.DraftStrategyResponse.questions:type_name -> lab.v1.DraftQuestion
-	10, // 1: lab.v1.ResearchReference.oos_window:type_name -> lab.v1.Window
-	11, // 2: lab.v1.ResearchReference.metric:type_name -> lab.v1.Metric
-	1,  // 3: lab.v1.ReviewReportsResponse.focus:type_name -> lab.v1.ResearchFocus
-	6,  // 4: lab.v1.ReviewReportsResponse.references:type_name -> lab.v1.ResearchReference
-	12, // 5: lab.v1.ReviewReportsResponse.blocking_assumptions:type_name -> lab.v1.Assumption
-	2,  // 6: lab.v1.ExplainOpportunityResponse.focus:type_name -> lab.v1.ExplanationFocus
-	13, // 7: lab.v1.ExplainOpportunityResponse.reference_close:type_name -> lab.v1.Money
-	13, // 8: lab.v1.ExplainOpportunityResponse.paper_stop:type_name -> lab.v1.Money
-	13, // 9: lab.v1.ExplainOpportunityResponse.paper_take_profit:type_name -> lab.v1.Money
-	8,  // 10: lab.v1.AssistantService.ExplainOpportunity:input_type -> lab.v1.ExplainOpportunityRequest
-	5,  // 11: lab.v1.AssistantService.ReviewReports:input_type -> lab.v1.ReviewReportsRequest
-	3,  // 12: lab.v1.AssistantService.DraftStrategy:input_type -> lab.v1.DraftStrategyRequest
-	9,  // 13: lab.v1.AssistantService.ExplainOpportunity:output_type -> lab.v1.ExplainOpportunityResponse
-	7,  // 14: lab.v1.AssistantService.ReviewReports:output_type -> lab.v1.ReviewReportsResponse
-	4,  // 15: lab.v1.AssistantService.DraftStrategy:output_type -> lab.v1.DraftStrategyResponse
-	13, // [13:16] is the sub-list for method output_type
-	10, // [10:13] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	15, // 0: lab.v1.DraftStrategyRequest.selected_model:type_name -> lab.v1.AiModelRef
+	0,  // 1: lab.v1.DraftStrategyResponse.questions:type_name -> lab.v1.DraftQuestion
+	15, // 2: lab.v1.ReviewReportsRequest.selected_model:type_name -> lab.v1.AiModelRef
+	40, // 3: lab.v1.ResearchReference.oos_window:type_name -> lab.v1.Window
+	41, // 4: lab.v1.ResearchReference.metric:type_name -> lab.v1.Metric
+	1,  // 5: lab.v1.ReviewReportsResponse.focus:type_name -> lab.v1.ResearchFocus
+	8,  // 6: lab.v1.ReviewReportsResponse.references:type_name -> lab.v1.ResearchReference
+	42, // 7: lab.v1.ReviewReportsResponse.blocking_assumptions:type_name -> lab.v1.Assumption
+	15, // 8: lab.v1.ExplainOpportunityRequest.selected_model:type_name -> lab.v1.AiModelRef
+	2,  // 9: lab.v1.ExplainOpportunityResponse.focus:type_name -> lab.v1.ExplanationFocus
+	43, // 10: lab.v1.ExplainOpportunityResponse.reference_close:type_name -> lab.v1.Money
+	43, // 11: lab.v1.ExplainOpportunityResponse.paper_stop:type_name -> lab.v1.Money
+	43, // 12: lab.v1.ExplainOpportunityResponse.paper_take_profit:type_name -> lab.v1.Money
+	14, // 13: lab.v1.GetAiAgentSettingsResponse.settings:type_name -> lab.v1.AiAgentSettings
+	17, // 14: lab.v1.AiAgentSettings.connections:type_name -> lab.v1.AiConnection
+	15, // 15: lab.v1.AiAgentSettings.default_selection:type_name -> lab.v1.AiModelRef
+	3,  // 16: lab.v1.AiConnection.protocol:type_name -> lab.v1.AiProtocol
+	16, // 17: lab.v1.AiConnection.models:type_name -> lab.v1.AiConnectionModel
+	17, // 18: lab.v1.SaveAiConnectionRequest.connection:type_name -> lab.v1.AiConnection
+	14, // 19: lab.v1.SaveAiConnectionResponse.settings:type_name -> lab.v1.AiAgentSettings
+	14, // 20: lab.v1.DeleteAiConnectionResponse.settings:type_name -> lab.v1.AiAgentSettings
+	15, // 21: lab.v1.SetAiAgentDefaultRequest.model:type_name -> lab.v1.AiModelRef
+	14, // 22: lab.v1.SetAiAgentDefaultResponse.settings:type_name -> lab.v1.AiAgentSettings
+	14, // 23: lab.v1.SetAvalAiKeyResponse.settings:type_name -> lab.v1.AiAgentSettings
+	14, // 24: lab.v1.UpdateAiAgentSettingsResponse.settings:type_name -> lab.v1.AiAgentSettings
+	15, // 25: lab.v1.AnalysisModels.selected_models:type_name -> lab.v1.AiModelRef
+	32, // 26: lab.v1.AnalyzeReportsRequest.models:type_name -> lab.v1.AnalysisModels
+	32, // 27: lab.v1.AnalyzeOpportunityRequest.models:type_name -> lab.v1.AnalysisModels
+	8,  // 28: lab.v1.ReportAnalysisEvidence.report:type_name -> lab.v1.ResearchReference
+	41, // 29: lab.v1.ReportAnalysisEvidence.metrics:type_name -> lab.v1.Metric
+	35, // 30: lab.v1.AnalyzeReportsResponse.evidence:type_name -> lab.v1.ReportAnalysisEvidence
+	42, // 31: lab.v1.AnalyzeReportsResponse.blocking_assumptions:type_name -> lab.v1.Assumption
+	39, // 32: lab.v1.AnalyzeReportsResponse.analyses:type_name -> lab.v1.ModelAnalysis
+	11, // 33: lab.v1.AnalyzeOpportunityResponse.evidence:type_name -> lab.v1.ExplainOpportunityResponse
+	43, // 34: lab.v1.AnalyzeOpportunityResponse.open:type_name -> lab.v1.Money
+	43, // 35: lab.v1.AnalyzeOpportunityResponse.high:type_name -> lab.v1.Money
+	43, // 36: lab.v1.AnalyzeOpportunityResponse.low:type_name -> lab.v1.Money
+	39, // 37: lab.v1.AnalyzeOpportunityResponse.analyses:type_name -> lab.v1.ModelAnalysis
+	4,  // 38: lab.v1.ModelAnalysis.status:type_name -> lab.v1.AnalysisStatus
+	38, // 39: lab.v1.ModelAnalysis.findings:type_name -> lab.v1.AnalysisPoint
+	38, // 40: lab.v1.ModelAnalysis.follow_up:type_name -> lab.v1.AnalysisPoint
+	15, // 41: lab.v1.ModelAnalysis.selection:type_name -> lab.v1.AiModelRef
+	10, // 42: lab.v1.AssistantService.ExplainOpportunity:input_type -> lab.v1.ExplainOpportunityRequest
+	7,  // 43: lab.v1.AssistantService.ReviewReports:input_type -> lab.v1.ReviewReportsRequest
+	5,  // 44: lab.v1.AssistantService.DraftStrategy:input_type -> lab.v1.DraftStrategyRequest
+	12, // 45: lab.v1.AssistantService.GetAiAgentSettings:input_type -> lab.v1.GetAiAgentSettingsRequest
+	26, // 46: lab.v1.AssistantService.SetAvalAiKey:input_type -> lab.v1.SetAvalAiKeyRequest
+	28, // 47: lab.v1.AssistantService.ListAvalAiModels:input_type -> lab.v1.ListAvalAiModelsRequest
+	30, // 48: lab.v1.AssistantService.UpdateAiAgentSettings:input_type -> lab.v1.UpdateAiAgentSettingsRequest
+	18, // 49: lab.v1.AssistantService.SaveAiConnection:input_type -> lab.v1.SaveAiConnectionRequest
+	20, // 50: lab.v1.AssistantService.DeleteAiConnection:input_type -> lab.v1.DeleteAiConnectionRequest
+	22, // 51: lab.v1.AssistantService.ListAiConnectionModels:input_type -> lab.v1.ListAiConnectionModelsRequest
+	24, // 52: lab.v1.AssistantService.SetAiAgentDefault:input_type -> lab.v1.SetAiAgentDefaultRequest
+	33, // 53: lab.v1.AssistantService.AnalyzeReports:input_type -> lab.v1.AnalyzeReportsRequest
+	34, // 54: lab.v1.AssistantService.AnalyzeOpportunity:input_type -> lab.v1.AnalyzeOpportunityRequest
+	11, // 55: lab.v1.AssistantService.ExplainOpportunity:output_type -> lab.v1.ExplainOpportunityResponse
+	9,  // 56: lab.v1.AssistantService.ReviewReports:output_type -> lab.v1.ReviewReportsResponse
+	6,  // 57: lab.v1.AssistantService.DraftStrategy:output_type -> lab.v1.DraftStrategyResponse
+	13, // 58: lab.v1.AssistantService.GetAiAgentSettings:output_type -> lab.v1.GetAiAgentSettingsResponse
+	27, // 59: lab.v1.AssistantService.SetAvalAiKey:output_type -> lab.v1.SetAvalAiKeyResponse
+	29, // 60: lab.v1.AssistantService.ListAvalAiModels:output_type -> lab.v1.ListAvalAiModelsResponse
+	31, // 61: lab.v1.AssistantService.UpdateAiAgentSettings:output_type -> lab.v1.UpdateAiAgentSettingsResponse
+	19, // 62: lab.v1.AssistantService.SaveAiConnection:output_type -> lab.v1.SaveAiConnectionResponse
+	21, // 63: lab.v1.AssistantService.DeleteAiConnection:output_type -> lab.v1.DeleteAiConnectionResponse
+	23, // 64: lab.v1.AssistantService.ListAiConnectionModels:output_type -> lab.v1.ListAiConnectionModelsResponse
+	25, // 65: lab.v1.AssistantService.SetAiAgentDefault:output_type -> lab.v1.SetAiAgentDefaultResponse
+	36, // 66: lab.v1.AssistantService.AnalyzeReports:output_type -> lab.v1.AnalyzeReportsResponse
+	37, // 67: lab.v1.AssistantService.AnalyzeOpportunity:output_type -> lab.v1.AnalyzeOpportunityResponse
+	55, // [55:68] is the sub-list for method output_type
+	42, // [42:55] is the sub-list for method input_type
+	42, // [42:42] is the sub-list for extension type_name
+	42, // [42:42] is the sub-list for extension extendee
+	0,  // [0:42] is the sub-list for field type_name
 }
 
 func init() { file_lab_v1_assistant_proto_init() }
@@ -860,13 +2899,18 @@ func file_lab_v1_assistant_proto_init() {
 	file_lab_v1_common_proto_init()
 	file_lab_v1_report_proto_init()
 	file_lab_v1_assistant_proto_msgTypes[4].OneofWrappers = []any{}
+	file_lab_v1_assistant_proto_msgTypes[21].OneofWrappers = []any{
+		(*SetAvalAiKeyRequest_ApiKey)(nil),
+		(*SetAvalAiKeyRequest_Remove)(nil),
+	}
+	file_lab_v1_assistant_proto_msgTypes[31].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lab_v1_assistant_proto_rawDesc), len(file_lab_v1_assistant_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   7,
+			NumEnums:      5,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

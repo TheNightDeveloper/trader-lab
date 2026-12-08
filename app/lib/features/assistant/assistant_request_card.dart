@@ -157,7 +157,7 @@ class AssistantUsage extends StatelessWidget {
       runSpacing: AppSpace.xs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Mono(model, style: AppText.caption),
+        if (model.isNotEmpty) Mono(model, style: AppText.caption),
         if (cached) Text(l.assistantOpportunityCached, style: AppText.caption),
         Text(
           l.assistantOpportunityTokens(input, output),

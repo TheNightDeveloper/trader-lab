@@ -102,5 +102,61 @@ class ExplanationFocus extends $pb.ProtobufEnum {
   const ExplanationFocus._(super.value, super.name);
 }
 
+class AiProtocol extends $pb.ProtobufEnum {
+  static const AiProtocol AI_PROTOCOL_UNSPECIFIED =
+      AiProtocol._(0, _omitEnumNames ? '' : 'AI_PROTOCOL_UNSPECIFIED');
+  static const AiProtocol AI_PROTOCOL_CHAT_COMPLETIONS =
+      AiProtocol._(1, _omitEnumNames ? '' : 'AI_PROTOCOL_CHAT_COMPLETIONS');
+  static const AiProtocol AI_PROTOCOL_CLAUDE =
+      AiProtocol._(2, _omitEnumNames ? '' : 'AI_PROTOCOL_CLAUDE');
+  static const AiProtocol AI_PROTOCOL_GEMINI =
+      AiProtocol._(3, _omitEnumNames ? '' : 'AI_PROTOCOL_GEMINI');
+
+  static const $core.List<AiProtocol> values = <AiProtocol>[
+    AI_PROTOCOL_UNSPECIFIED,
+    AI_PROTOCOL_CHAT_COMPLETIONS,
+    AI_PROTOCOL_CLAUDE,
+    AI_PROTOCOL_GEMINI,
+  ];
+
+  static final $core.List<AiProtocol?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static AiProtocol? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const AiProtocol._(super.value, super.name);
+}
+
+class AnalysisStatus extends $pb.ProtobufEnum {
+  static const AnalysisStatus ANALYSIS_STATUS_UNSPECIFIED =
+      AnalysisStatus._(0, _omitEnumNames ? '' : 'ANALYSIS_STATUS_UNSPECIFIED');
+  static const AnalysisStatus ANALYSIS_STATUS_SUCCEEDED =
+      AnalysisStatus._(1, _omitEnumNames ? '' : 'ANALYSIS_STATUS_SUCCEEDED');
+  static const AnalysisStatus ANALYSIS_STATUS_OUTPUT_LIMIT =
+      AnalysisStatus._(2, _omitEnumNames ? '' : 'ANALYSIS_STATUS_OUTPUT_LIMIT');
+  static const AnalysisStatus ANALYSIS_STATUS_QUOTA =
+      AnalysisStatus._(3, _omitEnumNames ? '' : 'ANALYSIS_STATUS_QUOTA');
+  static const AnalysisStatus ANALYSIS_STATUS_IN_PROGRESS =
+      AnalysisStatus._(4, _omitEnumNames ? '' : 'ANALYSIS_STATUS_IN_PROGRESS');
+  static const AnalysisStatus ANALYSIS_STATUS_UNAVAILABLE =
+      AnalysisStatus._(5, _omitEnumNames ? '' : 'ANALYSIS_STATUS_UNAVAILABLE');
+
+  static const $core.List<AnalysisStatus> values = <AnalysisStatus>[
+    ANALYSIS_STATUS_UNSPECIFIED,
+    ANALYSIS_STATUS_SUCCEEDED,
+    ANALYSIS_STATUS_OUTPUT_LIMIT,
+    ANALYSIS_STATUS_QUOTA,
+    ANALYSIS_STATUS_IN_PROGRESS,
+    ANALYSIS_STATUS_UNAVAILABLE,
+  ];
+
+  static final $core.List<AnalysisStatus?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static AnalysisStatus? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const AnalysisStatus._(super.value, super.name);
+}
+
 const $core.bool _omitEnumNames =
     $core.bool.fromEnvironment('protobuf.omit_enum_names');

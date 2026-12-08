@@ -5631,6 +5631,366 @@ abstract class L10n {
   /// **'ذخیره'**
   String get save;
 
+  /// No description provided for @navAiAgent.
+  ///
+  /// In fa, this message translates to:
+  /// **'AI Agent'**
+  String get navAiAgent;
+
+  /// No description provided for @aiAgentSubtitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'مدیریت اتصال‌ها، مدل‌ها و سقف روزانهٔ تحلیل'**
+  String get aiAgentSubtitle;
+
+  /// No description provided for @aiAgentKey.
+  ///
+  /// In fa, this message translates to:
+  /// **'کلید API'**
+  String get aiAgentKey;
+
+  /// No description provided for @aiAgentKeyReady.
+  ///
+  /// In fa, this message translates to:
+  /// **'کلید در موتور ثبت شده است.'**
+  String get aiAgentKeyReady;
+
+  /// No description provided for @aiAgentKeyMissing.
+  ///
+  /// In fa, this message translates to:
+  /// **'کلید ثبت نشده است.'**
+  String get aiAgentKeyMissing;
+
+  /// No description provided for @aiAgentEncryptionMissing.
+  ///
+  /// In fa, this message translates to:
+  /// **'راز رمزگذاری TRADINGLAB_AI_AGENT_ENCRYPTION_KEY را در محیط موتور تنظیم کنید.'**
+  String get aiAgentEncryptionMissing;
+
+  /// No description provided for @aiAgentSaveKey.
+  ///
+  /// In fa, this message translates to:
+  /// **'بررسی و ثبت کلید'**
+  String get aiAgentSaveKey;
+
+  /// No description provided for @aiAgentRemoveKey.
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف کلید'**
+  String get aiAgentRemoveKey;
+
+  /// No description provided for @aiAgentConfirmRemove.
+  ///
+  /// In fa, this message translates to:
+  /// **'با حذف کلید، AvalAI غیرفعال می‌شود و انتخاب مدل‌ها پاک می‌شود.'**
+  String get aiAgentConfirmRemove;
+
+  /// No description provided for @aiAgentTestConnection.
+  ///
+  /// In fa, this message translates to:
+  /// **'تست اتصال و دریافت مدل‌ها'**
+  String get aiAgentTestConnection;
+
+  /// No description provided for @aiAgentConnected.
+  ///
+  /// In fa, this message translates to:
+  /// **'فهرست مدل‌ها دریافت شد.'**
+  String get aiAgentConnected;
+
+  /// No description provided for @aiAgentNoModels.
+  ///
+  /// In fa, this message translates to:
+  /// **'مدلی در فهرست اتصال پیدا نشد.'**
+  String get aiAgentNoModels;
+
+  /// No description provided for @aiAgentSaved.
+  ///
+  /// In fa, this message translates to:
+  /// **'تنظیمات ذخیره شد.'**
+  String get aiAgentSaved;
+
+  /// No description provided for @aiAgentEnable.
+  ///
+  /// In fa, this message translates to:
+  /// **'فعال‌سازی AI Agent برای درخواست‌های دستی'**
+  String get aiAgentEnable;
+
+  /// No description provided for @aiAgentDefaultModel.
+  ///
+  /// In fa, this message translates to:
+  /// **'مدل پیش‌فرض'**
+  String get aiAgentDefaultModel;
+
+  /// No description provided for @aiAgentAllowedModels.
+  ///
+  /// In fa, this message translates to:
+  /// **'مدل‌های مجاز'**
+  String get aiAgentAllowedModels;
+
+  /// No description provided for @aiAgentSearchModels.
+  ///
+  /// In fa, this message translates to:
+  /// **'جست‌وجوی مدل‌ها'**
+  String get aiAgentSearchModels;
+
+  /// No description provided for @aiAgentDaily.
+  ///
+  /// In fa, this message translates to:
+  /// **'سقف درخواست پولی در روز UTC'**
+  String get aiAgentDaily;
+
+  /// No description provided for @aiAgentDailyHelp.
+  ///
+  /// In fa, this message translates to:
+  /// **'با سقف صفر، فقط نتیجه‌های موجود در کش قابل دریافت‌اند.'**
+  String get aiAgentDailyHelp;
+
+  /// No description provided for @aiAgentDraftDisclosure.
+  ///
+  /// In fa, this message translates to:
+  /// **'متن پیش‌نویس به مدل و مقصد انتخاب‌شده ارسال می‌شود.'**
+  String get aiAgentDraftDisclosure;
+
+  /// No description provided for @aiAgentAnalysisDisclosure.
+  ///
+  /// In fa, this message translates to:
+  /// **'شواهد ثبت‌شده به مقصد مدل‌های انتخابی ارسال می‌شوند. هر مدل ممکن است یک درخواست از سهمیهٔ اتصال خود مصرف کند.'**
+  String get aiAgentAnalysisDisclosure;
+
+  /// No description provided for @aiAgentAddConnection.
+  ///
+  /// In fa, this message translates to:
+  /// **'افزودن اتصال'**
+  String get aiAgentAddConnection;
+
+  /// No description provided for @aiAgentEditConnection.
+  ///
+  /// In fa, this message translates to:
+  /// **'ویرایش اتصال'**
+  String get aiAgentEditConnection;
+
+  /// No description provided for @aiAgentDeleteConnection.
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف اتصال'**
+  String get aiAgentDeleteConnection;
+
+  /// No description provided for @aiAgentConfirmDeleteConnection.
+  ///
+  /// In fa, this message translates to:
+  /// **'کلید و تنظیمات این اتصال حذف می‌شوند.'**
+  String get aiAgentConfirmDeleteConnection;
+
+  /// No description provided for @aiAgentConnectionName.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام اتصال'**
+  String get aiAgentConnectionName;
+
+  /// No description provided for @aiAgentConnectionsEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز اتصالی ثبت نشده است.'**
+  String get aiAgentConnectionsEmpty;
+
+  /// No description provided for @aiAgentProtocol.
+  ///
+  /// In fa, this message translates to:
+  /// **'نوع API'**
+  String get aiAgentProtocol;
+
+  /// No description provided for @aiAgentBaseUrl.
+  ///
+  /// In fa, this message translates to:
+  /// **'آدرس پایهٔ HTTPS'**
+  String get aiAgentBaseUrl;
+
+  /// No description provided for @aiAgentPreset.
+  ///
+  /// In fa, this message translates to:
+  /// **'تنظیم آماده'**
+  String get aiAgentPreset;
+
+  /// No description provided for @aiAgentCustom.
+  ///
+  /// In fa, this message translates to:
+  /// **'سفارشی'**
+  String get aiAgentCustom;
+
+  /// No description provided for @aiAgentEnableConnection.
+  ///
+  /// In fa, this message translates to:
+  /// **'فعال‌سازی اتصال'**
+  String get aiAgentEnableConnection;
+
+  /// No description provided for @aiAgentConnectionEnabled.
+  ///
+  /// In fa, this message translates to:
+  /// **'فعال'**
+  String get aiAgentConnectionEnabled;
+
+  /// No description provided for @aiAgentConnectionDisabled.
+  ///
+  /// In fa, this message translates to:
+  /// **'غیرفعال'**
+  String get aiAgentConnectionDisabled;
+
+  /// No description provided for @aiAgentCatalogUnverified.
+  ///
+  /// In fa, this message translates to:
+  /// **'فهرست مدل‌ها تأیید نشده است. می‌توانید شناسهٔ مدل را دستی وارد کنید.'**
+  String get aiAgentCatalogUnverified;
+
+  /// No description provided for @aiAgentManualModel.
+  ///
+  /// In fa, this message translates to:
+  /// **'شناسهٔ مدل'**
+  String get aiAgentManualModel;
+
+  /// No description provided for @aiAgentAddModel.
+  ///
+  /// In fa, this message translates to:
+  /// **'افزودن مدل'**
+  String get aiAgentAddModel;
+
+  /// No description provided for @aiAgentRemoveModel.
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف مدل'**
+  String get aiAgentRemoveModel;
+
+  /// No description provided for @aiAgentJsonMode.
+  ///
+  /// In fa, this message translates to:
+  /// **'JSON ساده'**
+  String get aiAgentJsonMode;
+
+  /// No description provided for @aiAgentLegacyTokenLimit.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارسال سقف با max_tokens'**
+  String get aiAgentLegacyTokenLimit;
+
+  /// No description provided for @aiAgentUnknownUsage.
+  ///
+  /// In fa, this message translates to:
+  /// **'مصرف توکن نامشخص است.'**
+  String get aiAgentUnknownUsage;
+
+  /// No description provided for @aiAgentSelectModels.
+  ///
+  /// In fa, this message translates to:
+  /// **'یک تا سه مدل برای تحلیل انتخاب کنید.'**
+  String get aiAgentSelectModels;
+
+  /// No description provided for @aiAgentRunAnalysis.
+  ///
+  /// In fa, this message translates to:
+  /// **'اجرای تحلیل'**
+  String get aiAgentRunAnalysis;
+
+  /// No description provided for @aiAgentCompareModels.
+  ///
+  /// In fa, this message translates to:
+  /// **'مقایسهٔ مدل‌ها'**
+  String get aiAgentCompareModels;
+
+  /// No description provided for @aiAgentConfirmAnalysis.
+  ///
+  /// In fa, this message translates to:
+  /// **'اجرای تحلیل با مدل‌های انتخابی را تأیید می‌کنید؟'**
+  String get aiAgentConfirmAnalysis;
+
+  /// No description provided for @aiAgentConfirmExtended.
+  ///
+  /// In fa, this message translates to:
+  /// **'مدل به سقف خروجی رسید. اجرای دوباره با سقف ۲۰۴۸ توکن ممکن است یک درخواست دیگر از سهمیه مصرف کند.'**
+  String get aiAgentConfirmExtended;
+
+  /// No description provided for @aiAgentExtendedRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'اجرای دوباره با سقف بیشتر'**
+  String get aiAgentExtendedRetry;
+
+  /// No description provided for @aiAgentOutputLimit.
+  ///
+  /// In fa, this message translates to:
+  /// **'پاسخ مدل به سقف توکن رسید و کامل نشد.'**
+  String get aiAgentOutputLimit;
+
+  /// No description provided for @aiAgentFollowUp.
+  ///
+  /// In fa, this message translates to:
+  /// **'بررسی بعدی'**
+  String get aiAgentFollowUp;
+
+  /// No description provided for @aiAgentEvidence.
+  ///
+  /// In fa, this message translates to:
+  /// **'شواهد ثبت‌شده'**
+  String get aiAgentEvidence;
+
+  /// No description provided for @aiAgentMissing.
+  ///
+  /// In fa, this message translates to:
+  /// **'داده موجود نیست'**
+  String get aiAgentMissing;
+
+  /// No description provided for @aiAgentNoEvidence.
+  ///
+  /// In fa, this message translates to:
+  /// **'هیچ معیار معتبر خارج از نمونه برای تحلیل مدل ثبت نشده است.'**
+  String get aiAgentNoEvidence;
+
+  /// No description provided for @aiAgentReturn.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازده خارج از نمونه'**
+  String get aiAgentReturn;
+
+  /// No description provided for @aiAgentDrawdown.
+  ///
+  /// In fa, this message translates to:
+  /// **'افت سرمایه'**
+  String get aiAgentDrawdown;
+
+  /// No description provided for @aiAgentClosedTrades.
+  ///
+  /// In fa, this message translates to:
+  /// **'معاملات بسته'**
+  String get aiAgentClosedTrades;
+
+  /// No description provided for @aiAgentInsufficientSample.
+  ///
+  /// In fa, this message translates to:
+  /// **'نمونهٔ ناکافی'**
+  String get aiAgentInsufficientSample;
+
+  /// No description provided for @aiAgentCandleOpen.
+  ///
+  /// In fa, this message translates to:
+  /// **'باز'**
+  String get aiAgentCandleOpen;
+
+  /// No description provided for @aiAgentCandleHigh.
+  ///
+  /// In fa, this message translates to:
+  /// **'بیشینه'**
+  String get aiAgentCandleHigh;
+
+  /// No description provided for @aiAgentCandleLow.
+  ///
+  /// In fa, this message translates to:
+  /// **'کمینه'**
+  String get aiAgentCandleLow;
+
+  /// No description provided for @aiAgentCandleClose.
+  ///
+  /// In fa, this message translates to:
+  /// **'بسته'**
+  String get aiAgentCandleClose;
+
   /// No description provided for @libLearningNote.
   ///
   /// In fa, this message translates to:

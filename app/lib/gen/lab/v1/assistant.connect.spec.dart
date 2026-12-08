@@ -33,4 +33,75 @@ abstract final class AssistantService {
     labv1assistant.DraftStrategyRequest.new,
     labv1assistant.DraftStrategyResponse.new,
   );
+
+  static const getAiAgentSettings = connect.Spec(
+    '/$name/GetAiAgentSettings',
+    connect.StreamType.unary,
+    labv1assistant.GetAiAgentSettingsRequest.new,
+    labv1assistant.GetAiAgentSettingsResponse.new,
+  );
+
+  static const setAvalAiKey = connect.Spec(
+    '/$name/SetAvalAiKey',
+    connect.StreamType.unary,
+    labv1assistant.SetAvalAiKeyRequest.new,
+    labv1assistant.SetAvalAiKeyResponse.new,
+  );
+
+  static const listAvalAiModels = connect.Spec(
+    '/$name/ListAvalAiModels',
+    connect.StreamType.unary,
+    labv1assistant.ListAvalAiModelsRequest.new,
+    labv1assistant.ListAvalAiModelsResponse.new,
+  );
+
+  static const updateAiAgentSettings = connect.Spec(
+    '/$name/UpdateAiAgentSettings',
+    connect.StreamType.unary,
+    labv1assistant.UpdateAiAgentSettingsRequest.new,
+    labv1assistant.UpdateAiAgentSettingsResponse.new,
+  );
+
+  static const saveAiConnection = connect.Spec(
+    '/$name/SaveAiConnection',
+    connect.StreamType.unary,
+    labv1assistant.SaveAiConnectionRequest.new,
+    labv1assistant.SaveAiConnectionResponse.new,
+  );
+
+  static const deleteAiConnection = connect.Spec(
+    '/$name/DeleteAiConnection',
+    connect.StreamType.unary,
+    labv1assistant.DeleteAiConnectionRequest.new,
+    labv1assistant.DeleteAiConnectionResponse.new,
+  );
+
+  static const listAiConnectionModels = connect.Spec(
+    '/$name/ListAiConnectionModels',
+    connect.StreamType.unary,
+    labv1assistant.ListAiConnectionModelsRequest.new,
+    labv1assistant.ListAiConnectionModelsResponse.new,
+  );
+
+  static const setAiAgentDefault = connect.Spec(
+    '/$name/SetAiAgentDefault',
+    connect.StreamType.unary,
+    labv1assistant.SetAiAgentDefaultRequest.new,
+    labv1assistant.SetAiAgentDefaultResponse.new,
+  );
+
+  /// Both methods use one engine-owned evidence snapshot for all selected models.
+  static const analyzeReports = connect.Spec(
+    '/$name/AnalyzeReports',
+    connect.StreamType.unary,
+    labv1assistant.AnalyzeReportsRequest.new,
+    labv1assistant.AnalyzeReportsResponse.new,
+  );
+
+  static const analyzeOpportunity = connect.Spec(
+    '/$name/AnalyzeOpportunity',
+    connect.StreamType.unary,
+    labv1assistant.AnalyzeOpportunityRequest.new,
+    labv1assistant.AnalyzeOpportunityResponse.new,
+  );
 }

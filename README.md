@@ -75,6 +75,7 @@ and spot only. The full list is in [CLAUDE.md](CLAUDE.md).
 ## Documents
 
 - [docs/START.md](docs/START.md): setup and first-use manual
+- [راهنمای AI Agent](docs/AI_AGENT_FA.md) — اتصال ارائه‌دهنده‌ها، انتخاب مدل و مقایسهٔ تحلیل‌ها
 - [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md): scope, architecture, milestones
 - [docs/PROGRESS.md](docs/PROGRESS.md): what is done, what is next, open questions
 - [docs/METRICS.md](docs/METRICS.md): every metric and formula

@@ -14,11 +14,13 @@ import '../../core/widgets/num.dart';
 import '../../gen/lab/v1/assistant.pb.dart';
 import '../../gen/lab/v1/paper.pb.dart';
 import '../../l10n/app_localizations.dart';
+import '../assistant/ai_agent_screen.dart';
+import '../assistant/ai_model_comparison.dart';
 import '../assistant/assistant_request_card.dart';
 import '../library/rule_draft_dialog.dart' show ruleVersionPath;
 import '../paper/paper_providers.dart';
 
-class OpportunityAssistant extends StatelessWidget {
+class OpportunityAssistant extends ConsumerWidget {
   const OpportunityAssistant({
     super.key,
     required this.opportunityId,
@@ -31,13 +33,42 @@ class OpportunityAssistant extends StatelessWidget {
   final bool current;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = L10n.of(context);
+    final settingsState = ref.watch(aiAgentSettingsProvider);
+    final settings = settingsState.value;
+    if (settings != null && settings.enabled) {
+      return AiModelComparison<AnalyzeOpportunityResponse>(
+        key: ValueKey((opportunityId, settings.writeToJson())),
+        title: l.assistantOpportunityTitle,
+        settings: settings,
+        connected: connected,
+        request: (client, models, signal) => client.analyzeOpportunity(
+          AnalyzeOpportunityRequest(
+            opportunityId: opportunityId,
+            models: models,
+          ),
+          signal: signal,
+        ),
+        analyses: (reply) => reply.analyses,
+        evidence: (reply) => _OpportunityAnalysisEvidence(
+          reply: reply,
+          opportunityId: opportunityId,
+          canPreview: connected && current,
+        ),
+        referenceLabel: (l, _, id) => switch (id) {
+          'rule' => l.marketOpportunityRule,
+          'candle' => l.assistantOpportunityOpenSnapshot,
+          'validity' => l.marketOpportunityExpires,
+          _ => l.marketOpportunityReport,
+        },
+      );
+    }
     return AssistantRequestCard<ExplainOpportunityResponse>(
       key: ValueKey(opportunityId),
       title: l.assistantOpportunityTitle,
       disclosure: l.assistantOpportunityProvider,
-      connected: connected,
+      connected: connected && legacyAssistantReady(settingsState),
       request: (client, signal) => client.explainOpportunity(
         ExplainOpportunityRequest(opportunityId: opportunityId),
         signal: signal,
@@ -47,6 +78,85 @@ class OpportunityAssistant extends StatelessWidget {
         opportunityId: opportunityId,
         canPreview: connected && current,
       ),
+    );
+  }
+}
+
+class _OpportunityAnalysisEvidence extends StatelessWidget {
+  const _OpportunityAnalysisEvidence({
+    required this.reply,
+    required this.opportunityId,
+    required this.canPreview,
+  });
+
+  final AnalyzeOpportunityResponse reply;
+  final Int64 opportunityId;
+  final bool canPreview;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final evidence = reply.evidence;
+    final prices = [
+      (l.aiAgentCandleOpen, reply.open),
+      (l.aiAgentCandleHigh, reply.high),
+      (l.aiAgentCandleLow, reply.low),
+      (l.aiAgentCandleClose, evidence.referenceClose),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ExpansionTile(
+          title: Text(l.aiAgentEvidence),
+          initiallyExpanded: true,
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Mono(reply.symbol),
+            Text(evidence.reason),
+            Wrap(
+              spacing: AppSpace.md,
+              runSpacing: AppSpace.xs,
+              children: [
+                for (final (label, price) in prices)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label),
+                      Num(moneyValue(price), unit: price.asset),
+                    ],
+                  ),
+              ],
+            ),
+            Text(l.marketClosedAt),
+            Mono('${fmtDateTime(utcMs(evidence.candleClosedAtUnixMs))} UTC'),
+            Text(l.marketOpportunityExpires),
+            Mono('${fmtDateTime(utcMs(evidence.expiresAtUnixMs))} UTC'),
+            Wrap(
+              spacing: AppSpace.sm,
+              children: [
+                TextButton(
+                  onPressed: () =>
+                      context.go(ruleVersionPath(evidence.ruleVersionId)),
+                  child: Text(l.marketOpportunityRule),
+                ),
+                if (evidence.reportId.isNotEmpty)
+                  TextButton(
+                    onPressed: () => context.go(
+                      '/reports/${Uri.encodeComponent(evidence.reportId)}',
+                    ),
+                    child: Text(l.marketOpportunityReport),
+                  ),
+              ],
+            ),
+          ],
+        ),
+        if (evidence.hasPaperStop() && evidence.hasPaperTakeProfit())
+          _SignalPlanAction(
+            opportunityId: opportunityId,
+            explanation: evidence,
+            enabled: canPreview,
+          ),
+      ],
     );
   }
 }

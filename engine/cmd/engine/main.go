@@ -94,6 +94,20 @@ func run() error {
 	}
 	market := &api.Market{Store: st, Clock: clock.Wall{}, Live: liveSource(live), Build: build, Symbols: cfg.LiveSymbols, Limiter: limiter}
 	assistantService := &api.Assistant{Store: st, Clock: clock.Wall{}, DailyRequests: cfg.AssistantDailyRequests}
+	secret := os.Getenv("TRADINGLAB_AI_AGENT_ENCRYPTION_KEY")
+	if secret == "" {
+		secret = os.Getenv("TRADINGLAB_AVALAI_ENCRYPTION_KEY")
+	}
+	if secret != "" {
+		encryption, err := api.AgentEncryption(secret)
+		if err != nil {
+			slog.Warn("AI Agent key storage disabled", "err", err)
+		}
+		assistantService.KeyEncryption = encryption
+	}
+	if err := assistantService.MigrateAgentSettings(ctx); err != nil {
+		slog.Warn("AI Agent settings migration deferred", "err", err)
+	}
 	if key := strings.TrimSpace(os.Getenv("TRADINGLAB_ASSISTANT_API_KEY")); key != "" && cfg.AssistantDailyRequests > 0 {
 		assistantService.Provider = assistant.NewOpenAI(key)
 	}
@@ -144,7 +158,7 @@ func run() error {
 		route(labv1connect.NewHealthServiceHandler(health)),
 		route(labv1connect.NewDataServiceHandler(dataSvc)),
 		route(labv1connect.NewMarketServiceHandler(market)),
-		route(labv1connect.NewAssistantServiceHandler(assistantService)),
+		localAssistantRoute(labv1connect.NewAssistantServiceHandler(assistantService)),
 		route(labv1connect.NewShadowServiceHandler(shadowService)),
 		route(labv1connect.NewPaperServiceHandler(paperService)),
 		route(labv1connect.NewDailyReviewServiceHandler(&api.DailyReview{Paper: paperService})),
@@ -168,6 +182,20 @@ type apiRoute struct {
 }
 
 func route(path string, h http.Handler) apiRoute { return apiRoute{path, h} }
+
+func localAssistantRoute(path string, h http.Handler) apiRoute {
+	return route(path, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// Treat loopback origins as the local UI trust boundary even for calls
+		// whose response the browser would block after a cross-origin write.
+		origin := r.Header.Get("Origin")
+		if !isLoopbackOrigin("http://"+r.Host) || (origin != "" && !isLoopbackOrigin(origin)) {
+			http.Error(w, "loopback required", http.StatusForbidden)
+			return
+		}
+		w.Header().Set("Cache-Control", "no-store")
+		h.ServeHTTP(w, r)
+	}))
+}
 
 func newServer(cfg Config, routes ...apiRoute) *echo.Echo {
 	e := echo.New()

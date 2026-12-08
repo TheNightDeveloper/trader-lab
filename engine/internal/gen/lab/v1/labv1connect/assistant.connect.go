@@ -42,6 +42,36 @@ const (
 	// AssistantServiceDraftStrategyProcedure is the fully-qualified name of the AssistantService's
 	// DraftStrategy RPC.
 	AssistantServiceDraftStrategyProcedure = "/lab.v1.AssistantService/DraftStrategy"
+	// AssistantServiceGetAiAgentSettingsProcedure is the fully-qualified name of the AssistantService's
+	// GetAiAgentSettings RPC.
+	AssistantServiceGetAiAgentSettingsProcedure = "/lab.v1.AssistantService/GetAiAgentSettings"
+	// AssistantServiceSetAvalAiKeyProcedure is the fully-qualified name of the AssistantService's
+	// SetAvalAiKey RPC.
+	AssistantServiceSetAvalAiKeyProcedure = "/lab.v1.AssistantService/SetAvalAiKey"
+	// AssistantServiceListAvalAiModelsProcedure is the fully-qualified name of the AssistantService's
+	// ListAvalAiModels RPC.
+	AssistantServiceListAvalAiModelsProcedure = "/lab.v1.AssistantService/ListAvalAiModels"
+	// AssistantServiceUpdateAiAgentSettingsProcedure is the fully-qualified name of the
+	// AssistantService's UpdateAiAgentSettings RPC.
+	AssistantServiceUpdateAiAgentSettingsProcedure = "/lab.v1.AssistantService/UpdateAiAgentSettings"
+	// AssistantServiceSaveAiConnectionProcedure is the fully-qualified name of the AssistantService's
+	// SaveAiConnection RPC.
+	AssistantServiceSaveAiConnectionProcedure = "/lab.v1.AssistantService/SaveAiConnection"
+	// AssistantServiceDeleteAiConnectionProcedure is the fully-qualified name of the AssistantService's
+	// DeleteAiConnection RPC.
+	AssistantServiceDeleteAiConnectionProcedure = "/lab.v1.AssistantService/DeleteAiConnection"
+	// AssistantServiceListAiConnectionModelsProcedure is the fully-qualified name of the
+	// AssistantService's ListAiConnectionModels RPC.
+	AssistantServiceListAiConnectionModelsProcedure = "/lab.v1.AssistantService/ListAiConnectionModels"
+	// AssistantServiceSetAiAgentDefaultProcedure is the fully-qualified name of the AssistantService's
+	// SetAiAgentDefault RPC.
+	AssistantServiceSetAiAgentDefaultProcedure = "/lab.v1.AssistantService/SetAiAgentDefault"
+	// AssistantServiceAnalyzeReportsProcedure is the fully-qualified name of the AssistantService's
+	// AnalyzeReports RPC.
+	AssistantServiceAnalyzeReportsProcedure = "/lab.v1.AssistantService/AnalyzeReports"
+	// AssistantServiceAnalyzeOpportunityProcedure is the fully-qualified name of the AssistantService's
+	// AnalyzeOpportunity RPC.
+	AssistantServiceAnalyzeOpportunityProcedure = "/lab.v1.AssistantService/AnalyzeOpportunity"
 )
 
 // AssistantServiceClient is a client for the lab.v1.AssistantService service.
@@ -52,6 +82,17 @@ type AssistantServiceClient interface {
 	ReviewReports(context.Context, *connect.Request[v1.ReviewReportsRequest]) (*connect.Response[v1.ReviewReportsResponse], error)
 	// Convert user text to an editable, validated draft or clarification questions.
 	DraftStrategy(context.Context, *connect.Request[v1.DraftStrategyRequest]) (*connect.Response[v1.DraftStrategyResponse], error)
+	GetAiAgentSettings(context.Context, *connect.Request[v1.GetAiAgentSettingsRequest]) (*connect.Response[v1.GetAiAgentSettingsResponse], error)
+	SetAvalAiKey(context.Context, *connect.Request[v1.SetAvalAiKeyRequest]) (*connect.Response[v1.SetAvalAiKeyResponse], error)
+	ListAvalAiModels(context.Context, *connect.Request[v1.ListAvalAiModelsRequest]) (*connect.Response[v1.ListAvalAiModelsResponse], error)
+	UpdateAiAgentSettings(context.Context, *connect.Request[v1.UpdateAiAgentSettingsRequest]) (*connect.Response[v1.UpdateAiAgentSettingsResponse], error)
+	SaveAiConnection(context.Context, *connect.Request[v1.SaveAiConnectionRequest]) (*connect.Response[v1.SaveAiConnectionResponse], error)
+	DeleteAiConnection(context.Context, *connect.Request[v1.DeleteAiConnectionRequest]) (*connect.Response[v1.DeleteAiConnectionResponse], error)
+	ListAiConnectionModels(context.Context, *connect.Request[v1.ListAiConnectionModelsRequest]) (*connect.Response[v1.ListAiConnectionModelsResponse], error)
+	SetAiAgentDefault(context.Context, *connect.Request[v1.SetAiAgentDefaultRequest]) (*connect.Response[v1.SetAiAgentDefaultResponse], error)
+	// Both methods use one engine-owned evidence snapshot for all selected models.
+	AnalyzeReports(context.Context, *connect.Request[v1.AnalyzeReportsRequest]) (*connect.Response[v1.AnalyzeReportsResponse], error)
+	AnalyzeOpportunity(context.Context, *connect.Request[v1.AnalyzeOpportunityRequest]) (*connect.Response[v1.AnalyzeOpportunityResponse], error)
 }
 
 // NewAssistantServiceClient constructs a client for the lab.v1.AssistantService service. By
@@ -83,14 +124,84 @@ func NewAssistantServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(assistantServiceMethods.ByName("DraftStrategy")),
 			connect.WithClientOptions(opts...),
 		),
+		getAiAgentSettings: connect.NewClient[v1.GetAiAgentSettingsRequest, v1.GetAiAgentSettingsResponse](
+			httpClient,
+			baseURL+AssistantServiceGetAiAgentSettingsProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("GetAiAgentSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		setAvalAiKey: connect.NewClient[v1.SetAvalAiKeyRequest, v1.SetAvalAiKeyResponse](
+			httpClient,
+			baseURL+AssistantServiceSetAvalAiKeyProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("SetAvalAiKey")),
+			connect.WithClientOptions(opts...),
+		),
+		listAvalAiModels: connect.NewClient[v1.ListAvalAiModelsRequest, v1.ListAvalAiModelsResponse](
+			httpClient,
+			baseURL+AssistantServiceListAvalAiModelsProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("ListAvalAiModels")),
+			connect.WithClientOptions(opts...),
+		),
+		updateAiAgentSettings: connect.NewClient[v1.UpdateAiAgentSettingsRequest, v1.UpdateAiAgentSettingsResponse](
+			httpClient,
+			baseURL+AssistantServiceUpdateAiAgentSettingsProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("UpdateAiAgentSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		saveAiConnection: connect.NewClient[v1.SaveAiConnectionRequest, v1.SaveAiConnectionResponse](
+			httpClient,
+			baseURL+AssistantServiceSaveAiConnectionProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("SaveAiConnection")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteAiConnection: connect.NewClient[v1.DeleteAiConnectionRequest, v1.DeleteAiConnectionResponse](
+			httpClient,
+			baseURL+AssistantServiceDeleteAiConnectionProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("DeleteAiConnection")),
+			connect.WithClientOptions(opts...),
+		),
+		listAiConnectionModels: connect.NewClient[v1.ListAiConnectionModelsRequest, v1.ListAiConnectionModelsResponse](
+			httpClient,
+			baseURL+AssistantServiceListAiConnectionModelsProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("ListAiConnectionModels")),
+			connect.WithClientOptions(opts...),
+		),
+		setAiAgentDefault: connect.NewClient[v1.SetAiAgentDefaultRequest, v1.SetAiAgentDefaultResponse](
+			httpClient,
+			baseURL+AssistantServiceSetAiAgentDefaultProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("SetAiAgentDefault")),
+			connect.WithClientOptions(opts...),
+		),
+		analyzeReports: connect.NewClient[v1.AnalyzeReportsRequest, v1.AnalyzeReportsResponse](
+			httpClient,
+			baseURL+AssistantServiceAnalyzeReportsProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("AnalyzeReports")),
+			connect.WithClientOptions(opts...),
+		),
+		analyzeOpportunity: connect.NewClient[v1.AnalyzeOpportunityRequest, v1.AnalyzeOpportunityResponse](
+			httpClient,
+			baseURL+AssistantServiceAnalyzeOpportunityProcedure,
+			connect.WithSchema(assistantServiceMethods.ByName("AnalyzeOpportunity")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // assistantServiceClient implements AssistantServiceClient.
 type assistantServiceClient struct {
-	explainOpportunity *connect.Client[v1.ExplainOpportunityRequest, v1.ExplainOpportunityResponse]
-	reviewReports      *connect.Client[v1.ReviewReportsRequest, v1.ReviewReportsResponse]
-	draftStrategy      *connect.Client[v1.DraftStrategyRequest, v1.DraftStrategyResponse]
+	explainOpportunity     *connect.Client[v1.ExplainOpportunityRequest, v1.ExplainOpportunityResponse]
+	reviewReports          *connect.Client[v1.ReviewReportsRequest, v1.ReviewReportsResponse]
+	draftStrategy          *connect.Client[v1.DraftStrategyRequest, v1.DraftStrategyResponse]
+	getAiAgentSettings     *connect.Client[v1.GetAiAgentSettingsRequest, v1.GetAiAgentSettingsResponse]
+	setAvalAiKey           *connect.Client[v1.SetAvalAiKeyRequest, v1.SetAvalAiKeyResponse]
+	listAvalAiModels       *connect.Client[v1.ListAvalAiModelsRequest, v1.ListAvalAiModelsResponse]
+	updateAiAgentSettings  *connect.Client[v1.UpdateAiAgentSettingsRequest, v1.UpdateAiAgentSettingsResponse]
+	saveAiConnection       *connect.Client[v1.SaveAiConnectionRequest, v1.SaveAiConnectionResponse]
+	deleteAiConnection     *connect.Client[v1.DeleteAiConnectionRequest, v1.DeleteAiConnectionResponse]
+	listAiConnectionModels *connect.Client[v1.ListAiConnectionModelsRequest, v1.ListAiConnectionModelsResponse]
+	setAiAgentDefault      *connect.Client[v1.SetAiAgentDefaultRequest, v1.SetAiAgentDefaultResponse]
+	analyzeReports         *connect.Client[v1.AnalyzeReportsRequest, v1.AnalyzeReportsResponse]
+	analyzeOpportunity     *connect.Client[v1.AnalyzeOpportunityRequest, v1.AnalyzeOpportunityResponse]
 }
 
 // ExplainOpportunity calls lab.v1.AssistantService.ExplainOpportunity.
@@ -108,6 +219,56 @@ func (c *assistantServiceClient) DraftStrategy(ctx context.Context, req *connect
 	return c.draftStrategy.CallUnary(ctx, req)
 }
 
+// GetAiAgentSettings calls lab.v1.AssistantService.GetAiAgentSettings.
+func (c *assistantServiceClient) GetAiAgentSettings(ctx context.Context, req *connect.Request[v1.GetAiAgentSettingsRequest]) (*connect.Response[v1.GetAiAgentSettingsResponse], error) {
+	return c.getAiAgentSettings.CallUnary(ctx, req)
+}
+
+// SetAvalAiKey calls lab.v1.AssistantService.SetAvalAiKey.
+func (c *assistantServiceClient) SetAvalAiKey(ctx context.Context, req *connect.Request[v1.SetAvalAiKeyRequest]) (*connect.Response[v1.SetAvalAiKeyResponse], error) {
+	return c.setAvalAiKey.CallUnary(ctx, req)
+}
+
+// ListAvalAiModels calls lab.v1.AssistantService.ListAvalAiModels.
+func (c *assistantServiceClient) ListAvalAiModels(ctx context.Context, req *connect.Request[v1.ListAvalAiModelsRequest]) (*connect.Response[v1.ListAvalAiModelsResponse], error) {
+	return c.listAvalAiModels.CallUnary(ctx, req)
+}
+
+// UpdateAiAgentSettings calls lab.v1.AssistantService.UpdateAiAgentSettings.
+func (c *assistantServiceClient) UpdateAiAgentSettings(ctx context.Context, req *connect.Request[v1.UpdateAiAgentSettingsRequest]) (*connect.Response[v1.UpdateAiAgentSettingsResponse], error) {
+	return c.updateAiAgentSettings.CallUnary(ctx, req)
+}
+
+// SaveAiConnection calls lab.v1.AssistantService.SaveAiConnection.
+func (c *assistantServiceClient) SaveAiConnection(ctx context.Context, req *connect.Request[v1.SaveAiConnectionRequest]) (*connect.Response[v1.SaveAiConnectionResponse], error) {
+	return c.saveAiConnection.CallUnary(ctx, req)
+}
+
+// DeleteAiConnection calls lab.v1.AssistantService.DeleteAiConnection.
+func (c *assistantServiceClient) DeleteAiConnection(ctx context.Context, req *connect.Request[v1.DeleteAiConnectionRequest]) (*connect.Response[v1.DeleteAiConnectionResponse], error) {
+	return c.deleteAiConnection.CallUnary(ctx, req)
+}
+
+// ListAiConnectionModels calls lab.v1.AssistantService.ListAiConnectionModels.
+func (c *assistantServiceClient) ListAiConnectionModels(ctx context.Context, req *connect.Request[v1.ListAiConnectionModelsRequest]) (*connect.Response[v1.ListAiConnectionModelsResponse], error) {
+	return c.listAiConnectionModels.CallUnary(ctx, req)
+}
+
+// SetAiAgentDefault calls lab.v1.AssistantService.SetAiAgentDefault.
+func (c *assistantServiceClient) SetAiAgentDefault(ctx context.Context, req *connect.Request[v1.SetAiAgentDefaultRequest]) (*connect.Response[v1.SetAiAgentDefaultResponse], error) {
+	return c.setAiAgentDefault.CallUnary(ctx, req)
+}
+
+// AnalyzeReports calls lab.v1.AssistantService.AnalyzeReports.
+func (c *assistantServiceClient) AnalyzeReports(ctx context.Context, req *connect.Request[v1.AnalyzeReportsRequest]) (*connect.Response[v1.AnalyzeReportsResponse], error) {
+	return c.analyzeReports.CallUnary(ctx, req)
+}
+
+// AnalyzeOpportunity calls lab.v1.AssistantService.AnalyzeOpportunity.
+func (c *assistantServiceClient) AnalyzeOpportunity(ctx context.Context, req *connect.Request[v1.AnalyzeOpportunityRequest]) (*connect.Response[v1.AnalyzeOpportunityResponse], error) {
+	return c.analyzeOpportunity.CallUnary(ctx, req)
+}
+
 // AssistantServiceHandler is an implementation of the lab.v1.AssistantService service.
 type AssistantServiceHandler interface {
 	// Explain a saved engine observation. This can spend assistant budget.
@@ -116,6 +277,17 @@ type AssistantServiceHandler interface {
 	ReviewReports(context.Context, *connect.Request[v1.ReviewReportsRequest]) (*connect.Response[v1.ReviewReportsResponse], error)
 	// Convert user text to an editable, validated draft or clarification questions.
 	DraftStrategy(context.Context, *connect.Request[v1.DraftStrategyRequest]) (*connect.Response[v1.DraftStrategyResponse], error)
+	GetAiAgentSettings(context.Context, *connect.Request[v1.GetAiAgentSettingsRequest]) (*connect.Response[v1.GetAiAgentSettingsResponse], error)
+	SetAvalAiKey(context.Context, *connect.Request[v1.SetAvalAiKeyRequest]) (*connect.Response[v1.SetAvalAiKeyResponse], error)
+	ListAvalAiModels(context.Context, *connect.Request[v1.ListAvalAiModelsRequest]) (*connect.Response[v1.ListAvalAiModelsResponse], error)
+	UpdateAiAgentSettings(context.Context, *connect.Request[v1.UpdateAiAgentSettingsRequest]) (*connect.Response[v1.UpdateAiAgentSettingsResponse], error)
+	SaveAiConnection(context.Context, *connect.Request[v1.SaveAiConnectionRequest]) (*connect.Response[v1.SaveAiConnectionResponse], error)
+	DeleteAiConnection(context.Context, *connect.Request[v1.DeleteAiConnectionRequest]) (*connect.Response[v1.DeleteAiConnectionResponse], error)
+	ListAiConnectionModels(context.Context, *connect.Request[v1.ListAiConnectionModelsRequest]) (*connect.Response[v1.ListAiConnectionModelsResponse], error)
+	SetAiAgentDefault(context.Context, *connect.Request[v1.SetAiAgentDefaultRequest]) (*connect.Response[v1.SetAiAgentDefaultResponse], error)
+	// Both methods use one engine-owned evidence snapshot for all selected models.
+	AnalyzeReports(context.Context, *connect.Request[v1.AnalyzeReportsRequest]) (*connect.Response[v1.AnalyzeReportsResponse], error)
+	AnalyzeOpportunity(context.Context, *connect.Request[v1.AnalyzeOpportunityRequest]) (*connect.Response[v1.AnalyzeOpportunityResponse], error)
 }
 
 // NewAssistantServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -143,6 +315,66 @@ func NewAssistantServiceHandler(svc AssistantServiceHandler, opts ...connect.Han
 		connect.WithSchema(assistantServiceMethods.ByName("DraftStrategy")),
 		connect.WithHandlerOptions(opts...),
 	)
+	assistantServiceGetAiAgentSettingsHandler := connect.NewUnaryHandler(
+		AssistantServiceGetAiAgentSettingsProcedure,
+		svc.GetAiAgentSettings,
+		connect.WithSchema(assistantServiceMethods.ByName("GetAiAgentSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assistantServiceSetAvalAiKeyHandler := connect.NewUnaryHandler(
+		AssistantServiceSetAvalAiKeyProcedure,
+		svc.SetAvalAiKey,
+		connect.WithSchema(assistantServiceMethods.ByName("SetAvalAiKey")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assistantServiceListAvalAiModelsHandler := connect.NewUnaryHandler(
+		AssistantServiceListAvalAiModelsProcedure,
+		svc.ListAvalAiModels,
+		connect.WithSchema(assistantServiceMethods.ByName("ListAvalAiModels")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assistantServiceUpdateAiAgentSettingsHandler := connect.NewUnaryHandler(
+		AssistantServiceUpdateAiAgentSettingsProcedure,
+		svc.UpdateAiAgentSettings,
+		connect.WithSchema(assistantServiceMethods.ByName("UpdateAiAgentSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assistantServiceSaveAiConnectionHandler := connect.NewUnaryHandler(
+		AssistantServiceSaveAiConnectionProcedure,
+		svc.SaveAiConnection,
+		connect.WithSchema(assistantServiceMethods.ByName("SaveAiConnection")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assistantServiceDeleteAiConnectionHandler := connect.NewUnaryHandler(
+		AssistantServiceDeleteAiConnectionProcedure,
+		svc.DeleteAiConnection,
+		connect.WithSchema(assistantServiceMethods.ByName("DeleteAiConnection")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assistantServiceListAiConnectionModelsHandler := connect.NewUnaryHandler(
+		AssistantServiceListAiConnectionModelsProcedure,
+		svc.ListAiConnectionModels,
+		connect.WithSchema(assistantServiceMethods.ByName("ListAiConnectionModels")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assistantServiceSetAiAgentDefaultHandler := connect.NewUnaryHandler(
+		AssistantServiceSetAiAgentDefaultProcedure,
+		svc.SetAiAgentDefault,
+		connect.WithSchema(assistantServiceMethods.ByName("SetAiAgentDefault")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assistantServiceAnalyzeReportsHandler := connect.NewUnaryHandler(
+		AssistantServiceAnalyzeReportsProcedure,
+		svc.AnalyzeReports,
+		connect.WithSchema(assistantServiceMethods.ByName("AnalyzeReports")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assistantServiceAnalyzeOpportunityHandler := connect.NewUnaryHandler(
+		AssistantServiceAnalyzeOpportunityProcedure,
+		svc.AnalyzeOpportunity,
+		connect.WithSchema(assistantServiceMethods.ByName("AnalyzeOpportunity")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/lab.v1.AssistantService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case AssistantServiceExplainOpportunityProcedure:
@@ -151,6 +383,26 @@ func NewAssistantServiceHandler(svc AssistantServiceHandler, opts ...connect.Han
 			assistantServiceReviewReportsHandler.ServeHTTP(w, r)
 		case AssistantServiceDraftStrategyProcedure:
 			assistantServiceDraftStrategyHandler.ServeHTTP(w, r)
+		case AssistantServiceGetAiAgentSettingsProcedure:
+			assistantServiceGetAiAgentSettingsHandler.ServeHTTP(w, r)
+		case AssistantServiceSetAvalAiKeyProcedure:
+			assistantServiceSetAvalAiKeyHandler.ServeHTTP(w, r)
+		case AssistantServiceListAvalAiModelsProcedure:
+			assistantServiceListAvalAiModelsHandler.ServeHTTP(w, r)
+		case AssistantServiceUpdateAiAgentSettingsProcedure:
+			assistantServiceUpdateAiAgentSettingsHandler.ServeHTTP(w, r)
+		case AssistantServiceSaveAiConnectionProcedure:
+			assistantServiceSaveAiConnectionHandler.ServeHTTP(w, r)
+		case AssistantServiceDeleteAiConnectionProcedure:
+			assistantServiceDeleteAiConnectionHandler.ServeHTTP(w, r)
+		case AssistantServiceListAiConnectionModelsProcedure:
+			assistantServiceListAiConnectionModelsHandler.ServeHTTP(w, r)
+		case AssistantServiceSetAiAgentDefaultProcedure:
+			assistantServiceSetAiAgentDefaultHandler.ServeHTTP(w, r)
+		case AssistantServiceAnalyzeReportsProcedure:
+			assistantServiceAnalyzeReportsHandler.ServeHTTP(w, r)
+		case AssistantServiceAnalyzeOpportunityProcedure:
+			assistantServiceAnalyzeOpportunityHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -170,4 +422,44 @@ func (UnimplementedAssistantServiceHandler) ReviewReports(context.Context, *conn
 
 func (UnimplementedAssistantServiceHandler) DraftStrategy(context.Context, *connect.Request[v1.DraftStrategyRequest]) (*connect.Response[v1.DraftStrategyResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.DraftStrategy is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) GetAiAgentSettings(context.Context, *connect.Request[v1.GetAiAgentSettingsRequest]) (*connect.Response[v1.GetAiAgentSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.GetAiAgentSettings is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) SetAvalAiKey(context.Context, *connect.Request[v1.SetAvalAiKeyRequest]) (*connect.Response[v1.SetAvalAiKeyResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.SetAvalAiKey is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) ListAvalAiModels(context.Context, *connect.Request[v1.ListAvalAiModelsRequest]) (*connect.Response[v1.ListAvalAiModelsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.ListAvalAiModels is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) UpdateAiAgentSettings(context.Context, *connect.Request[v1.UpdateAiAgentSettingsRequest]) (*connect.Response[v1.UpdateAiAgentSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.UpdateAiAgentSettings is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) SaveAiConnection(context.Context, *connect.Request[v1.SaveAiConnectionRequest]) (*connect.Response[v1.SaveAiConnectionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.SaveAiConnection is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) DeleteAiConnection(context.Context, *connect.Request[v1.DeleteAiConnectionRequest]) (*connect.Response[v1.DeleteAiConnectionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.DeleteAiConnection is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) ListAiConnectionModels(context.Context, *connect.Request[v1.ListAiConnectionModelsRequest]) (*connect.Response[v1.ListAiConnectionModelsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.ListAiConnectionModels is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) SetAiAgentDefault(context.Context, *connect.Request[v1.SetAiAgentDefaultRequest]) (*connect.Response[v1.SetAiAgentDefaultResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.SetAiAgentDefault is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) AnalyzeReports(context.Context, *connect.Request[v1.AnalyzeReportsRequest]) (*connect.Response[v1.AnalyzeReportsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.AnalyzeReports is not implemented"))
+}
+
+func (UnimplementedAssistantServiceHandler) AnalyzeOpportunity(context.Context, *connect.Request[v1.AnalyzeOpportunityRequest]) (*connect.Response[v1.AnalyzeOpportunityResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lab.v1.AssistantService.AnalyzeOpportunity is not implemented"))
 }
